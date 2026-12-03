@@ -1,30 +1,133 @@
-<<<<<<< HEAD
-# T14444
-=======
-# แพลตฟอร์มสารสนเทศสิทธิพันธุ์พืช
+# T14444 — แพลตฟอร์มสารสนเทศสิทธิพันธุ์พืช
 
-หน้าเข้าสู่ระบบตามภาพอ้างอิง แยก frontend และ backend สำหรับพัฒนาต่อ
+แพลตฟอร์มเดียวสำหรับระบบงาน 10 ระบบ แยก frontend และ backend สำหรับพัฒนาต่อ
+หน้าเข้าสู่ระบบทำตามภาพอ้างอิง และมีโครงหน้ากลาง (Sidebar, Header, สิทธิ์ตาม Role, ดีไซน์กลาง) ให้ทุกทีมใช้ร่วมกัน
+
+| ส่วน | เทคโนโลยี | เปิดที่ |
+|---|---|---|
+| `frontend/` | Vue 3.5 + Vite 6 + vue-router 4 + lucide-vue-next · ฟอนต์ Sarabun | `http://localhost:5173` |
+| `backend/` | Java 17 + Spring Boot 3.4 REST API | `http://localhost:8080/api/auth/login` |
+| ฐานข้อมูล | MongoDB 8 (Docker) | `localhost:27017` |
 
 ## โครงสร้าง
 
-- `frontend/` — Vue 3 + Vite, responsive login page
-- `backend/` — Java 17 + Spring Boot REST API
-- `backend/.../config` — CORS และ application configuration
-- `backend/.../controller` — HTTP endpoints และ error handling
-- `backend/.../dto` — request/response models
-- `backend/.../service` — authentication logic
+```
+frontend/                     Vue 3 + Vite (รายละเอียด: frontend/README.md)
+  src/App.vue, main.js         โครงหน้า (Sidebar + Header) และเริ่มแอป
+  src/router/                  รวม route ของทุกระบบ + route guard
+  src/shared/                  ส่วนกลางที่ทุกทีมใช้ร่วมกัน
+    views/LoginView.vue          หน้าเข้าสู่ระบบ (/login)
+    layout/                      Sidebar, Header, Breadcrumb
+    auth/                        session, role, สิทธิ์, route guard
+    services/http.js             เรียก API + ส่ง token
+    ui/                          ปุ่ม การ์ด ป้าย ตาราง ฯลฯ
+  src/subsystems/              ระบบย่อยของแต่ละทีม (ลงทะเบียนใน subsystems/index.js)
+  src/assets/styles/main.css   สีและตัวแปร CSS กลาง
+backend/                      Java 17 + Spring Boot
+  .../config                   CORS และ application configuration
+  .../controller               HTTP endpoints และ error handling
+  .../dto                      request/response models
+  .../service                  authentication logic
+  compose.yaml                 MongoDB สำหรับพัฒนาในเครื่อง
+```
+
+## สิ่งที่ต้องมีในเครื่อง
+
+- Node.js 18 ขึ้นไป (frontend)
+- Java 17 ขึ้นไป และ Maven (backend)
+- Docker (ถ้าจะใช้ MongoDB)
 
 ## เริ่มระบบ
 
-Frontend: `cd frontend`, `npm install`, `npm run dev`
+### 1. Frontend
 
-Backend: ตั้งค่า `AUTH_USERNAME` และ `AUTH_PASSWORD` จากนั้น `cd backend` แล้วรัน `mvn spring-boot:run`
+```bash
+cd frontend
+npm install          # ต้องรันใหม่ทุกครั้งที่ package.json เปลี่ยน
+npm run dev          # http://localhost:5173
+npm run build        # ไฟล์สำหรับ deploy ใน frontend/dist/
+```
 
-MongoDB: ในโฟลเดอร์ `backend` คัดลอก `.env.example` เป็น `.env` แล้วเปลี่ยนรหัสผ่าน จากนั้นรัน `docker compose up -d` ฐานข้อมูลจะเก็บข้อมูลไว้ใน Docker volume ชื่อ `mongodb_data` และ Spring Boot เชื่อมต่อผ่าน `MONGODB_URI` (ค่าเริ่มต้นสำหรับ local development ตั้งไว้ใน `application.properties`)
+ค่าเริ่มต้น หน้าเข้าสู่ระบบเรียก backend จริงที่ `http://localhost:8080/api/auth/login` จึงต้องเปิด backend ด้วย
 
-Frontend เปิดที่ `http://localhost:5173`; API เปิดที่ `http://localhost:8080/api/auth/login`.
+**ดูหน้าเว็บโดยไม่ต้องมี backend (ผู้ใช้สาธิต):** สร้างไฟล์ `frontend/.env.local` ใส่
+
+```
+VITE_DEMO_LOGIN=true
+```
+
+แล้วรัน `npm run dev` ใหม่ · ชื่อผู้ใช้ `admin`, `verifier`, `farmer` หรือ `public` รหัสผ่านอะไรก็ได้ · ลบไฟล์นี้เมื่อจะกลับไปใช้ login จริง
+
+### 2. Backend
+
+ตั้งค่า `AUTH_USERNAME` และ `AUTH_PASSWORD` (บัญชีสำหรับทดสอบ) จากนั้น `cd backend` แล้วรัน `mvn spring-boot:run`
+
+ตัวอย่างบน Windows PowerShell:
+
+```powershell
+cd backend
+$env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทดสอบ>"; mvn spring-boot:run
+```
+
+| ตัวแปร | ค่าเริ่มต้น | ความหมาย |
+|---|---|---|
+| `AUTH_USERNAME`, `AUTH_PASSWORD` | – (ไม่ตั้ง = login ไม่ได้, ตอบ 503) | บัญชีสำหรับเข้าสู่ระบบ |
+| `PORT` | `8080` | port ของ backend |
+| `FRONTEND_ORIGIN` | `http://localhost:5173` | ที่อยู่ frontend ที่อนุญาต (CORS) ต้องตรงกับ port ที่ Vite เปิดจริง |
+| `MONGODB_URI` | ดู `application.properties` | ที่อยู่ MongoDB |
+
+### 3. MongoDB
+
+ในโฟลเดอร์ `backend` คัดลอก `.env.example` เป็น `.env` แล้วเปลี่ยนรหัสผ่าน จากนั้นรัน `docker compose up -d`
+ฐานข้อมูลจะเก็บข้อมูลไว้ใน Docker volume ชื่อ `mongodb_data` และ Spring Boot เชื่อมต่อผ่าน `MONGODB_URI`
+(ค่าเริ่มต้นสำหรับ local development ตั้งไว้ใน `application.properties`) · ตอนนี้การเข้าสู่ระบบยังไม่ได้ใช้ฐานข้อมูล
+
+## ตั้งค่า frontend (`frontend/.env.local`, ดู `frontend/.env.example`)
+
+| ตัวแปร | ค่าเริ่มต้น | ความหมาย |
+|---|---|---|
+| `VITE_DEMO_LOGIN` | `false` | `false` เข้าสู่ระบบผ่าน backend จริง · `true` ผู้ใช้สาธิต ไม่ต้องมี backend |
+| `VITE_API_URL` | `http://localhost:8080` | ที่อยู่ backend (ระบบเติม `/api` ให้) |
+| `VITE_USE_MOCK` | `true` | ข้อมูลของระบบย่อย: `true` ใช้ข้อมูลสาธิต · `false` เรียก API จริง |
+
+## การเข้าสู่ระบบ
+
+1. หน้า `/login` ส่ง `POST /api/auth/login` พร้อม `{ username, password, remember }`
+2. backend ตอบ `{ token, tokenType, message }` · frontend เก็บ token ที่ `sessionStorage 'plant-rights-token'`
+3. ขึ้นข้อความ "เข้าสู่ระบบสำเร็จ" แล้วเข้าหน้าแพลตฟอร์ม (หรือหน้าที่ผู้ใช้ตั้งใจจะเปิด)
+4. ทุก API หลังจากนั้นส่ง `Authorization: Bearer <token>` · ถ้า backend ตอบ 401 จะออกจากระบบอัตโนมัติ
+
+**Role:** Admin (ผู้ดูแลระบบ) · Verifier (ผู้ตรวจสอบข้อมูล) · Farmer (เกษตรกร) · Public (บุคคลทั่วไป)
+ตอนนี้ backend ยังไม่ส่ง role → ทุกคนที่ login จริงเป็น `Public`
+เมื่อพร้อม ให้ backend ส่ง `role` (และ `name`) มาในผล login เช่น `{ token, tokenType, message, role: "Farmer", name: "…" }`
+frontend จะใช้ทันทีโดยไม่ต้องแก้
+
+## ดีไซน์กลาง
+
+ฟอนต์ **Sarabun** ทั้งระบบ · สีหลัก: Cream `#FFF5D1` · Olive `#B4BD62` · Sage `#8EBD9D` · Navy `#0D3243` · พื้นหลัง `#F7F8F3`
+ตัวอย่างสี ปุ่ม การ์ด ป้ายสถานะทั้งหมด: เปิดหน้า `/design-system` · ตัวแปร CSS อยู่ใน `frontend/src/assets/styles/main.css`
+
+## ทีมที่จะเพิ่มระบบย่อย
+
+ทำตาม `frontend/README.md` หัวข้อ “เพิ่มระบบย่อยของทีม” (4 ขั้น) — สร้างโฟลเดอร์ `frontend/src/subsystems/<ชื่อระบบ>/`
+แล้วเพิ่ม 1 รายการใน `frontend/src/subsystems/index.js` · ไม่ต้องแก้ Sidebar, Header หรือ router กลาง
+
+## ปัญหาที่พบบ่อย
+
+| อาการ | วิธีแก้ |
+|---|---|
+| `Failed to resolve import "vue-router"` | รัน `npm install` ในโฟลเดอร์ `frontend` |
+| "ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง" | backend ยังไม่เปิด, port ไม่ตรง หรือ CORS ไม่ตรง — ตรวจ `VITE_API_URL` และ `FRONTEND_ORIGIN` |
+| "ระบบยืนยันตัวตนยังไม่ได้ตั้งค่า…" | ยังไม่ได้ตั้ง `AUTH_USERNAME` / `AUTH_PASSWORD` ตอนรัน backend |
+| port 8080 ถูกโปรแกรมอื่นใช้ | รัน backend ด้วย `PORT=8081` และตั้ง `VITE_API_URL=http://localhost:8081` ใน `frontend/.env.local` |
+| Vite เปิดที่ 5174 แทน 5173 | มี frontend อื่นเปิดค้างอยู่ — ปิดตัวเดิม หรือแก้ `FRONTEND_ORIGIN` ให้ตรง |
+| login ได้แต่เข้าหน้าระบบย่อยไม่ได้ (403) | ยังเป็น `Public` เพราะ backend ยังไม่ส่ง role — ทดสอบด้วยผู้ใช้สาธิตไปก่อน |
+
+## ประวัติการเปลี่ยนแปลง
+
+- **2026-12-03** — เพิ่มโครงหน้ากลาง (Sidebar, Header, route guard, Role) และดีไซน์กลาง · ย้ายหน้า login ไป `frontend/src/shared/views/LoginView.vue`
+  (ทำงานเหมือนเดิม) · เพิ่ม `vue-router` · รายละเอียดใน `frontend/README.md` หัวข้อ “สิ่งที่เปลี่ยนจาก main เดิม”
 
 > ค่าบัญชี MongoDB เริ่มต้นมีไว้เพื่อพัฒนาในเครื่องเท่านั้น ห้ามใช้ค่าเหล่านี้ในระบบจริง ควรกำหนด `MONGO_ROOT_USERNAME`, `MONGO_ROOT_PASSWORD` และ `MONGODB_URI` ให้ตรงกันผ่าน environment ที่ปลอดภัย
 >
 > จุดเชื่อมต่อยืนยันตัวตนใน backend เป็นโครงเริ่มต้นและออก token ชั่วคราวเมื่อกำหนดบัญชีผ่าน environment variables แล้ว ควรเปลี่ยนเป็น identity store และ signed session token ก่อนนำขึ้นใช้งานจริง
->>>>>>> jaja
