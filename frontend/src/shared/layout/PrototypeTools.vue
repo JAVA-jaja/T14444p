@@ -1,0 +1,34 @@
+<script setup>
+/* Prototype-only tools: switch the role and simulate failures.
+   Needed until the backend login returns the user's role; remove after that. */
+import { useRoute } from 'vue-router'
+import AppIcon from '@/shared/ui/AppIcon.vue'
+import { DEMO_USERS, useSession } from '@/shared/auth/session'
+import { canOpen, FORBIDDEN } from '@/shared/auth/guard'
+import { layout } from '@/shared/composables/useLayout'
+import { toast } from '@/shared/composables/useFeedback'
+
+const { state, setRole } = useSession()
+const route = useRoute()
+const changeRole = e => {
+  setRole(e.target.value)
+  const ok = route.name !== FORBIDDEN && canOpen(route)
+  toast('info', 'สลับบทบาทแล้ว', `กำลังดูในฐานะ${DEMO_USERS[state.role].roleLabel}${ok ? '' : ' — หน้าที่เปิดอยู่ไม่อยู่ในสิทธิ์ของบทบาทนี้'}`)
+}
+</script>
+
+<template>
+  <details class="simbox" :open="layout.toolsOpen" @toggle="layout.toolsOpen = $event.target.open">
+    <summary>เครื่องมือของต้นแบบ <AppIcon name="chevron-down" :size="16" class="chev" /></summary>
+    <div class="sim-body">
+      <label for="role" style="display:block">มุมมองตามบทบาท
+        <select id="role" class="select" style="min-height:36px;padding:6px 8px;font-size:13px;margin-top:4px" :value="state.role" @change="changeRole">
+          <option v-for="(u, k) in DEMO_USERS" :key="k" :value="k">{{ u.roleLabel }}</option>
+        </select>
+      </label>
+      <label><input v-model="state.simulate.searchError" type="checkbox">จำลองการค้นหาล้มเหลว</label>
+      <label><input v-model="state.simulate.saveError" type="checkbox">จำลองการบันทึกล้มเหลว</label>
+      <span>ในระบบจริง ตัวตนและสิทธิ์มาจากระบบจัดการผู้ใช้งานและสิทธิ์เข้าถึง</span>
+    </div>
+  </details>
+</template>
