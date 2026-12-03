@@ -4,6 +4,8 @@
 ระบบสิทธิ์ตาม Role, หน้า 403, Component กลาง และ Design System (ฟอนต์ Sarabun)
 แต่ละทีมเพิ่มระบบของตัวเองเป็นโฟลเดอร์ใน `src/subsystems/` โดยไม่ต้องแก้ส่วนกลาง
 
+> อัปเดตจาก main เดิม: ดูหัวข้อ “สิ่งที่เปลี่ยนจาก main เดิม” ท้ายไฟล์
+
 ## เริ่มใช้งาน
 
 ```bash
@@ -148,6 +150,49 @@ const { can, user } = useSession()
 ## Deploy
 
 ใช้ history mode ของ vue-router: server ต้องส่ง `index.html` กลับสำหรับทุกเส้นทางที่ไม่ใช่ไฟล์
+
+## สิ่งที่เปลี่ยนจาก main เดิม (2026-12-03)
+
+ของเดิมยังทำงานเหมือนเดิมทั้งหมด — เพิ่มเฉพาะโครงกลางและดีไซน์กลางให้ทุกทีมใช้ร่วมกัน · ไม่ได้แก้ `backend/`
+
+**หน้าเข้าสู่ระบบ (ทำงานเหมือนเดิม)**
+- เรียก `POST (VITE_API_URL || http://localhost:8080)/api/auth/login` ด้วย body `{ username, password, remember }` เหมือนเดิม
+- เก็บ token ที่ `sessionStorage 'plant-rights-token'` เหมือนเดิม
+- ข้อความเดิมทั้งหมด: "กรุณากรอกชื่อผู้ใช้และรหัสผ่าน", "ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง", ข้อความ error จาก backend และ "เข้าสู่ระบบสำเร็จ" (สีเขียว)
+- หน้าตา สี ฟอนต์ ชื่อแท็บ "เข้าสู่ระบบ | แพลตฟอร์มสารสนเทศสิทธิพันธุ์พืช" เหมือนเดิม
+- **ต่างจากเดิมข้อเดียว:** หลังขึ้น "เข้าสู่ระบบสำเร็จ" 1 วินาที จะเข้าหน้าแพลตฟอร์ม (เดิมค้างอยู่หน้า login) — ปรับเวลาได้ที่ `SUCCESS_DELAY_MS` ใน `src/shared/views/LoginView.vue`
+
+**ไฟล์ที่ย้าย / เปลี่ยน**
+| เดิม | ตอนนี้ |
+|---|---|
+| `src/App.vue` (หน้า login ทั้งหน้า) | `src/shared/views/LoginView.vue` ที่ `/login` · `App.vue` เป็นโครงหน้า (sidebar + header) |
+| `src/style.css` | style ของหน้า login อยู่ใน `LoginView.vue` (scoped) · style กลางอยู่ที่ `src/assets/styles/main.css` |
+| `package.json` | เพิ่ม `vue-router` → **ต้องรัน `npm install` ใหม่** |
+| `index.html` | ฟอนต์ Sarabun โหลดที่นี่ครั้งเดียว |
+
+**ที่เพิ่มใหม่ (`src/shared/`)**
+- Sidebar, Header, Breadcrumb, หน้า 403, หน้าแรกแพลตฟอร์ม (การ์ด 10 ระบบ), หน้าดีไซน์ `/design-system`
+- Route guard: ยังไม่ login → `/login` · ไม่มีสิทธิ์ → `/403`
+- Role กลาง: Admin, Verifier, Farmer, Public · แต่ละระบบย่อยประกาศสิทธิ์ของตัวเอง (ดู "เพิ่มระบบย่อยของทีม")
+- `http.js` ส่ง `Authorization: Bearer <token>` ให้ทุก API · ได้ 401 → ออกจากระบบ
+- ผู้ใช้สาธิตเปิดได้ด้วย `VITE_DEMO_LOGIN=true` เท่านั้น (ค่าเริ่มต้นปิด)
+
+**ดีไซน์กลาง** — ฟอนต์ **Sarabun** ทั้งระบบ (สำรอง: Leelawadee UI, Tahoma)
+
+| สี | รหัส | ใช้กับ |
+|---|---|---|
+| Cream | `#FFF5D1` | หัวการ์ด, เมนูที่เลือกใน Sidebar |
+| Olive | `#B4BD62` | ปุ่มหลัก, สีเน้น |
+| Sage | `#8EBD9D` | สีรอง |
+| Navy | `#0D3243` | พื้น Sidebar |
+| พื้นหลัง | `#F7F8F3` / `#FFFFFF` | พื้นหน้า / การ์ด |
+| ตัวอักษร | `#272C29` / `#545C57` / `#6B736E` | หลัก / รอง / จาง |
+| สถานะ | `#2E6B45` / `#8A5A00` / `#B42318` | สำเร็จ / เตือน / ผิดพลาด |
+
+ใช้ผ่านตัวแปร CSS เช่น `var(--olive)` (กำหนดใน `src/assets/styles/main.css`) — ดูตัวอย่างทั้งหมดที่หน้า `/design-system`
+
+**สิ่งที่ backend ต้องเพิ่มภายหลัง** — ผล login ยังไม่มี `role` ทุกคนที่ login จริงจึงเป็น `Public`
+ถ้าต้องการให้เข้าหน้าของ Admin / Verifier / Farmer ได้ ให้ส่ง `role` (และ `name` ถ้ามี) มาด้วย เช่น `{ token, tokenType, message, role: "Farmer", name: "…" }`
 
 ## ระบบย่อย
 
