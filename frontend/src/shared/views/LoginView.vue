@@ -2,12 +2,12 @@
 /* หน้าเข้าสู่ระบบ — the team's original login page (frontend/src/App.vue of the team repo), moved to /login.
    Markup and styles are kept; the only changes: Sarabun font (agreed), styles scoped to this page,
    sign-in goes through the shared session (src/shared/auth/session.js) and then opens the page that was asked for. */
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Eye, EyeOff, Leaf, LoaderCircle } from 'lucide-vue-next'
 import { PLATFORM_NAME, PLATFORM_SUB } from '@/shared/config/platform'
 import { signIn } from '@/shared/auth/session'
-import { USE_MOCK } from '@/shared/services/http'
+import { DEMO_LOGIN_ENABLED } from '@/shared/services/http'
 
 const route = useRoute()
 const router = useRouter()
@@ -17,6 +17,10 @@ const remember = ref(false)
 const showPassword = ref(false)
 const loading = ref(false)
 const error = ref('')
+
+/* Same browser-tab title as the original login page. */
+onMounted(() => { document.title = `เข้าสู่ระบบ | ${PLATFORM_NAME}` })
+onBeforeUnmount(() => { document.title = PLATFORM_NAME })
 
 async function submit () {
   error.value = ''
@@ -52,7 +56,7 @@ async function submit () {
             <span>{{ PLATFORM_NAME }}</span>
           </div>
           <form class="login-form" novalidate @submit.prevent="submit">
-            <p v-if="USE_MOCK" class="demo-hint" role="note">
+            <p v-if="DEMO_LOGIN_ENABLED" class="demo-hint" role="note">
               ข้อมูลสาธิต: ใช้ชื่อผู้ใช้ <b>admin</b>, <b>verifier</b>, <b>farmer</b> หรือ <b>public</b> และรหัสผ่านใดก็ได้
             </p>
             <label for="username">ชื่อผู้ใช้หรืออีเมล</label>

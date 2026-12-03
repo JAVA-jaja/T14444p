@@ -15,8 +15,11 @@ npm run build        # ไฟล์สำหรับ deploy ใน dist/
 
 ต้องใช้ Node.js 18 ขึ้นไป · Vue 3.5 · Vite 6 · vue-router 4 · lucide-vue-next (เวอร์ชันเดียวกับทั้งทีม)
 
-**เข้าสู่ระบบแบบสาธิต** (`VITE_USE_MOCK=true` ค่าเริ่มต้น): ชื่อผู้ใช้ `admin`, `verifier`, `farmer` หรือ `public`
-รหัสผ่านอะไรก็ได้ · เมื่อเข้าแล้วสลับ Role ได้จากกล่อง “เครื่องมือของต้นแบบ” ใน Sidebar
+**เข้าสู่ระบบ** (ค่าเริ่มต้น เหมือนหน้า login เดิมของทีม): เรียก `POST http://localhost:8080/api/auth/login` ของ backend
+ต้องเปิด backend (Spring Boot) ก่อน · token เก็บที่ `sessionStorage 'plant-rights-token'` เหมือนเดิม
+
+**เข้าสู่ระบบแบบสาธิต** (ไม่ต้องมี backend): ใส่ `VITE_DEMO_LOGIN=true` ใน `frontend/.env.local` แล้วรัน `npm run dev` ใหม่
+ชื่อผู้ใช้ `admin`, `verifier`, `farmer` หรือ `public` รหัสผ่านอะไรก็ได้ · สลับ Role ได้จากกล่อง “เครื่องมือของต้นแบบ” ใน Sidebar
 
 ## โครงสร้าง
 
@@ -136,8 +139,10 @@ const { can, user } = useSession()
 
 | ตัวแปร | ค่าเริ่มต้น | ความหมาย |
 |---|---|---|
-| `VITE_USE_MOCK` | `true` | `true` ใช้ข้อมูลสาธิต · `false` เรียก API จริง |
-| `VITE_API_BASE_URL` | `/api` | base path ของ API (หรือใช้ `VITE_API_URL=http://localhost:8080` แบบเดิมของทีม) |
+| `VITE_DEMO_LOGIN` | `false` | `false` เข้าสู่ระบบผ่าน backend จริง (เหมือนเดิม) · `true` ผู้ใช้สาธิต ไม่ต้องมี backend |
+| `VITE_USE_MOCK` | `true` | ข้อมูลของระบบย่อย: `true` ใช้ข้อมูลสาธิต · `false` เรียก API จริง |
+| `VITE_API_URL` | `http://localhost:8080` | ที่อยู่ backend แบบเดิมของทีม (ระบบเติม `/api` ให้) |
+| `VITE_API_BASE_URL` | – | ถ้าตั้ง ใช้แทนข้างบน เช่น `/api` เพื่อผ่าน proxy ของ Vite |
 | `VITE_API_PROXY_TARGET` | `http://localhost:8080` | ที่อยู่ Spring Boot ตอนรัน `npm run dev` |
 
 ## Deploy

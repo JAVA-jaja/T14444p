@@ -1,9 +1,10 @@
 import { reactive, computed } from 'vue'
 import { can as roleCan, ROLES } from './permissions'
-import { http, setAuthProvider, USE_MOCK } from '@/shared/services/http'
+import { http, setAuthProvider, DEMO_LOGIN_ENABLED } from '@/shared/services/http'
 
 /* Who is signed in and with which role (shared by every subsystem).
-   Sign-in uses the team's endpoint POST /api/auth/login (backend/…/AuthController).
+   Sign-in calls the team's endpoint POST /api/auth/login (backend/…/AuthController) exactly like the
+   original login page did (same URL, body and token key). Demo sign-in only when VITE_DEMO_LOGIN=true.
    Identity and role belong to ระบบจัดการผู้ใช้งานและสิทธิ์เข้าถึง; subsystems never manage them.
    ROLE: the backend does not return a role yet. When the login answer includes `role`
    ('Admin' | 'Verifier' | 'Farmer' | 'Public') and `name`, they are used. Until then the role comes
@@ -38,13 +39,13 @@ function persist () {
   } catch { /* storage unavailable */ }
 }
 
-/* Demo sign-in (VITE_USE_MOCK=true): username admin / verifier / farmer / public picks the role; any password. */
+/* Demo sign-in (VITE_DEMO_LOGIN=true, for prototypes without a backend): username admin / verifier / farmer / public picks the role; any password. */
 const DEMO_LOGIN = { admin: 'Admin', verifier: 'Verifier', farmer: 'Farmer', public: 'Public' }
 
 /** Signs in. Throws an Error with a Thai message on failure. */
 export async function signIn ({ username, password, remember }) {
   let result
-  if (USE_MOCK) {
+  if (DEMO_LOGIN_ENABLED) {
     await new Promise(r => setTimeout(r, 300))
     const role = DEMO_LOGIN[username.trim().toLowerCase()] || 'Public'
     result = { token: `demo-${Date.now()}`, role, name: DEMO_USERS[role].name }
@@ -71,7 +72,8 @@ export const can = permission => roleCan(state.role, permission)
 
 export function useSession () {
   const user = computed(() => ({
-    name: state.auth.name && !USE_MOCK ? state.auth.name : DEMO_USERS[state.role].name,
+    /* demo login → demo names; real login → name from the backend, else the username typed */
+    name: DEMO_LOGIN_ENABLED ? DEMO_USERS[state.role].name : (state.auth.name || state.auth.username || DEMO_USERS[state.role].name),
     roleLabel: DEMO_USERS[state.role].roleLabel
   }))
   return {

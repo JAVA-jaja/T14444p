@@ -1,8 +1,9 @@
 /* Thin fetch wrapper for the Spring Boot REST API (shared by every subsystem).
    Sends the signed-in user's token as "Authorization: Bearer …"; a 401 answer signs the user out.
-   Base URL: VITE_API_BASE_URL (e.g. /api, proxied by Vite) — or the team's VITE_API_URL + /api. */
+   Base URL: VITE_API_BASE_URL if set (e.g. /api through the Vite proxy); otherwise the same address the
+   team's original login page used: (VITE_API_URL || http://localhost:8080) + /api. */
 const BASE = import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.VITE_API_URL ? `${String(import.meta.env.VITE_API_URL).replace(/\/$/, '')}/api` : '/api')
+  `${String(import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '')}/api`
 
 export class ApiError extends Error {
   constructor (message, status, body) { super(message); this.status = status; this.body = body }
@@ -30,7 +31,7 @@ export async function request (method, path, body, { skipAuth = false } = {}) {
   }
   const text = await res.text()
   let data = null
-  try { data = text ? JSON.parse(text) : null } catch { data = { message: text } }
+  try { data = text ? JSON.parse(text) : null } catch { data = null } // e.g. an HTML error page: never show it as a message
   if (res.status === 401 && !skipAuth) auth.onUnauthorized()
   if (!res.ok) throw new ApiError(data?.message || `HTTP ${res.status}`, res.status, data)
   return data
@@ -44,4 +45,7 @@ export const http = {
   delete: p => request('DELETE', p)
 }
 
+/** Subsystem data: demo data in the browser unless VITE_USE_MOCK=false. */
 export const USE_MOCK = String(import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false'
+/** Sign-in: the real backend (as the original login page) unless VITE_DEMO_LOGIN=true (demo users, no backend). */
+export const DEMO_LOGIN_ENABLED = String(import.meta.env.VITE_DEMO_LOGIN ?? 'false') === 'true'
