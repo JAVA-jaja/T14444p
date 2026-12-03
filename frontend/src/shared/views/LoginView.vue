@@ -17,6 +17,9 @@ const remember = ref(false)
 const showPassword = ref(false)
 const loading = ref(false)
 const error = ref('')
+const success = ref('')
+/* How long the original success message stays before the next page opens. */
+const SUCCESS_DELAY_MS = 1000
 
 /* Same browser-tab title as the original login page. */
 onMounted(() => { document.title = `เข้าสู่ระบบ | ${PLATFORM_NAME}` })
@@ -24,6 +27,7 @@ onBeforeUnmount(() => { document.title = PLATFORM_NAME })
 
 async function submit () {
   error.value = ''
+  success.value = ''
   if (!username.value.trim() || !password.value) {
     error.value = 'กรุณากรอกชื่อผู้ใช้และรหัสผ่าน'
     return
@@ -31,6 +35,10 @@ async function submit () {
   loading.value = true
   try {
     await signIn({ username: username.value, password: password.value, remember: remember.value })
+    /* Same as the original login page: show "เข้าสู่ระบบสำเร็จ" in green, then open the page that was asked for. */
+    loading.value = false
+    success.value = 'เข้าสู่ระบบสำเร็จ'
+    await new Promise(resolve => setTimeout(resolve, SUCCESS_DELAY_MS))
     router.replace(route.query.redirect ? String(route.query.redirect) : '/')
   } catch (e) {
     error.value = e.status === 0 || e.message === 'Failed to fetch' ? 'ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง' : (e.message || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')
@@ -74,7 +82,8 @@ async function submit () {
               <a href="mailto:support@example.com?subject=ขอตั้งรหัสผ่านใหม่">ลืมรหัสผ่าน?</a>
             </div>
             <p v-if="error" class="feedback" role="alert">{{ error }}</p>
-            <button class="submit-button" type="submit" :disabled="loading">
+            <p v-else-if="success" class="feedback success" role="status">{{ success }}</p>
+            <button class="submit-button" type="submit" :disabled="loading || !!success">
               <LoaderCircle v-if="loading" class="spinner" :size="18" />{{ loading ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ' }}
             </button>
             <div class="divider"><span>หรือ</span></div>
@@ -140,6 +149,7 @@ async function submit () {
 .register a,.help-text a{color:#12364a;font-weight:600;text-decoration:none;margin-left:7px}
 .help-text{text-align:center;font-size:15px;margin:26px 0 0}
 .feedback{font-size:14px;color:#a43b32;margin:-18px 0 16px}
+.feedback.success{color:#3b713e}
 .demo-hint{margin:0 0 20px;padding:10px 12px;border-radius:10px;background:#fff3d6;color:#8a5a00;font-size:14px;line-height:1.5}
 @media(max-width:600px){
   .topbar{padding:0 16px;height:68px}
