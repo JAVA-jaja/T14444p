@@ -1,0 +1,214 @@
+<script setup>
+import { ref, computed, onMounted, watch } from 'vue'
+import PageHeader from '@/shared/ui/PageHeader.vue'
+import FormField from '@/shared/ui/FormField.vue'
+import InfoBanner from '@/shared/ui/InfoBanner.vue'
+import StateBlock from '@/shared/ui/StateBlock.vue'
+import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
+import { FILTER_OPTIONS } from '../mocks/analyticsMock'
+import { fetchSearchAnalytics } from '../services/analyticsApi'
+
+const period = ref('30d')
+const activeTab = ref('plants')
+const loading = ref(false)
+const analytics = ref({ sufficient: true, topPlants: [], topLaws: [], trend: [], zeroResultQueries: [] })
+
+async function load () {
+  loading.value = true
+  try {
+    analytics.value = await fetchSearchAnalytics({ period: period.value })
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(load)
+watch(period, load)
+
+const maxTrend = computed(() => Math.max(1, ...(analytics.value.trend || []).map(t => t.searches)))
+
+const totalSearches = computed(() => (analytics.value.trend || []).reduce((acc, t) => acc + (t.searches || 0), 0))
+const zeroResultTotal = computed(() => (analytics.value.zeroResultQueries || []).reduce((acc, z) => acc + (z.count || 0), 0))
+const foundRate = computed(() => {
+  if (!totalSearches.value) return '–'
+  const pct = Math.max(0, Math.min(100, Math.round(((totalSearches.value - zeroResultTotal.value) / totalSearches.value) * 100)))
+  return `${pct}%`
+})
+const topKeyword = computed(() => analytics.value.topPlants?.[0]?.name || '–')
+const plantSearchTotal = computed(() => (analytics.value.topPlants || []).reduce((acc, p) => acc + (p.count || 0), 0))
+const lawSearchTotal = computed(() => (analytics.value.topLaws || []).reduce((acc, l) => acc + (l.count || 0), 0))
+</script>
+
+<template>
+  <PageHeader
+    title="วิเคราะห์การค้นหา"
+    sub="สถิติพืช กฎหมาย แนวโน้มการค้นหา และคำค้นที่ไม่พบผลลัพธ์"
+    :crumbs="[{ label: 'ระบบรายงานและสถิติ', to: { name: 'analytics.home' } }, { label: 'วิเคราะห์การค้นหา' }]"
+  />
+
+  <DemoDataNotice />
+
+  <div class="card">
+    <div class="toolbar">
+      <FormField label="ช่วงเวลา">
+        <select v-model="period" class="input">
+          <option v-for="o in FILTER_OPTIONS.periods" :key="o.value" :value="o.value">{{ o.label }}</option>
+        </select>
+      </FormField>
+    </div>
+  </div>
+
+  <StateBlock v-if="loading" kind="loading" title="กำลังโหลดสถิติการค้นหา..." />
+
+  <InfoBanner
+    v-else-if="!analytics.sufficient"
+    tone="warn"
+    title="ตัวอย่างข้อมูลไม่เพียงพอ"
+    text="จำนวนการค้นหาในช่วงเวลาที่เลือกต่ำกว่าเกณฑ์ขั้นต่ำ ไม่สามารถแสดงสถิติได้"
+  />
+
+  <template v-else>
+    <div class="kpi-grid4">
+      <div class="card statcard">
+        <div class="muted small">การค้นหาทั้งหมด</div>
+        <div class="big">{{ totalSearches }}</div>
+        <div class="small muted">ในช่วงเวลาที่เลือก</div>
+      </div>
+      <div class="card statcard">
+        <div class="muted small">คำค้นยอดนิยม</div>
+        <div class="big" style="font-size: 20px;">{{ topKeyword }}</div>
+        <div class="small muted">{{ analytics.topPlants?.[0]?.count || 0 }} ครั้ง</div>
+      </div>
+      <div class="card statcard">
+        <div class="muted small">ไม่พบผลลัพธ์</div>
+        <div class="big">{{ zeroResultTotal }}</div>
+        <div class="small muted">{{ analytics.zeroResultQueries.length }} คำค้น</div>
+      </div>
+      <div class="card statcard">
+        <div class="muted small">พบผลลัพธ์</div>
+        <div class="big">{{ foundRate }}</div>
+        <div class="small muted">อัตราการค้นหาที่พบข้อมูล</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h3>แนวโน้มการค้นหา / สัปดาห์</h3></div>
+        <div class="stack">
+          <div v-for="t in analytics.trend" :key="t.label" class="trend-row">
+            <div class="small trend-label">{{ t.label }}</div>
+            <div class="trend-track">
+              <div class="trend-fill" :style="{ width: `${(t.searches / maxTrend) * 100}%` }">
+                <span>{{ t.searches }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>ประเภทเนื้อหาและคำค้นที่ไม่พบผลลัพธ์</h3></div>
+        <div class="stack">
+          <div class="kv">
+            <span>ค้นหาพันธุ์พืช</span>
+            <strong>{{ plantSearchTotal }} ครั้ง</strong>
+          </div>
+          <div class="kv">
+            <span>ค้นหากฎหมายและมาตรฐาน</span>
+            <strong>{{ lawSearchTotal }} ครั้ง</strong>
+          </div>
+          <div class="kv">
+            <span>คำค้นที่ไม่พบผลลัพธ์</span>
+            <strong>{{ zeroResultTotal }} ครั้ง</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h3>คำค้นยอดนิยม · เรียงตามจำนวนครั้ง ↓</h3>
+        <div class="tabs">
+          <button type="button" class="tab" :class="{ active: activeTab === 'plants' }" @click="activeTab = 'plants'">
+            พันธุ์พืชยอดนิยม
+          </button>
+          <button type="button" class="tab" :class="{ active: activeTab === 'laws' }" @click="activeTab = 'laws'">
+            กฎหมายยอดนิยม
+          </button>
+          <button type="button" class="tab" :class="{ active: activeTab === 'zero' }" @click="activeTab = 'zero'">
+            ไม่พบผลลัพธ์
+          </button>
+        </div>
+      </div>
+
+      <div v-if="activeTab === 'plants'" class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>อันดับ</th><th>ชื่อพืช</th><th>จำนวนครั้ง</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="(p, i) in analytics.topPlants" :key="p.name">
+              <td>{{ i + 1 }}</td>
+              <td>{{ p.name }}</td>
+              <td><strong>{{ p.count }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div v-else-if="activeTab === 'laws'" class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>อันดับ</th><th>ชื่อกฎหมาย / มาตรฐาน</th><th>จำนวนครั้ง</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="(l, i) in analytics.topLaws" :key="l.name">
+              <td>{{ i + 1 }}</td>
+              <td>{{ l.name }}</td>
+              <td><strong>{{ l.count }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div v-else class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>คำค้น</th><th>จำนวนครั้ง</th><th>ล่าสุด</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="z in analytics.zeroResultQueries" :key="z.id || z.query">
+              <td>{{ z.query }}</td>
+              <td><span class="badge warn">{{ z.count }}</span></td>
+              <td class="small muted">{{ z.lastSearched || z.lastSeen }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+</template>
+
+<style scoped>
+.kpi-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 1000px) {
+  .kpi-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.trend-row { display: flex; align-items: center; gap: 12px; }
+.trend-label { width: 88px; flex-shrink: 0; }
+.trend-track { flex: 1; background: rgba(13, 50, 67, 0.08); border-radius: 6px; overflow: hidden; }
+.trend-fill {
+  min-width: 32px;
+  background: #0D3243;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tbl td, .tbl th { white-space: normal; word-break: break-word; }
+</style>

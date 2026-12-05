@@ -4,18 +4,20 @@
    Key = index in src/shared/config/platform.js (SUBSYSTEMS). With no entry, the shell still runs
    and shows the platform home page. */
 import { registerPermissions } from '@/shared/auth/permissions'
+import * as analyticsRoutes from './analytics/routes'
+import * as analyticsNav from './analytics/navigation'
+import * as analyticsPermissions from './analytics/permissions'
 
-/* Example entry (one per subsystem):
-import * as certRoutes from './cert/routes'
-import * as certNav from './cert/navigation'
-import * as certPermissions from './cert/permissions'
-
+const MODULES = [
   {
-    index: certRoutes.CERT_SUBSYSTEM, home: 'cert.home', routes: certRoutes.routes,
-    nav: certNav.NAV, parentRoute: certNav.PARENT_ROUTE, permissions: certPermissions
+    index: analyticsRoutes.ANALYTICS_SUBSYSTEM,
+    home: 'analytics.home',
+    routes: analyticsRoutes.routes,
+    nav: analyticsNav.NAV,
+    parentRoute: analyticsNav.PARENT_ROUTE,
+    permissions: analyticsPermissions
   }
-*/
-const MODULES = []
+]
 
 MODULES.forEach(m => registerPermissions(m.permissions))
 
