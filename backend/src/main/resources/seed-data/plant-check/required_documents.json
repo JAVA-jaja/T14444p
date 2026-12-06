@@ -1,0 +1,125 @@
+[{
+	"_id": "0ec53550-4f18-44df-8dba-5cc0709e0ea3",
+	"documentName": "ใบอนุญาตเป็นผู้ผลิตสินค้าเกษตรตามมาตรฐานบังคับ",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "0ef11d70-9e13-4fdf-ae81-dbfb5b1173c9",
+	"documentName": "บัญชีรายการสินค้า",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "0ff19041-8639-46b7-9181-3f0261e8bc52",
+	"documentName": "สำเนาบัตรประจำตัวประชาชน หรือหนังสือรับรองการจดทะเบียนนิติบุคคล",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "1454f1c2-4fb5-4dc1-8c93-619d136527af",
+	"documentName": "บัญชีรายชื่อพืชในแต่ละหีบห่อ (แบบ พ.ก. 7.1)",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "35e869c6-eff3-4c06-91be-19af120dd2f3",
+	"documentName": "ข้อมูลกรรมวิธีการผลิตและการควบคุมตรวจสอบคุณภาพ",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "485f4b63-8aed-415f-9794-bfa839073832",
+	"documentName": "ใบอนุญาตส่งออกเมล็ดพันธุ์ควบคุม",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord",
+	"formUrl": "https://www.doa.go.th/ard/?page_id=255"
+},
+{
+	"_id": "5440da7f-dcc5-4692-8d18-da330c91a771",
+	"documentName": "ฉลากเมล็ดพันธุ์",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "6eca3668-0bde-4742-a0ab-ebd744423c14",
+	"documentName": "ใบรับรองตามมาตรฐานบังคับ มกษ. 9070-2566",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "7c30f399-3157-4bb2-81a4-2a75820649bd",
+	"documentName": "เอกสารอื่นตามประกาศกรมวิชาการเกษตรที่เกี่ยวข้อง เช่น ใบรับรองสุขอนามัย",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"documentName": "หนังสืออนุญาตจากผู้ทรงสิทธิในพันธุ์พืช",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "8ac75f5f-f539-4bd1-a64f-7109e7e1d740",
+	"documentName": "ฉลากเมล็ดพันธุ์ที่ระบุชื่อพันธุ์และแหล่งที่มา",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "97da6ae2-49b3-4aa9-9c7c-6dbbfd4ea9c3",
+	"documentName": "ใบรับรอง GAP ของแปลงปลูก",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "a0521a7b-0682-4ed5-b59c-196fb5cac874",
+	"documentName": "ภาพถ่าย และแผนที่หรือพิกัดแสดงที่ตั้งสำนักงานและสถานที่ผลิต",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "a6b5f3b9-b886-474f-ae84-0839a0f25ee3",
+	"documentName": "สำเนาใบอนุญาตนำเข้าของประเทศปลายทาง",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "cb4a7310-e9ea-4d34-8213-f3d4f89fd988",
+	"documentName": "ใบรับรองสุขอนามัยพืช",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "ccffc088-5412-44bd-b9d9-79f4337ccad3",
+	"documentName": "ใบรับรองสุขอนามัยพืชตามแบบของประเทศปลายทาง",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "d43e5864-0ef7-440e-8856-8b5794ae386d",
+	"documentName": "หลักฐานการจดทะเบียนเป็นผู้ส่งออกผักและผลไม้สดไปสหภาพยุโรป นอร์เวย์ และสมาพันธรัฐสวิส",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord",
+	"formUrl": "https://www.doa.go.th/psco/?page_id=189"
+},
+{
+	"_id": "de2da559-fc1b-4b38-a6a0-f2146fa2ba90",
+	"documentName": "บัญชีแสดงรายชื่อพืช (แบบ พ.ก. 7.1)",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "dee0bb21-2f64-4ab8-8f66-24160f161782",
+	"documentName": "ภาพถ่ายพร้อมคำบรรยายแสดงลักษณะของสินค้าเกษตร",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "e01f4a44-f584-48f2-8ee6-be65a9c8e341",
+	"documentName": "ใบอนุญาตขายเมล็ดพันธุ์ควบคุม",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord",
+	"formUrl": "https://www.doa.go.th/ard/?page_id=255"
+},
+{
+	"_id": "e107df3b-553a-4b2b-beb0-f4b105c1a8de",
+	"documentName": "บัญชีรายชื่อพืชหรือผลิตผลของพืชในแต่ละหีบห่อ",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "e7f98525-719a-41ea-a0c0-8180e8dc0b4a",
+	"documentName": "ใบแนบท้ายแบบคำขอ (แบบ พ.ก. 7.2)",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
+	"_id": "e827bd91-47c4-4cfa-953b-01a1a92dc412",
+	"documentName": "คำขอใบรับรองสุขอนามัยพืช (แบบ พ.ก. 7)",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord",
+	"formUrl": "https://www.doa.go.th/ard/?page_id=267"
+},
+{
+	"_id": "f46ec9bf-06e0-4038-b41a-7a20c9b6b1cc",
+	"documentName": "รายชื่อสินค้าแต่ละบรรจุภัณฑ์ (packing list)",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+}]
+
