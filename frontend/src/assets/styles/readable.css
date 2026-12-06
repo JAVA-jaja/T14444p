@@ -7,7 +7,9 @@
    ===================================================================== */
 
 /* ---------- page & type ---------- */
-html[data-ui="roomy"] .content{font-size:17px;line-height:1.75;gap:32px;padding-block:36px 64px}
+/* wider pages on big screens, centred so the spare room is split left and right; paragraphs keep their own line-length caps */
+html[data-ui="roomy"] .content{font-size:17px;line-height:1.75;gap:32px;padding-block:36px 64px;max-width:1480px;margin-inline:auto}
+html[data-ui="roomy"] .content .ph .sub{max-width:80ch}
 html[data-ui="roomy"] .content h1{font-size:30px;line-height:1.3}
 html[data-ui="roomy"] .content h2{font-size:22px;line-height:1.4}
 html[data-ui="roomy"] .content h3{font-size:19px;line-height:1.45}
