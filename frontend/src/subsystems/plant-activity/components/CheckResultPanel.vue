@@ -155,7 +155,7 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
           <li v-for="u in docUses(d)" :key="u.code">
             <template v-if="u.note"><strong class="strong">ต้องมีเฉพาะกรณี:</strong> {{ u.note }} </template>
             <template v-else-if="u.note === ''">ต้องมีทุกกรณี </template>
-            <span>(ตามข้อกำหนด {{ u.code }})</span>
+            <span>&nbsp;(ตามข้อกำหนด {{ u.code }})</span>
           </li>
         </ul></li>
     </ul>
