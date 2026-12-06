@@ -3,7 +3,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/shared/ui/AppIcon.vue'
-import { PLATFORM_NAME, PLATFORM_SUB, SUBSYSTEMS, USER_MANAGEMENT_SUBSYSTEM } from '@/shared/config/platform'
+import { PLATFORM_NAME, PLATFORM_SUB, SUBSYSTEMS } from '@/shared/config/platform'
 import { useSession } from '@/shared/auth/session'
 import { layout } from '@/shared/composables/useLayout'
 import { useShell } from '@/shared/layout/useShell'
@@ -54,8 +54,8 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
         </div>
         <div class="pm-sec">
           <span class="lbl">บัญชีผู้ใช้</span>
-          <button type="button" class="pm-link" role="menuitem" @click="go({ name: 'subsystem', params: { index: USER_MANAGEMENT_SUBSYSTEM } })">
-            <AppIcon name="users" :size="18" />ข้อมูลบัญชีและสิทธิ์ (ระบบจัดการผู้ใช้งาน)
+          <button type="button" class="pm-link" role="menuitem" @click="go({ name: 'users.profile' })">
+            <AppIcon name="user" :size="18" />ข้อมูลบัญชีของฉัน
           </button>
           <button type="button" class="pm-link" role="menuitem" @click="logout"><AppIcon name="arrow-left" :size="18" />ออกจากระบบ</button>
         </div>

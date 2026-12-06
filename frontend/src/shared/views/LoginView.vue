@@ -6,7 +6,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Eye, EyeOff, Leaf, LoaderCircle } from 'lucide-vue-next'
 import { PLATFORM_NAME, PLATFORM_SUB } from '@/shared/config/platform'
-import { signIn } from '@/shared/auth/session'
+import { signIn, TEST_ACCOUNTS } from '@/shared/auth/session'
 import { DEMO_LOGIN_ENABLED } from '@/shared/services/http'
 
 const route = useRoute()
@@ -18,6 +18,7 @@ const showPassword = ref(false)
 const loading = ref(false)
 const error = ref('')
 const success = ref('')
+const isDevelopment = import.meta.env.DEV
 /* How long the original success message stays before the next page opens. */
 const SUCCESS_DELAY_MS = 1000
 
@@ -44,6 +45,12 @@ async function submit () {
     error.value = e.status === 0 || e.message === 'Failed to fetch' ? 'ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง' : (e.message || 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')
   } finally { loading.value = false }
 }
+
+function fillTestAccount (account) {
+  username.value = account.email
+  password.value = account.password
+  error.value = ''
+}
 </script>
 
 <template>
@@ -65,8 +72,14 @@ async function submit () {
           </div>
           <form class="login-form" novalidate @submit.prevent="submit">
             <p v-if="DEMO_LOGIN_ENABLED" class="demo-hint" role="note">
-              ข้อมูลสาธิต: ใช้ชื่อผู้ใช้ <b>admin</b>, <b>verifier</b>, <b>farmer</b> หรือ <b>public</b> และรหัสผ่านใดก็ได้
+              โหมดสาธิต: ใช้บัญชีทดสอบด้านล่าง หรือชื่อผู้ใช้ <b>admin</b>, <b>verifier</b>, <b>farmer</b>, <b>public</b> ได้
             </p>
+            <div v-if="isDevelopment" class="test-accounts" role="group" aria-label="บัญชีทดสอบ 4 บทบาท">
+              <p class="test-accounts-title">บัญชีทดสอบสำหรับ 4 บทบาท (ใช้ในเครื่องพัฒนาเท่านั้น)</p>
+              <button v-for="account in TEST_ACCOUNTS" :key="account.email" class="test-account" type="button" @click="fillTestAccount(account)">
+                <span><b>{{ account.roleLabel }}</b><small>{{ account.email }}</small></span><code>{{ account.password }}</code>
+              </button>
+            </div>
             <label for="username">ชื่อผู้ใช้หรืออีเมล</label>
             <input id="username" v-model="username" autocomplete="username" placeholder="กรอกชื่อผู้ใช้หรืออีเมล" />
 
@@ -90,7 +103,7 @@ async function submit () {
             <button class="google-button" type="button" @click="error = 'การเข้าสู่ระบบด้วย Google ยังไม่ได้เปิดใช้งาน'">
               <span class="google-g">G</span><span>เข้าสู่ระบบด้วย Google</span>
             </button>
-            <p class="register">ยังไม่มีบัญชีผู้ใช้? <a href="mailto:support@example.com?subject=สมัครบัญชีผู้ใช้">ลงทะเบียน</a></p>
+            <p class="register">ยังไม่มีบัญชีผู้ใช้? <RouterLink :to="{ name: 'users.register' }">ลงทะเบียน</RouterLink></p>
           </form>
         </article>
         <p id="help" class="help-text">พบปัญหาในการเข้าสู่ระบบ? <a href="mailto:support@example.com">ติดต่อเจ้าหน้าที่</a></p>
@@ -151,6 +164,12 @@ async function submit () {
 .feedback{font-size:14px;color:#a43b32;margin:-18px 0 16px}
 .feedback.success{color:#3b713e}
 .demo-hint{margin:0 0 20px;padding:10px 12px;border-radius:10px;background:#fff3d6;color:#8a5a00;font-size:14px;line-height:1.5}
+.test-accounts{display:flex;flex-direction:column;gap:6px;margin:0 0 20px;padding:10px 12px;border:1px solid #e5dcc0;border-radius:10px;background:#fff}
+.test-accounts-title{font-size:13px;font-weight:700;color:#506575}
+.test-account{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border:1px solid #eee9dc;border-radius:7px;background:#fff;text-align:left;cursor:pointer;color:#12364a}
+.test-account:hover{background:#f7f8f3;border-color:#b4bd5b}
+.test-account span{display:flex;flex-direction:column;min-width:0}
+.test-account b{font-size:13px}.test-account small{font-size:12px;color:#70766f}.test-account code{font-family:ui-monospace,Consolas,monospace;font-size:11px;white-space:nowrap;color:#4e5a17}
 @media(max-width:600px){
   .topbar{padding:0 16px;height:68px}
   .brand{gap:10px}
