@@ -9,7 +9,7 @@ import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import PermitBadge from './PermitBadge.vue'
 import CitedSummary from './CitedSummary.vue'
 import { activityLabel, PERMIT, VERDICT, JURISDICTION, DISCLAIMER, SUMMARY_LABEL, EXPERT_REVIEW } from '@/subsystems/plant-activity/config/lookups'
-import { hostOf, isGovernmentHost } from '@/subsystems/plant-activity/lib/citations'
+import { hostOf, isGovernmentHost, isOfficialText, latestEffectiveOn } from '@/subsystems/plant-activity/lib/citations'
 import { fmtD, fmtDT } from '@/shared/utils/format'
 
 const props = defineProps({ result: { type: Object, required: true } })
@@ -69,9 +69,9 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
       <div class="row cap t2 num" style="gap:16px">
         <span class="tag">{{ JURISDICTION[it.jurisdiction] }}{{ it.countryName ? ` · ${it.countryName}` : '' }}</span>
         <span>รหัส {{ it.code }}</span><span>ฉบับที่ {{ it.versionNo }}</span><span>มีผลบังคับใช้ {{ fmtD(it.effectiveFrom) }}</span>
-        <span v-if="it.dataAsOf">ข้อมูลข้อกำหนด ณ {{ fmtD(it.dataAsOf) }}</span>
+        <span v-if="latestEffectiveOn(it.references)" title="วันที่ถ้อยคำของกฎหมายที่อ้างอิงมีผลใช้บังคับ ตามข้อมูลจากสำนักงานคณะกรรมการกฤษฎีกา (ถ้าอ้างหลายฉบับ แสดงวันที่ล่าสุด)">กฎหมายที่อ้างอิงมีผลใช้บังคับ {{ fmtD(latestEffectiveOn(it.references)) }}</span>
       </div>
-      <InfoBanner v-if="it.lawAlerts?.length" tone="warn" icon="alert-circle" title="กฎหมายที่อ้างอิงมีการเปลี่ยนแปลงหลังวันที่ของข้อมูลนี้"
+      <InfoBanner v-if="it.lawAlerts?.length" tone="warn" icon="alert-circle" title="กฎหมายที่อ้างอิงมีการเปลี่ยนแปลงหลังผู้ดูแลระบบทบทวนข้อกำหนดนี้"
                   :message="`${it.lawAlerts.map(a => `${a.lawName}: ${a.message}`).join(' · ')} — ผู้ดูแลระบบยังไม่ได้ทบทวนข้อกำหนดนี้ ควรตรวจกับตัวบทล่าสุดก่อนใช้`" />
       <div class="stack s8">
         <div class="row" style="gap:8px"><span class="cap muted">สรุปเงื่อนไขและข้อกำหนดที่ต้องปฏิบัติ</span><span class="badge b-neu">{{ SUMMARY_LABEL }}</span></div>
@@ -101,7 +101,8 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
             <div v-if="officialLink(ref)" class="cap t2 ref-meta">
               ต้นฉบับทางราชการ:
               <a :href="officialLink(ref)" target="_blank" rel="noopener">{{ ref.law?.source || officialHost(ref) }} <AppIcon name="external-link" :size="14" /></a>
-              <span v-if="isGovernmentHost(officialHost(ref))" class="badge b-sage" style="margin-left:6px">เว็บไซต์หน่วยงานรัฐ ({{ officialHost(ref) }})</span>
+              <span v-if="isOfficialText(ref.law)" class="badge b-sage" style="margin-left:6px" :title="`ข้อความตัวบทนำเข้าจาก ${officialHost(ref)}`">ตัวบทจากแหล่งทางราชการ</span>
+              <span v-else-if="isGovernmentHost(officialHost(ref))" class="badge b-sage" style="margin-left:6px">เว็บไซต์หน่วยงานรัฐ ({{ officialHost(ref) }})</span>
             </div>
             <details v-if="ref.sections?.length" class="law-details">
               <summary>ดูถ้อยคำในกฎหมาย ({{ sectionLabels(ref) }})</summary>

@@ -55,3 +55,21 @@ test('source hosts', () => {
   assert.ok(!isGovernmentHost('example.org'))
   assert.ok(!isGovernmentHost('fakego.th'))
 })
+
+test('newest effective date of the cited laws', async () => {
+  const { latestEffectiveOn } = await import('../../src/subsystems/plant-activity/lib/citations.js')
+  assert.equal(latestEffectiveOn([{ law: { effectiveOn: '2017-02-12' } }, { law: { effectiveOn: '2023-06-22' } }, { kind: 'external' }]), '2023-06-22')
+  assert.equal(latestEffectiveOn([{ kind: 'external', url: 'https://www.doa.go.th/x.pdf' }]), null)
+  assert.equal(latestEffectiveOn([{ law: { effectiveOn: '' } }, null]), null)
+  assert.equal(latestEffectiveOn(undefined), null)
+})
+
+test('law text from a government source', async () => {
+  const { isOfficialText } = await import('../../src/subsystems/plant-activity/lib/citations.js')
+  const ocs = 'https://searchlaw.ocs.go.th/council-of-state/#/public/doc/abc'
+  assert.equal(isOfficialText({ source: 'สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)', sourceUrl: ocs }), true)
+  assert.equal(isOfficialText({ source: 'เว็บไซต์ทั่วไป', sourceUrl: 'https://example.com/law' }), false)
+  assert.equal(isOfficialText({ source: '', sourceUrl: ocs }), false)
+  assert.equal(isOfficialText({ source: 'x', sourceUrl: 'https://evil.com/?go.th' }), false)
+  assert.equal(isOfficialText(null), false)
+})

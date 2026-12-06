@@ -56,3 +56,14 @@ export function hostOf (url) {
 
 /** Thai government domains (.go.th) and the Royal Gazette site. */
 export const isGovernmentHost = host => /(^|\.)go\.th$/.test(host || '')
+
+/** The newest date on which the wording of a cited law took effect (ISO yyyy-mm-dd), from the law references that carry
+ *  the law's current version. Null when no cited law has one (for example only external notices are cited). */
+export function latestEffectiveOn (references) {
+  const dates = (references || []).map(r => r?.law?.effectiveOn).filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d))
+  return dates.length ? dates.sort().at(-1) : null
+}
+
+/** True when the text of a cited law was taken from a government source: the law names its source and its source link
+ *  is on a Thai government site (the Office of the Council of State, searchlaw.ocs.go.th). */
+export const isOfficialText = law => !!law?.source && isGovernmentHost(hostOf(law.sourceUrl))
