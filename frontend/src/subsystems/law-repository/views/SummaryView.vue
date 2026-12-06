@@ -12,6 +12,7 @@ import SummaryBody from '@/subsystems/law-repository/components/SummaryBody.vue'
 import VerificationBadge from '@/subsystems/law-repository/components/VerificationBadge.vue'
 import { useLawQuery } from '@/subsystems/law-repository/composables/useLawQuery'
 import { currentVersion, versionsDesc, summaryOf, verificationStatus } from '@/subsystems/law-repository/store/repository'
+import OfficialSourceBadge from '@/subsystems/law-repository/components/OfficialSourceBadge.vue'
 import { fmtD, fmtDL } from '@/shared/utils/format'
 
 const { lawId, law, setQuery, route } = useLawQuery()
@@ -79,7 +80,7 @@ const pickLaw = id => setQuery({ law: id, ver: undefined })
       </section>
       <section class="card tight">
         <h3>แหล่งที่มาต้นฉบับ</h3>
-        <p class="t2 cap">{{ law.source }}</p>
+        <p class="t2 cap">{{ law.source }} <OfficialSourceBadge :law="law" /></p>
         <BaseButton variant="outline" icon="external-link" :href="law.sourceUrl">เปิดเอกสารต้นฉบับ</BaseButton>
       </section>
     </aside>

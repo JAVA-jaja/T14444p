@@ -7,6 +7,7 @@ import PageHeader from '@/shared/ui/PageHeader.vue'
 import FormField from '@/shared/ui/FormField.vue'
 import StateBlock from '@/shared/ui/StateBlock.vue'
 import LawStatusBadge from '@/subsystems/law-repository/components/LawStatusBadge.vue'
+import OfficialSourceBadge from '@/subsystems/law-repository/components/OfficialSourceBadge.vue'
 import { repo, currentVersion } from '@/subsystems/law-repository/store/repository'
 import { LAW_TYPES } from '@/subsystems/law-repository/config/lookups'
 import { fmtD } from '@/shared/utils/format'
@@ -32,14 +33,14 @@ const rows = computed(() => repo.laws.filter(l => (!q.value || l.name.includes(q
 
   <div v-if="rows.length" class="tbl-wrap cards">
     <table class="tbl cards">
-      <thead><tr><th>ชื่อกฎหมาย</th><th>ประเภท</th><th>สถานะ</th><th>แหล่งที่มา</th><th>ปรับปรุงล่าสุด</th><th>การดำเนินการ</th></tr></thead>
+      <thead><tr><th>ชื่อกฎหมาย</th><th>ประเภท</th><th>สถานะ</th><th>แหล่งที่มา</th><th>มีผลใช้บังคับ (ฉบับปัจจุบัน)</th><th>การดำเนินการ</th></tr></thead>
       <tbody>
         <tr v-for="l in rows" :key="l.id">
           <td class="name" data-label="ชื่อกฎหมาย">{{ l.name }}<div class="cap t2" style="font-weight:400">ฉบับปัจจุบัน: ฉบับที่ {{ currentVersion(l).no }}</div></td>
           <td data-label="ประเภท">{{ l.type }}</td>
           <td data-label="สถานะ"><LawStatusBadge :status="l.status" /></td>
-          <td data-label="แหล่งที่มา">{{ l.source }}</td>
-          <td data-label="ปรับปรุงล่าสุด" class="num">{{ fmtD(l.updatedAt) }}</td>
+          <td data-label="แหล่งที่มา">{{ l.source }}<div><OfficialSourceBadge :law="l" /></div></td>
+          <td data-label="มีผลใช้บังคับ (ฉบับปัจจุบัน)" class="num">{{ currentVersion(l).effectiveOn ? fmtD(currentVersion(l).effectiveOn) : '–' }}</td>
           <td>
             <div class="row" style="gap:4px;flex-wrap:nowrap">
               <BaseButton variant="ghost" icon="pencil" :to="{ name: 'law-form', params: { id: l.id } }">แก้ไข</BaseButton>

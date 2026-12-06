@@ -7,6 +7,7 @@ import FormField from '@/shared/ui/FormField.vue'
 import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import StateBlock from '@/shared/ui/StateBlock.vue'
 import LawStatusBadge from '@/subsystems/law-repository/components/LawStatusBadge.vue'
+import OfficialSourceBadge from '@/subsystems/law-repository/components/OfficialSourceBadge.vue'
 import VersionBadge from '@/subsystems/law-repository/components/VersionBadge.vue'
 import VerificationBadge from '@/subsystems/law-repository/components/VerificationBadge.vue'
 import TopicTags from '@/subsystems/law-repository/components/TopicTags.vue'
@@ -71,7 +72,7 @@ const readVersion = no => setQuery({ tab: 'content', ver: no })
             <div><dt>ชื่อกฎหมาย</dt><dd>{{ law.name }}</dd></div>
             <div><dt>ประเภทกฎหมาย</dt><dd>{{ law.type }}</dd></div>
             <div><dt>สถานะ</dt><dd><LawStatusBadge :status="law.status" /></dd></div>
-            <div><dt>แหล่งที่มา</dt><dd><a :href="law.sourceUrl" target="_blank" rel="noopener">{{ law.source }} <AppIcon name="external-link" :size="14" /></a></dd></div>
+            <div><dt>แหล่งที่มา</dt><dd><a :href="law.sourceUrl" target="_blank" rel="noopener">{{ law.source }} <AppIcon name="external-link" :size="14" /></a> <OfficialSourceBadge :law="law" /></dd></div>
             <div><dt>วันที่ประกาศ (ฉบับปัจจุบัน)</dt><dd class="num">{{ fmtDL(cur.publishedOn) }}</dd></div>
             <div><dt>วันที่มีผลใช้บังคับ (ฉบับปัจจุบัน)</dt><dd class="num">{{ fmtDL(cur.effectiveOn) }}</dd></div>
             <div><dt>เวอร์ชัน</dt><dd>ฉบับที่ {{ cur.no }} (ฉบับปัจจุบัน) · มีทั้งหมด {{ law.versions.length }} ฉบับ</dd></div>

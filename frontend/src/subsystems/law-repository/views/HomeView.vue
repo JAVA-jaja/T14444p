@@ -12,6 +12,8 @@ import { breadcrumbs } from '@/shared/composables/useLayout'
 import { resetCriteria, runSearch, NEED_CONDITION_MSG } from '@/subsystems/law-repository/composables/useSearch'
 import { toast } from '@/shared/composables/useFeedback'
 import { repo, currentVersion, verificationStatus } from '@/subsystems/law-repository/store/repository'
+import { byEffectiveDesc } from '@/subsystems/law-repository/lib/officialSource'
+import OfficialSourceBadge from '@/subsystems/law-repository/components/OfficialSourceBadge.vue'
 import { fmtD } from '@/shared/utils/format'
 
 const router = useRouter()
@@ -20,7 +22,8 @@ breadcrumbs.value = [{ label: 'หน้าหลัก' }]
 
 const keyword = ref('')
 const quick = computed(() => QUICK_LINKS[state.role])
-const recent = computed(() => [...repo.laws].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 4))
+/* Newest laws by the date their current wording took effect (from the official source), not by when we edited them. */
+const recent = computed(() => byEffectiveDesc(repo.laws).slice(0, 4))
 const rowCheck = l => { const c = currentVersion(l); return { c, s: verificationStatus(l.id, 'version', c.no) } }
 
 function searchFor (kw) {
@@ -61,19 +64,19 @@ function searchFor (kw) {
 
   <section class="card" aria-labelledby="h-recent">
     <div class="row">
-      <h2 id="h-recent">กฎหมายที่ปรับปรุงข้อมูลล่าสุด</h2>
+      <h2 id="h-recent">กฎหมายที่มีผลใช้บังคับล่าสุด</h2>
       <span class="spacer" />
       <BaseButton v-if="can('law.manage')" variant="ghost" icon="chevron-right" :to="{ name: 'laws' }">ดูรายการกฎหมายทั้งหมด</BaseButton>
     </div>
     <div class="tbl-wrap cards">
       <table class="tbl cards">
-        <thead><tr><th>ชื่อกฎหมาย</th><th>ประเภท</th><th>สถานะ</th><th>ปรับปรุงข้อมูลล่าสุด</th><th>ตรวจสอบความถูกต้องล่าสุด</th><th><span class="sr">การดำเนินการ</span></th></tr></thead>
+        <thead><tr><th>ชื่อกฎหมาย</th><th>ประเภท</th><th>สถานะ</th><th>มีผลใช้บังคับ (ฉบับปัจจุบัน)</th><th>ตรวจสอบความถูกต้องล่าสุด</th><th><span class="sr">การดำเนินการ</span></th></tr></thead>
         <tbody>
           <tr v-for="l in recent" :key="l.id">
-            <td class="name" data-label="ชื่อกฎหมาย">{{ l.name }}</td>
+            <td class="name" data-label="ชื่อกฎหมาย">{{ l.name }}<div><OfficialSourceBadge :law="l" /></div></td>
             <td data-label="ประเภท">{{ l.type }}</td>
             <td data-label="สถานะ"><LawStatusBadge :status="l.status" /></td>
-            <td data-label="ปรับปรุงข้อมูลล่าสุด" class="num">{{ fmtD(l.updatedAt) }}</td>
+            <td data-label="มีผลใช้บังคับ (ฉบับปัจจุบัน)" class="num">{{ rowCheck(l).c.effectiveOn ? fmtD(rowCheck(l).c.effectiveOn) : '–' }}</td>
             <td data-label="ตรวจสอบความถูกต้องล่าสุด (ฉบับปัจจุบัน)">
               <div class="stack">
                 <VerificationBadge :status="rowCheck(l).s.status" />
