@@ -22,11 +22,11 @@ foreach ($folder in $sets.Keys) {
   foreach ($t in $sets[$folder].tables) {
     $json = docker exec $Container mongoexport --quiet -u $User -p $Password --authenticationDatabase admin -d $Database -c $t --jsonArray --pretty --sort '{"_id":1}'
     if ($LASTEXITCODE -ne 0) { throw "export of $t failed" }
-    [System.IO.File]::WriteAllText((Join-Path $dir "$t.json"), (($json -join "`n") + "`n"), $utf8)
+    [System.IO.File]::WriteAllText((Join-Path $dir "$t.json"), (($json -join "`r`n") + "`r`n"), $utf8)
   }
   $p = $sets[$folder].prefix
   $seq = docker exec $Container mongosh --quiet -u $User -p $Password --authenticationDatabase admin $Database --eval "print(JSON.stringify(db.app_sequences.find({_id:/^$p/}).sort({_id:1}).toArray(),null,'\t'))"
   if ($LASTEXITCODE -ne 0) { throw "export of app_sequences failed" }
-  [System.IO.File]::WriteAllText((Join-Path $dir "app_sequences.json"), (($seq -join "`n") + "`n"), $utf8)
+  [System.IO.File]::WriteAllText((Join-Path $dir "app_sequences.json"), (($seq -join "`r`n") + "`r`n"), $utf8)
   Write-Host "$folder exported"
 }
