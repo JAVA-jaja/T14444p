@@ -22,6 +22,11 @@ const blank = computed(() => route.meta.layout === 'blank')
 const viewKey = computed(() => (route.matched.length > 1 ? route.matched[0].path : route.name))
 
 watch(() => route.fullPath, () => { layout.navOpen = false })
+/* A subsystem may ask for its own reading layout (ui in src/subsystems/index.js); it is set on <html> so dialogs follow it too. */
+watch(() => SUBSYSTEM_MODULES[route.meta.subsystem]?.ui, ui => {
+  if (ui) document.documentElement.dataset.ui = ui
+  else delete document.documentElement.dataset.ui
+}, { immediate: true })
 // New page (not just new filters in the URL): reset crumbs, scroll to top, move focus to the content.
 watch(() => [route.name, route.params.id, route.params.index].join('|'), async () => {
   breadcrumbs.value = null
