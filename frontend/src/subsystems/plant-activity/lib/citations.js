@@ -1,0 +1,58 @@
+/* Citations in a requirement summary ("… (พ.ร.บ.พันธุ์พืช พ.ศ. 2518 มาตรา 14 วรรคหนึ่ง)").
+   A "มาตรา N" mention becomes a link only when one of the requirement's law references carries the stored wording of
+   that section (sent by the backend as references[].sections). Nothing here makes up law text. Plain JS, no imports,
+   so it can be tested with `node --test`. */
+
+const SUFFIX = 'ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ'
+const CITED = new RegExp(`มาตรา\\s*([0-9๐-๙]+)(?:\\s+(${SUFFIX})(?![ก-๙]))?`, 'g')
+
+/** "๑๔" → "14" */
+export const arabic = s => String(s).replace(/[๐-๙]/g, c => String(c.charCodeAt(0) - 0x0E50))
+
+/** The key of a mention: "14", "15 ทวิ" (same keys as the backend's LawSections.cited). */
+export const sectionKey = (num, suffix) => arabic(num) + (suffix ? ` ${suffix}` : '')
+
+/** key → [{ key, label, text, lawName, lawId }] from the requirement's law references (only sections with stored text). */
+export function sectionIndex (references = []) {
+  const index = new Map()
+  for (const ref of references || []) {
+    if (ref?.kind !== 'law') continue
+    for (const s of ref.sections || []) {
+      if (!s?.key || !s.text) continue
+      const list = index.get(s.key) || []
+      if (!list.some(x => x.lawId === ref.lawId && x.text === s.text)) {
+        list.push({ key: s.key, label: s.label || `มาตรา ${s.key}`, text: s.text, lawName: ref.law?.name || ref.title, lawId: ref.lawId })
+      }
+      index.set(s.key, list)
+    }
+  }
+  return index
+}
+
+/** One paragraph → [{ text }] and [{ text, key }] parts (key = a section that has stored wording). */
+export function splitCitations (paragraph, index) {
+  const text = String(paragraph ?? '')
+  const parts = []
+  let last = 0
+  for (const m of text.matchAll(CITED)) {
+    const key = sectionKey(m[1], m[2])
+    if (!index?.has(key)) continue
+    if (m.index > last) parts.push({ text: text.slice(last, m.index) })
+    parts.push({ text: m[0], key })
+    last = m.index + m[0].length
+  }
+  if (last < text.length || !parts.length) parts.push({ text: text.slice(last) })
+  return parts
+}
+
+/** The summary as paragraphs (one per line), each split into parts. Empty lines are dropped. */
+export const paragraphs = (conditions, index) =>
+  String(conditions ?? '').split('\n').map(p => p.trim()).filter(Boolean).map(p => splitCitations(p, index))
+
+/** Host of a link, to show which office a source comes from ("www.doa.go.th" → "doa.go.th"). Empty when not a URL. */
+export function hostOf (url) {
+  try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' }
+}
+
+/** Thai government domains (.go.th) and the Royal Gazette site. */
+export const isGovernmentHost = host => /(^|\.)go\.th$/.test(host || '')

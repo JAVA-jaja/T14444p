@@ -1,0 +1,88 @@
+package th.ac.ipm.auth.plantcheck;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.List;
+import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import th.ac.ipm.auth.plantcheck.model.Requirement;
+import th.ac.ipm.auth.plantcheck.model.RequiredDocument;
+import th.ac.ipm.auth.plantcheck.service.AdminService;
+import th.ac.ipm.auth.plantcheck.service.RequirementRules;
+import th.ac.ipm.auth.plantcheck.service.RuleStore;
+import th.ac.ipm.auth.platform.PlantDirectory;
+import th.ac.ipm.auth.platform.Sequences;
+
+/** RuleVersion.status: DRAFT → REVIEWED → PUBLISHED (data dictionary). */
+class ReviewFlowTest {
+    RuleStore rules = mock(RuleStore.class);
+    AdminService service = new AdminService(rules, PlantDirectory.demo(), new ObjectMapper(), mock(Sequences.class), mock(th.ac.ipm.auth.plantcheck.service.LawReader.class));
+    Requirement r;
+    Sequences mockSequences = mock(Sequences.class);
+    AdminService serviceWithSeq = new AdminService(rules, PlantDirectory.demo(), new ObjectMapper(), mockSequences, mock(th.ac.ipm.auth.plantcheck.service.LawReader.class));
+
+    @BeforeEach void setUp() {
+        r = RequirementRulesTest.req(RequirementRulesTest.v(1, "published", RequirementRulesTest.days(-30)), RequirementRulesTest.v(2, "draft", RequirementRulesTest.days(30)));
+        when(rules.findById("R1")).thenReturn(Optional.of(r));
+        when(rules.save(any())).thenAnswer(i -> i.getArgument(0));
+    }
+    HttpStatus status(Runnable x) { return (HttpStatus) assertThrows(ResponseStatusException.class, x::run).getStatusCode(); }
+    String draftStatus() { return r.versions.get(1).status; }
+
+    @Test void publishNeedsReviewAndAnEditSendsTheDraftBack() {
+        assertEquals(HttpStatus.CONFLICT, status(() -> service.publish("R1", "admin")), "a draft that was not reviewed cannot be published");
+        service.review("R1");
+        assertEquals("reviewed", draftStatus());
+        assertEquals("reviewed", RequirementRules.versionState(r, r.versions.get(1)));
+        assertEquals(HttpStatus.CONFLICT, status(() -> service.review("R1")));
+
+        service.updateDocuments("R1", List.of(new RequiredDocument("เอกสารใหม่", "")));
+        assertEquals("draft", draftStatus(), "editing a reviewed draft sends it back to draft");
+        assertEquals(HttpStatus.CONFLICT, status(() -> service.publish("R1", "admin")));
+
+        service.review("R1");
+        service.publish("R1", "admin");
+        assertEquals("published", draftStatus());
+        assertEquals("admin", r.versions.get(1).publishedBy);
+    }
+
+    @Test void documentsKeepMandatoryAndIssuingAgency() {
+        service.updateDocuments("R1", List.of(new RequiredDocument(" ใบรับรองสุขอนามัยพืช ", " ฉบับจริง ", true, " กรมวิชาการเกษตร "),
+                new RequiredDocument("สำเนาบัตรประชาชน", null, false, null)));
+        var docs = r.versions.get(1).documents;
+        assertEquals("ใบรับรองสุขอนามัยพืช", docs.get(0).name);
+        assertTrue(docs.get(0).mandatory); assertEquals("กรมวิชาการเกษตร", docs.get(0).issuingAgency);
+        assertFalse(docs.get(1).mandatory, "a document can be marked as not mandatory");
+        assertEquals("", docs.get(1).issuingAgency); assertEquals("", docs.get(1).note);
+        String longAgency = "ก".repeat(1000);
+        service.updateDocuments("R1", List.of(new RequiredDocument("x", "", true, longAgency)));
+        assertEquals(longAgency, r.versions.get(1).documents.get(0).issuingAgency, "no length limit (the database document gives none)");
+    }
+
+    @Test void referencesKeepTheSection() {
+        when(rules.lawExists("L10")).thenReturn(true);
+        when(rules.findAllReferences()).thenReturn(List.of());
+        var saved = new java.util.ArrayList<th.ac.ipm.auth.plantcheck.model.LegalReference>();
+        doAnswer(i -> saved.add(i.getArgument(0))).when(rules).insertReference(any());
+        when(mockSequences.next(anyString(), any())).thenReturn(1, 2, 3);
+        serviceWithSeq.createReference(new AdminService.ReferenceInput("law", "พ.ร.บ.พันธุ์พืช", "L10", null, " มาตรา 14 วรรคหนึ่ง "));
+        assertEquals("มาตรา 14 วรรคหนึ่ง", saved.get(0).section);
+        serviceWithSeq.createReference(new AdminService.ReferenceInput("external", "ประกาศ", null, "https://www.doa.go.th/x"));
+        assertEquals("", saved.get(1).section, "the section is optional");
+        String many = "มาตรา 1 ".repeat(200).trim();
+        serviceWithSeq.createReference(new AdminService.ReferenceInput("law", "x", "L10", null, many));
+        assertEquals(many, saved.get(2).section, "no length limit (the database document gives none)");
+    }
+
+    @Test void reviewNeedsThePublishCheckToPass() {
+        r.versions.get(1).title = " ";
+        assertEquals(HttpStatus.BAD_REQUEST, status(() -> service.review("R1")));
+        assertEquals("draft", draftStatus());
+    }
+}

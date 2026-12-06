@@ -5,17 +5,17 @@
    and shows the platform home page. */
 import { registerPermissions } from '@/shared/auth/permissions'
 
-/* Example entry (one per subsystem):
-import * as certRoutes from './cert/routes'
-import * as certNav from './cert/navigation'
-import * as certPermissions from './cert/permissions'
+import * as plantRoutes from './plant-activity/routes'
+import * as plantNav from './plant-activity/navigation'
+import * as plantPermissions from './plant-activity/permissions'
 
+const MODULES = [
   {
-    index: certRoutes.CERT_SUBSYSTEM, home: 'cert.home', routes: certRoutes.routes,
-    nav: certNav.NAV, parentRoute: certNav.PARENT_ROUTE, permissions: certPermissions
+    index: plantRoutes.PLANT_SUBSYSTEM, home: 'plant.home',
+    routes: plantRoutes.plantRoutes,
+    nav: plantNav.NAV, parentRoute: plantNav.PARENT_ROUTE, permissions: plantPermissions
   }
-*/
-const MODULES = []
+]
 
 MODULES.forEach(m => registerPermissions(m.permissions))
 

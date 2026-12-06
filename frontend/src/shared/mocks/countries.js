@@ -1,12 +1,12 @@
-/* Demo stand-in for the platform's central country list (ข้อมูลกลางของแพลตฟอร์ม) — ข้อมูลสาธิต.
-   No subsystem manages countries; replace with the platform API when it exists. */
-export const COUNTRIES = [
-  { code: 'CN', name: 'จีน' }, { code: 'JP', name: 'ญี่ปุ่น' }, { code: 'VN', name: 'เวียดนาม' },
-  { code: 'LA', name: 'ลาว' }, { code: 'MY', name: 'มาเลเซีย' }, { code: 'US', name: 'สหรัฐอเมริกา' }
-]
-export const countryNameSync = code => COUNTRIES.find(c => c.code === code)?.name || code
+/* Country list used when the backend is not used. Not demo data: it is the real ISO 3166-1 list
+   (src/shared/data/countries.js, the same as the backend's table Country). */
+import { COUNTRY_LIST } from '@/shared/data/countries'
+
+export const COUNTRIES = COUNTRY_LIST
+const byCode = new Map(COUNTRY_LIST.map(c => [c.code, c]))
+export const countryNameSync = code => byCode.get(code)?.name || code
 
 export async function listCountries () {
   await new Promise(r => setTimeout(r, 150))
-  return COUNTRIES.map(c => ({ ...c }))
+  return COUNTRY_LIST.map(c => ({ ...c }))
 }

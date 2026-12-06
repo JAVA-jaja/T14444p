@@ -459,6 +459,22 @@ code.cls{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:v
 .req-item .rh{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
 .req-item .rh h3{flex:1 1 260px}
 .doclist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.cited{display:flex;flex-direction:column;gap:8px}
+.cited-p p{margin:0}
+.cite-btn{display:inline;border:0;background:var(--olive-bg);color:var(--olive-ink);border-radius:4px;padding:0 4px;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.cite-btn:hover,.cite-btn[aria-expanded="true"]{background:var(--olive-ink);color:#fff}
+.cite-btn:focus-visible{outline:2px solid var(--olive-ink);outline-offset:2px}
+.law-words{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.law-words blockquote,.law-details blockquote{margin:0;padding:10px 12px;border-left:3px solid var(--olive);background:var(--subtle);border-radius:0 6px 6px 0;white-space:pre-line;font-size:14px;line-height:1.7}
+.ref-li{display:list-item}
+.ref-meta{display:block;margin-top:2px}
+.ref-note{display:block}
+.law-details{margin-top:6px}
+.law-details summary{cursor:pointer;color:var(--olive-ink);font-size:13px;font-weight:600}
+.law-details[open] summary{margin-bottom:8px}
+.law-details > div{margin-top:8px}
+.provenance{border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.provenance .doclist{font-size:13px}
 .print-only{display:none}
 @media print{
   @page{margin:14mm}

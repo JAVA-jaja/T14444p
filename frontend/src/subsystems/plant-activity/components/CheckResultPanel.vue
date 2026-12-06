@@ -1,0 +1,144 @@
+<script setup>
+/* U4: the result of a requirement check — used on the result step, the history detail and the print page.
+   Shows the overall verdict (strictest wins), every requirement used with its version, documents,
+   legal references, variety status and warnings. When nothing matches it says so, never "no permit needed". */
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import AppIcon from '@/shared/ui/AppIcon.vue'
+import InfoBanner from '@/shared/ui/InfoBanner.vue'
+import PermitBadge from './PermitBadge.vue'
+import CitedSummary from './CitedSummary.vue'
+import { activityLabel, PERMIT, VERDICT, JURISDICTION, DISCLAIMER, SUMMARY_LABEL, EXPERT_REVIEW } from '@/subsystems/plant-activity/config/lookups'
+import { hostOf, isGovernmentHost } from '@/subsystems/plant-activity/lib/citations'
+import { fmtD, fmtDT } from '@/shared/utils/format'
+
+const props = defineProps({ result: { type: Object, required: true } })
+/* Law references open ระบบคลังกฎหมายและมาตรฐาน only when that subsystem is installed in this app. */
+const hasLawPage = useRouter().hasRoute('law')
+const r = computed(() => props.result)
+const hasDocs = computed(() => r.value.documents.length > 0)
+/* Where a reference can be read in its official form: the law's source (Office of the Council of State) or the link. */
+const officialLink = ref => ref.law?.sourceUrl || ref.url || null
+const officialHost = ref => hostOf(officialLink(ref))
+const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
+</script>
+
+<template>
+  <section class="card" aria-labelledby="h-sel">
+    <h2 id="h-sel" style="font-size:18px">ข้อมูลที่ใช้ตรวจสอบ</h2>
+    <dl class="kv">
+      <div><dt>ชนิดพืช</dt><dd>{{ r.input.plantName }} <span class="cap t2">({{ r.input.plantId }})</span></dd></div>
+      <div><dt>กิจกรรม</dt><dd>{{ activityLabel(r.input.activity) }}</dd></div>
+      <div v-if="r.input.varietyName"><dt>พันธุ์พืช</dt><dd>{{ r.input.varietyName }}</dd></div>
+      <div v-if="r.input.countryName"><dt>ประเทศปลายทาง</dt><dd>{{ r.input.countryName }}</dd></div>
+      <div><dt>วันที่เรียกดูผล</dt><dd class="num">{{ fmtDT(r.checkedAt) }}</dd></div>
+    </dl>
+  </section>
+
+  <section :class="['verdict', r.overall]" aria-labelledby="h-verdict">
+    <span class="vi"><AppIcon :name="PERMIT[r.overall].icon" :size="28" /></span>
+    <div class="stack s8">
+      <span class="cap strong">ผลรวมการตรวจสอบ</span>
+      <h2 id="h-verdict">{{ VERDICT[r.overall].title }}</h2>
+      <p>{{ VERDICT[r.overall].text }}</p>
+      <span v-if="r.items.length" class="cap t2">คำนวณจากข้อกำหนด {{ r.items.length }} รายการ ·
+        <template v-for="(k, i) in ['required', 'conditional', 'not_required'].filter(k => r.items.some(x => x.permit === k))" :key="k">{{ i ? ' · ' : '' }}{{ PERMIT[k].label }} {{ r.items.filter(x => x.permit === k).length }}</template>
+      </span>
+    </div>
+  </section>
+
+  <InfoBanner v-for="w in r.warnings" :key="w" tone="warn" icon="alert-circle" title="ข้อมูลไม่เพียงพอหรือมีเงื่อนไขเพิ่มเติม" :message="w" />
+
+  <section v-if="r.varietyStatus" class="card tight" aria-labelledby="h-vstat">
+    <h3 id="h-vstat">สถานะพันธุ์พืชจากทะเบียนพันธุ์พืช</h3>
+    <div class="row" style="gap:8px">
+      <b>{{ r.varietyStatus.name }}</b>
+      <span :class="['badge', r.varietyStatus.registered ? 'b-ok' : 'b-neu']">{{ r.varietyStatus.registered ? 'ขึ้นทะเบียนแล้ว' : 'ยังไม่ขึ้นทะเบียน' }}</span>
+      <span :class="['badge', r.varietyStatus.protected ? 'b-warn' : 'b-neu']">{{ r.varietyStatus.protected ? 'เป็นพันธุ์ที่ได้รับความคุ้มครอง' : 'ไม่ได้รับความคุ้มครอง' }}</span>
+    </div>
+    <p class="cap t2">ระบบนี้อ่านสถานะจากระบบทะเบียนพันธุ์พืชเท่านั้น ไม่ได้ดำเนินการจดทะเบียนหรือขึ้นทะเบียนพันธุ์</p>
+  </section>
+
+  <section v-if="r.items.length" class="stack s12" aria-labelledby="h-items">
+    <h2 id="h-items" style="font-size:18px">ข้อกำหนดที่นำมาคำนวณ ({{ r.items.length }} รายการ)</h2>
+    <article v-for="it in r.items" :key="it.requirementId" class="req-item">
+      <div class="rh">
+        <h3>{{ it.title }}</h3>
+        <PermitBadge :value="it.permit" />
+      </div>
+      <div class="row cap t2 num" style="gap:16px">
+        <span class="tag">{{ JURISDICTION[it.jurisdiction] }}{{ it.countryName ? ` · ${it.countryName}` : '' }}</span>
+        <span>รหัส {{ it.code }}</span><span>ฉบับที่ {{ it.versionNo }}</span><span>มีผลบังคับใช้ {{ fmtD(it.effectiveFrom) }}</span>
+        <span v-if="it.dataAsOf">ข้อมูลข้อกำหนด ณ {{ fmtD(it.dataAsOf) }}</span>
+      </div>
+      <InfoBanner v-if="it.lawAlerts?.length" tone="warn" icon="alert-circle" title="กฎหมายที่อ้างอิงมีการเปลี่ยนแปลงหลังวันที่ของข้อมูลนี้"
+                  :message="`${it.lawAlerts.map(a => `${a.lawName}: ${a.message}`).join(' · ')} — ผู้ดูแลระบบยังไม่ได้ทบทวนข้อกำหนดนี้ ควรตรวจกับตัวบทล่าสุดก่อนใช้`" />
+      <div class="stack s8">
+        <div class="row" style="gap:8px"><span class="cap muted">สรุปเงื่อนไขและข้อกำหนดที่ต้องปฏิบัติ</span><span class="badge b-neu">{{ SUMMARY_LABEL }}</span></div>
+        <CitedSummary :text="it.conditions" :references="it.references" :id-prefix="`law-${it.requirementId}`" />
+        <p v-if="it.references.some(x => x.sections?.length)" class="cap t2">กดที่เลขมาตราเพื่อดูถ้อยคำในกฎหมาย ถ้าข้อความสรุปต่างจากตัวบท ให้ยึดตัวบท</p>
+      </div>
+      <div class="stack s8">
+        <span class="cap muted">เอกสารที่ต้องเตรียม</span>
+        <ul v-if="it.documents.length" class="doclist"><li v-for="d in it.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span><span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span><span v-if="d.note" class="cap t2"> — {{ d.note }}</span></li></ul>
+        <p v-else class="cap t2">ไม่มีข้อมูลเอกสารที่จำเป็นในระบบสำหรับข้อกำหนดนี้</p>
+      </div>
+      <div class="stack s8">
+        <span class="cap muted">แหล่งอ้างอิงกฎหมาย</span>
+        <ul v-if="it.references.length" class="doclist">
+          <li v-for="ref in it.references" :key="ref.title" class="ref-li">
+            <RouterLink v-if="ref.kind === 'law' && ref.lawId && hasLawPage" :to="{ name: 'law', params: { id: ref.lawId } }">{{ ref.title }}</RouterLink>
+            <a v-else-if="ref.url" :href="ref.url" target="_blank" rel="noopener">{{ ref.title }} <AppIcon name="external-link" :size="14" /></a>
+            <span v-else>{{ ref.title }}</span>
+            <span v-if="ref.section"> · {{ ref.section }}</span>
+            <span class="cap t2"> · {{ ref.kind === 'law' ? 'ระบบคลังกฎหมายและมาตรฐาน' : 'แหล่งภายนอก' }}</span>
+            <div v-if="ref.law" class="cap t2 ref-meta">
+              <span v-if="ref.law.versionNo">ฉบับที่ {{ ref.law.versionNo }} ในคลังกฎหมาย</span>
+              <span v-if="ref.law.effectiveOn"> · ถ้อยคำมีผลใช้บังคับ {{ fmtD(ref.law.effectiveOn) }}</span>
+              <span v-if="ref.law.status"> · สถานะ {{ ref.law.status }}</span>
+              <span v-if="ref.law.changeNote" class="ref-note">ที่มาของฉบับนี้: {{ ref.law.changeNote }}</span>
+            </div>
+            <div v-if="officialLink(ref)" class="cap t2 ref-meta">
+              ต้นฉบับทางราชการ:
+              <a :href="officialLink(ref)" target="_blank" rel="noopener">{{ ref.law?.source || officialHost(ref) }} <AppIcon name="external-link" :size="14" /></a>
+              <span v-if="isGovernmentHost(officialHost(ref))" class="badge b-sage" style="margin-left:6px">เว็บไซต์หน่วยงานรัฐ ({{ officialHost(ref) }})</span>
+            </div>
+            <details v-if="ref.sections?.length" class="law-details">
+              <summary>ดูถ้อยคำในกฎหมาย ({{ sectionLabels(ref) }})</summary>
+              <div v-for="s in ref.sections" :key="s.key" class="stack s8">
+                <span class="cap strong">{{ s.label }}</span>
+                <blockquote>{{ s.text }}</blockquote>
+              </div>
+            </details>
+          </li>
+        </ul>
+        <p v-else class="cap t2">ไม่มีข้อมูลแหล่งอ้างอิงกฎหมายที่เกี่ยวข้อง</p>
+      </div>
+      <div class="provenance cap t2">
+        <span class="cap muted">ที่มาและการตรวจทานของข้อมูลนี้</span>
+        <ul class="doclist">
+          <li v-if="it.publishedAt">เรียบเรียงและเผยแพร่โดยผู้ดูแลระบบ{{ it.publishedBy ? ` (${it.publishedBy})` : '' }} เมื่อ {{ fmtD(it.publishedAt) }}</li>
+          <li v-if="it.lawsReviewedAt">ทบทวนการเปลี่ยนแปลงของกฎหมายที่อ้างอิงล่าสุด {{ fmtD(it.lawsReviewedAt) }}</li>
+          <li>{{ EXPERT_REVIEW }}</li>
+        </ul>
+        <details v-if="it.sourceNote" class="law-details">
+          <summary>บันทึกที่มาของข้อมูล</summary>
+          <p>{{ it.sourceNote }}</p>
+        </details>
+      </div>
+    </article>
+  </section>
+
+  <section v-if="r.items.length" class="card" aria-labelledby="h-docs">
+    <h2 id="h-docs" style="font-size:18px">สรุปเอกสารที่ต้องเตรียมทั้งหมด</h2>
+    <ul v-if="hasDocs" class="doclist">
+      <li v-for="d in r.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span>
+        <span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span> <span class="cap t2">(ตามข้อกำหนด {{ d.from.join(', ') }})</span></li>
+    </ul>
+    <p v-else class="t2">ไม่มีข้อมูลเอกสารที่จำเป็นในรายการข้อกำหนดที่พบ</p>
+  </section>
+
+  <p class="cap t2 row" style="gap:8px;background:var(--subtle);border-radius:8px;padding:12px;flex-wrap:nowrap;align-items:flex-start">
+    <AppIcon name="info" :size="16" /><span>{{ DISCLAIMER }}</span>
+  </p>
+</template>
