@@ -1,0 +1,33 @@
+[{
+	"_id": "874c17e3-0994-46e1-86ab-590795713daa",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"plantId": "PLT-000615",
+	"relation": "ใช้บังคับกับพันธุ์พืชนี้",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.lawrepo.db.LawPlant"
+},
+{
+	"_id": "99cf0b34-918d-41bf-b3db-11c8f3aff20b",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"plantId": "PLT-000311",
+	"relation": "ใช้บังคับกับพันธุ์พืชนี้",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.lawrepo.db.LawPlant"
+},
+{
+	"_id": "ba99b26b-ca01-42c5-9a96-46cd21eaa4e4",
+	"lawId": "6e777c13-1cd4-467f-94b7-309088a58995",
+	"plantId": "PLT-000502",
+	"relation": "มาตรฐานการผลิตพืชนี้",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.lawrepo.db.LawPlant"
+},
+{
+	"_id": "da601417-fa5f-4336-99f7-9bdeee7c3330",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"plantId": "PLT-000123",
+	"relation": "ใช้บังคับกับพันธุ์พืชนี้",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.lawrepo.db.LawPlant"
+}]
+

@@ -1,0 +1,18 @@
+[
+	{
+		"_id": "law.edit",
+		"value": 80
+	},
+	{
+		"_id": "law.law",
+		"value": 22
+	},
+	{
+		"_id": "law.topic",
+		"value": 11
+	},
+	{
+		"_id": "law.verification",
+		"value": 35
+	}
+]

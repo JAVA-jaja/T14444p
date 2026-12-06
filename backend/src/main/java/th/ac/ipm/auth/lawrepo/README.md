@@ -11,7 +11,7 @@ Spring Boot + MongoDB · package `th.ac.ipm.auth.lawrepo` (อยู่ใต้
 | `service/LawService` | 3.1 ข้อมูลหลัก · 3.2 เวอร์ชัน · 3.6 ผลการตรวจสอบ · 3.8 หัวข้อและการเชื่อมโยงพืช — ทุกการแก้ไขบันทึกประวัติ (`revision_history`) |
 | `service/SearchService` | 3.3–3.4 ค้นหา (คำค้นในชื่อ/เนื้อหา/สรุป + ตัวกรอง) และบันทึกประวัติการค้นหาของผู้ใช้ |
 | `service/LawImportService`, `ocs/` | นำเข้ากฎหมายจริงจากฐานข้อมูลกฎหมายของ**สำนักงานคณะกรรมการกฤษฎีกา** (ด้านล่าง) |
-| `service/LawDemoDataSeeder` | ใส่ข้อมูลสาธิตเมื่อฐานข้อมูลว่าง ชุดเดียวกับหน้าเว็บ (ปิดด้วย `app.law-repository.seed-demo=false`) · ไม่ใส่ถ้าฐานข้อมูลมีเครื่องหมาย `app_settings/demo-data` ว่าลบข้อมูลสาธิตแล้ว |
+| `service/LawDemoDataSeeder` | ใส่ข้อมูลสาธิตเมื่อฐานข้อมูลว่าง ชุดเดียวกับหน้าเว็บ (ปิดด้วย `app.law-repository.seed-demo=false`) · ไม่ใส่ถ้าฐานข้อมูลมีเครื่องหมาย `app_settings/demo-data` ว่าลบข้อมูลสาธิตแล้ว · ปกติไม่ได้ใช้ เพราะ `../platform/SeedDataLoader` ใส่ข้อมูลจริงจาก `seed-data/law-repository/` ก่อน (ปิดด้วย `SEED_DATA=false`) |
 | `web/LawRepositoryController` | ทุก endpoint (ด้านล่าง) |
 
 ใช้ร่วมกับระบบตรวจสอบข้อกำหนดฯ ใน `../platform/`: `CurrentUser` (ผู้ใช้ชั่วคราวจาก header), `PlantDirectory`
