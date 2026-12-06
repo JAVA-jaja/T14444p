@@ -68,7 +68,7 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
       </div>
       <div class="row cap t2 num" style="gap:16px">
         <span class="tag">{{ JURISDICTION[it.jurisdiction] }}{{ it.countryName ? ` · ${it.countryName}` : '' }}</span>
-        <span>รหัส {{ it.code }}</span><span>ฉบับที่ {{ it.versionNo }}</span><span>มีผลบังคับใช้ {{ fmtD(it.effectiveFrom) }}</span>
+        <span>รหัส {{ it.code }}</span><span>ฉบับที่ {{ it.versionNo }}</span><span title="วันที่ผู้ดูแลระบบกำหนดให้ข้อกำหนดฉบับนี้เริ่มใช้ในระบบ ไม่ใช่วันที่กฎหมายมีผล">ข้อกำหนดฉบับนี้ใช้ตั้งแต่ {{ fmtD(it.effectiveFrom) }}</span>
         <span v-if="latestEffectiveOn(it.references)" title="วันที่ถ้อยคำของกฎหมายที่อ้างอิงมีผลใช้บังคับ ตามข้อมูลจากสำนักงานคณะกรรมการกฤษฎีกา (ถ้าอ้างหลายฉบับ แสดงวันที่ล่าสุด)">กฎหมายที่อ้างอิงมีผลใช้บังคับ {{ fmtD(latestEffectiveOn(it.references)) }}</span>
       </div>
       <InfoBanner v-if="it.lawAlerts?.length" tone="warn" icon="alert-circle" title="กฎหมายที่อ้างอิงมีการเปลี่ยนแปลงหลังผู้ดูแลระบบทบทวนข้อกำหนดนี้"
