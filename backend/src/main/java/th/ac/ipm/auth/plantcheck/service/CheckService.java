@@ -182,8 +182,8 @@ public class CheckService {
         return docs;
     }
 
-    /** Which requirement asks for a document and under which condition (its note, "" = always), so the summary keeps
-     *  conditions such as "เฉพาะการแลกเปลี่ยนเพื่อการค้า" instead of listing the document as always needed. */
+    /** Which requirement asks for a document and that requirement's note on it (a condition or how to provide it), so the summary keeps
+     *  notes such as "เฉพาะการแลกเปลี่ยนเพื่อการค้า" instead of dropping them when the document is listed once. */
     private static Map<String, Object> use(Map<String, Object> item, Map<?, ?> doc) {
         Map<String, Object> u = new LinkedHashMap<>();
         u.put("code", item.get("code")); u.put("note", doc.get("note") == null ? "" : doc.get("note"));

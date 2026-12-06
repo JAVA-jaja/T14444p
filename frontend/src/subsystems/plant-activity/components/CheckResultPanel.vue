@@ -20,7 +20,7 @@ const hasDocs = computed(() => r.value.documents.length > 0)
 /* Where a reference can be read in its official form: the law's source (Office of the Council of State) or the link. */
 const officialLink = ref => ref.law?.sourceUrl || ref.url || null
 const officialHost = ref => hostOf(officialLink(ref))
-/* One line per requirement that asks for the document, with its condition (older saved results have only "from"). */
+/* One line per requirement that asks for the document, with that requirement's note on it (for example "เฉพาะการแลกเปลี่ยนเพื่อการค้า"); older saved results have only "from". */
 const docUses = d => d.uses?.length ? d.uses : (d.from || []).map(code => ({ code, note: d.from.length === 1 ? (d.note || '') : null })) // null = not known
 /* Folded legal summaries are opened for printing, then put back. */
 let reopened = []
@@ -153,9 +153,7 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
         <span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span>
         <ul class="doc-uses cap t2">
           <li v-for="u in docUses(d)" :key="u.code">
-            <template v-if="u.note"><strong class="strong">ต้องมีเฉพาะกรณี:</strong> {{ u.note }} </template>
-            <template v-else-if="u.note === ''">ต้องมีทุกกรณี </template>
-            <span>&nbsp;(ตามข้อกำหนด {{ u.code }})</span>
+            ตามข้อกำหนด {{ u.code }}<template v-if="u.note">: <span class="strong">{{ u.note }}</span></template>
           </li>
         </ul></li>
     </ul>

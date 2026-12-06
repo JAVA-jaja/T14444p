@@ -200,7 +200,7 @@ class CheckServiceTest {
         b.documents = new ArrayList<>(List.of(new RequiredDocument("หนังสืออนุญาต", null, true, "")));
         @SuppressWarnings("unchecked") List<Map<String, Object>> all = (List<Map<String, Object>>) service.evaluate(new CheckInput(RICE, "sell", null, null)).get("documents");
         assertEquals(List.of(Map.of("code", "PR-001", "note", "เฉพาะการแลกเปลี่ยนเพื่อการค้า"), Map.of("code", "PR-002", "note", "")),
-                all.get(0).get("uses"), "one line per requirement with its condition; no note = always");
+                all.get(0).get("uses"), "one line per requirement with its own note");
     }
 
     @Test void theSectionFieldAlsoNamesSectionsToShow() {
