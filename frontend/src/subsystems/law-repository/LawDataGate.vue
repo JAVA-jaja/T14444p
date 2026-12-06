@@ -1,0 +1,20 @@
+<script setup>
+/* Parent of every page of ระบบคลังกฎหมายและมาตรฐาน: loads the shared law data once
+   (moved here from App.vue so the platform shell does not depend on this subsystem). */
+import { onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import StateBlock from '@/shared/ui/StateBlock.vue'
+import BaseButton from '@/shared/ui/BaseButton.vue'
+import { repo, loadAll } from '@/subsystems/law-repository/store/repository'
+
+const route = useRoute()
+onMounted(() => { if (!repo.loaded && !repo.loading) loadAll() })
+</script>
+
+<template>
+  <StateBlock v-if="!repo.loaded && repo.error" kind="error" title="โหลดข้อมูลไม่สำเร็จ" message="ไม่สามารถเชื่อมต่อระบบได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง">
+    <BaseButton icon="refresh" @click="loadAll">ลองใหม่อีกครั้ง</BaseButton>
+  </StateBlock>
+  <StateBlock v-else-if="!repo.loaded" kind="loading" title="กำลังโหลดข้อมูล…" message="กรุณารอสักครู่" />
+  <RouterView v-else :key="route.name" />
+</template>
