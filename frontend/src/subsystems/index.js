@@ -4,6 +4,9 @@
    Key = index in src/shared/config/platform.js (SUBSYSTEMS). With no entry, the shell still runs
    and shows the platform home page. */
 import { registerPermissions } from '@/shared/auth/permissions'
+import * as usersRoutes from './users/routes'
+import * as usersNav from './users/navigation'
+import * as usersPermissions from './users/permissions'
 
 import * as lawRoutes from './law-repository/routes'
 import * as lawNav from './law-repository/navigation'
@@ -22,6 +25,14 @@ const MODULES = [
     index: plantRoutes.PLANT_SUBSYSTEM, home: 'plant.home', ui: 'roomy',
     routes: plantRoutes.plantRoutes,
     nav: plantNav.NAV, parentRoute: plantNav.PARENT_ROUTE, permissions: plantPermissions
+  },
+  {
+    index: usersRoutes.USER_MANAGEMENT_SUBSYSTEM,
+    home: 'users.home',
+    routes: usersRoutes.routes,
+    nav: usersNav.NAV,
+    parentRoute: usersNav.PARENT_ROUTE,
+    permissions: usersPermissions
   }
 ]
 
