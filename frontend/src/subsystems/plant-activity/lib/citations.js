@@ -87,7 +87,46 @@ export function markTerms (paras, index) {
   if (!index?.size) return paras
   const terms = [...index.keys()].sort((a, b) => b.length - a.length)
   const used = new Set()
-  return paras.map(parts => parts.flatMap(part => (part.key ? [part] : splitTerm(part.text, terms, used))))
+  return paras.map(parts => {
+    let depth = 0 // parentheses may open in one text part and close after a section link
+    return parts.flatMap(part => {
+      if (part.key) return [part]
+      const out = []
+      for (const c of protectedChunks(part.text, depth)) {
+        depth = c.depth
+        if (c.locked) out.push({ text: c.text })
+        else out.push(...splitTerm(c.text, terms, used))
+      }
+      return out
+    })
+  })
+}
+
+/** Law names ("พ.ร.บ.คุ้มครองพันธุ์พืช พ.ศ. 2542") are names, not uses of a word: their terms are not marked. */
+const LAW_NAME = /(?:พ\.ร\.บ\.|พระราชบัญญัติ|พระราชกำหนด|พ\.ร\.ก\.|กฎกระทรวง|ประกาศ|ระเบียบ)[^()\n]*?พ\.ศ\.\s*[0-9๐-๙]{4}/g
+
+/** Splits a text into chunks that may hold marked terms and chunks that may not: text in parentheses (usually a
+ *  citation) and law names. `depth` is the parenthesis depth at the start; each chunk carries the depth after it. */
+export function protectedChunks (text, depth = 0) {
+  const locked = new Array(text.length).fill(false)
+  for (const m of text.matchAll(LAW_NAME)) for (let i = m.index; i < m.index + m[0].length; i++) locked[i] = true
+  const depths = []
+  let d = depth
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (ch === '(') d++
+    if (d > 0) locked[i] = true
+    if (ch === ')' && d > 0) d--
+    depths.push(d)
+  }
+  const chunks = []
+  for (let i = 0; i < text.length;) {
+    let j = i
+    while (j < text.length && locked[j] === locked[i]) j++
+    chunks.push({ text: text.slice(i, j), locked: locked[i], depth: depths[j - 1] })
+    i = j
+  }
+  return chunks
 }
 
 function splitTerm (text, terms, used) {

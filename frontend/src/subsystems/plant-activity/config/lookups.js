@@ -56,3 +56,10 @@ export const REQUIREMENT_STATE = {
 
 /** Label on the plain-language summary: written by the administrator, reviewed before publishing, the law comes first. */
 export const PLAIN_LABEL = 'เรียบเรียงโดยผู้ดูแลระบบ · ตรวจทานก่อนเผยแพร่ · ถ้าต่างจากตัวบท ให้ยึดตัวบท'
+
+/** Heading of the "what to do" block when the requirement has no plain summary yet (from its permit outcome only). */
+export const TODO_LEAD = {
+  required: 'ต้องขออนุญาตก่อนทำกิจกรรมนี้ เงื่อนไขมีดังนี้',
+  conditional: 'อาจต้องขออนุญาต ขึ้นกับกรณีของคุณ เงื่อนไขมีดังนี้',
+  not_required: 'ไม่ต้องขออนุญาต แต่ต้องทำตามเงื่อนไขนี้'
+}

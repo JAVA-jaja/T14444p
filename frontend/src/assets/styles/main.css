@@ -497,3 +497,13 @@ code.cls{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:v
 .cited-list > li{display:list-item}
 .plain-box{border:1px solid var(--olive);background:var(--olive-bg);border-radius:8px;padding:12px 14px}
 .plain-box .cited-list{font-size:16px;line-height:1.7}
+.todo{border-left:4px solid var(--olive);background:var(--olive-bg);border-radius:0 8px 8px 0;padding:12px 14px}
+.todo-h{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;color:var(--olive-ink)}
+.todo .cited{font-size:16px;line-height:1.75}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checklist > li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.checklist > li > svg{flex:none;margin-top:3px;color:var(--olive-ink)}
+.doc-sub{display:block;margin-top:2px}
+.trust-line{display:flex;gap:6px;align-items:flex-start;margin:0;color:var(--t2)}
+.trust-line svg{flex:none;margin-top:2px;color:var(--olive-ink)}
+.item-more > summary{font-size:14px}

@@ -90,3 +90,15 @@ test('defined terms: first use only, longest first, section links untouched', as
   const none = paragraphs('ข้อความ', new Map())
   assert.equal(markTerms(none, new Map()), none)
 })
+
+test('terms inside law names and parentheses are not marked', async () => {
+  const { termIndex, markTerms, paragraphs } = await import('../../src/subsystems/plant-activity/lib/citations.js')
+  const idx = termIndex([{ term: 'พันธุ์พืช', meaning: 'm', lawId: 'L9' }, { term: 'พืช', meaning: 'p', lawId: 'L9' }])
+  const marked = ps => ps.flat().filter(x => x.term).map(x => x.text)
+  const a = markTerms(paragraphs('ตาม พ.ร.บ.คุ้มครองพันธุ์พืช พ.ศ. 2542 ต้องขอพันธุ์พืชก่อน', new Map()), idx)
+  assert.deepEqual(marked(a), ['พันธุ์พืช'])
+  assert.equal(a[0].map(x => x.text).join(''), 'ตาม พ.ร.บ.คุ้มครองพันธุ์พืช พ.ศ. 2542 ต้องขอพันธุ์พืชก่อน')
+  const b = markTerms(paragraphs('ห้ามขาย (ตามกฎหมายพืช) แต่ปลูกพืชได้', new Map()), idx)
+  assert.deepEqual(marked(b), ['พืช'])
+  assert.ok(b[0].some(x => !x.term && x.text === '(ตามกฎหมายพืช)'))
+})
