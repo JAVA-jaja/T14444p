@@ -14,7 +14,7 @@ Spring Boot + MongoDB · package `th.ac.ipm.auth.plantcheck` (อยู่ใต
 | `../platform/CurrentUser` | ผู้ใช้และบทบาท — **ชั่วคราว** อ่านจาก header (ด้านล่าง) |
 | `../platform/Sequences` | เลข id ต่อเนื่อง (R11, PR-011, REF-6 …) แบบ atomic ใน collection `app_sequences` — บันทึกพร้อมกันไม่ได้ id ซ้ำ |
 | `../platform/ConflictHandler` | สองคนแก้ข้อกำหนดเดียวกันพร้อมกัน (`@Version rev`) → 409 “ข้อมูลนี้ถูกแก้ไขโดยผู้ใช้อื่นระหว่างนั้น …” |
-| `service/DemoDataSeeder` | ใส่ข้อมูลสาธิตเมื่อฐานข้อมูลว่าง (ปิดด้วย `PLANT_CHECK_SEED_DEMO=false`) · ไม่ใส่ถ้าฐานข้อมูลมีเครื่องหมาย `app_settings/demo-data` (`platform/DemoDataMark`) ว่าลบข้อมูลสาธิตแล้ว |
+| `service/DemoDataSeeder` | ใส่ข้อมูลสาธิตเมื่อฐานข้อมูลว่าง (ปิดด้วย `PLANT_CHECK_SEED_DEMO=false`) · ปกติไม่ได้ใช้ เพราะ `../platform/SeedDataLoader` ใส่ข้อมูลจริงจาก `seed-data/plant-check/` ก่อน (ปิดด้วย `SEED_DATA=false`) · ไม่ใส่ถ้าฐานข้อมูลมีเครื่องหมาย `app_settings/demo-data` (`platform/DemoDataMark`) ว่าลบข้อมูลสาธิตแล้ว |
 | `web/` | `PlantCheckController` (Farmer) · `PlantAdminController` (Admin) |
 
 ## Collections ใน MongoDB (ฐานข้อมูล `plant_rights_v2` บนเครื่องนี้)
@@ -57,7 +57,7 @@ mvn spring-boot:run                        # พอร์ต 8080 (เปลี�
 mvn test                                   # unit test ของทั้ง 2 ระบบ (ไม่ต้องใช้ MongoDB)
 ```
 
-backend ตัวนี้มีทั้งระบบนี้และระบบคลังกฎหมายและมาตรฐาน (`../lawrepo/`) · ล้างกลับเป็นข้อมูลสาธิต: ใช้ฐานข้อมูลใหม่ที่ว่าง
+backend ตัวนี้มีทั้งระบบนี้และระบบคลังกฎหมายและมาตรฐาน (`../lawrepo/`) · ล้างกลับเป็นข้อมูลชุดเริ่มต้น: ใช้ฐานข้อมูลใหม่ที่ว่าง (ได้ข้อมูลจริงจาก `seed-data/` · ถ้าตั้ง `SEED_DATA=false` จะได้ข้อมูลสาธิต)
 (เปลี่ยนชื่อฐานข้อมูลใน `MONGODB_URI`) หรือลบ collection ของ 2 ระบบแล้วเปิด backend ใหม่
 
 หน้าเว็บ (`frontend/.env.local`):
