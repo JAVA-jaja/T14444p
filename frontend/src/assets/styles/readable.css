@@ -51,6 +51,9 @@ html[data-ui="roomy"] .content .field>.lbl{font-size:16px}
 html[data-ui="roomy"] .content .input,
 html[data-ui="roomy"] .content .select,
 html[data-ui="roomy"] .content .textarea{font-size:17px;min-height:50px;padding:12px 14px}
+/* inputs with a leading icon (search, country): keep room for the icon */
+html[data-ui="roomy"] .content .inwrap .input{padding-left:44px}
+html[data-ui="roomy"] .content .inwrap>svg{left:14px}
 html[data-ui="roomy"] .content .check{font-size:16px;min-height:40px;gap:10px}
 html[data-ui="roomy"] .content .choice{padding:16px 18px;gap:14px}
 html[data-ui="roomy"] .content .choice-grid{gap:16px}
