@@ -225,8 +225,22 @@ public class AdminService {
         List<String> names = docs.stream().map(x -> x.name.trim()).toList();
         if (new LinkedHashSet<>(names).size() != names.size()) throw error(HttpStatus.BAD_REQUEST, "ชื่อเอกสารซ้ำกัน");
         d.documents = docs.stream().map(x -> new RequiredDocument(x.name.trim(), x.note == null ? "" : x.note.trim(), x.mandatory,
-                x.issuingAgency == null ? "" : x.issuingAgency.trim())).toList();
+                x.issuingAgency == null ? "" : x.issuingAgency.trim(), officialFormUrl(x.formUrl))).toList();
         return detail(requirements.save(r));
+    }
+
+    /** A document's form link must be a page of a Thai government agency (http(s) on a .go.th host), so the farmer is only
+     *  sent to the agency's own form. Empty means no link. */
+    static String officialFormUrl(String url) {
+        if (url == null || url.isBlank()) return "";
+        String u = url.trim();
+        try {
+            java.net.URI uri = new java.net.URI(u);
+            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(java.util.Locale.ROOT);
+            String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(java.util.Locale.ROOT);
+            if ((scheme.equals("https") || scheme.equals("http")) && (host.equals("go.th") || host.endsWith(".go.th"))) return u;
+        } catch (java.net.URISyntaxException ignored) { /* reported below */ }
+        throw error(HttpStatus.BAD_REQUEST, "ลิงก์แบบฟอร์มต้องเป็นหน้าเว็บของหน่วยงานรัฐ (ที่อยู่ลงท้ายด้วย .go.th) เช่น https://www.doa.go.th/…");
     }
 
     /** U11: legal references the draft cites. */

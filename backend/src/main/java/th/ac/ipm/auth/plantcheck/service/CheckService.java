@@ -92,7 +92,8 @@ public class CheckService {
         item.put("permit", v.permit); item.put("conditions", v.conditions);
         item.put("plainSummary", v.plainSummary == null ? "" : v.plainSummary);
         item.put("documents", v.documents.stream().map(d -> Map.<String, Object>of("name", d.name, "note", d.note == null ? "" : d.note,
-                "mandatory", d.mandatory, "issuingAgency", d.issuingAgency == null ? "" : d.issuingAgency)).toList());
+                "mandatory", d.mandatory, "issuingAgency", d.issuingAgency == null ? "" : d.issuingAgency,
+                "formUrl", d.formUrl == null ? "" : d.formUrl)).toList());
         item.put("checksVarietyStatus", v.checksVarietyStatus);
         // where the requirement text comes from and how current it is (shown to the farmer, not only to the Admin)
         item.put("publishedBy", v.publishedBy);
@@ -173,7 +174,7 @@ public class CheckService {
                 } else {
                     Map<String, Object> m = new LinkedHashMap<>();
                     m.put("name", d.get("name")); m.put("note", d.get("note")); m.put("from", new ArrayList<>(List.of((String) i.get("code"))));
-                    m.put("mandatory", d.get("mandatory")); m.put("issuingAgency", d.get("issuingAgency"));
+                    m.put("mandatory", d.get("mandatory")); m.put("issuingAgency", d.get("issuingAgency")); m.put("formUrl", d.get("formUrl"));
                     m.put("uses", new ArrayList<>(List.of(use(i, d))));
                     docs.add(m);
                 }

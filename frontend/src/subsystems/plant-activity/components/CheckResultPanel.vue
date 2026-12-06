@@ -19,6 +19,8 @@ const r = computed(() => props.result)
 const hasDocs = computed(() => r.value.documents.length > 0)
 /* Where a reference can be read in its official form: the law's source (Office of the Council of State) or the link. */
 const officialLink = ref => ref.law?.sourceUrl || ref.url || null
+/** A document's form link, only when it points to a government (.go.th) page. */
+const formLink = d => (d?.formUrl && /^https?:\/\//i.test(d.formUrl) && isGovernmentHost(hostOf(d.formUrl)) ? d.formUrl : null)
 const officialHost = ref => hostOf(officialLink(ref))
 /* One line per requirement that asks for the document, with that requirement's note on it (for example "เฉพาะการแลกเปลี่ยนเพื่อการค้า"); older saved results have only "from". */
 const docUses = d => d.uses?.length ? d.uses : (d.from || []).map(code => ({ code, note: d.from.length === 1 ? (d.note || '') : null })) // null = not known
@@ -97,8 +99,9 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
         <ul class="checklist">
           <li v-for="d in it.documents" :key="d.name">
             <AppIcon name="check-square" :size="18" />
-            <div><span class="strong">{{ d.name }}</span><span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span>
-              <span v-if="d.note || d.issuingAgency" class="cap t2 doc-sub">{{ [d.note, d.issuingAgency ? `ออกโดย ${d.issuingAgency}` : ''].filter(Boolean).join(' · ') }}</span></div>
+            <div><a v-if="formLink(d)" :href="formLink(d)" target="_blank" rel="noopener" class="strong" :title="`เปิดแบบฟอร์มบนเว็บไซต์ ${hostOf(formLink(d))}`">{{ d.name }} <AppIcon name="external-link" :size="14" /></a><span v-else class="strong">{{ d.name }}</span><span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span>
+              <span v-if="d.note || d.issuingAgency" class="cap t2 doc-sub">{{ [d.note, d.issuingAgency ? `ออกโดย ${d.issuingAgency}` : ''].filter(Boolean).join(' · ') }}</span>
+              <span v-if="formLink(d)" class="cap doc-sub"><a :href="formLink(d)" target="_blank" rel="noopener">ดูแบบฟอร์ม</a> <span class="badge b-sage">แบบฟอร์มจากเว็บไซต์หน่วยงานรัฐ ({{ hostOf(formLink(d)) }})</span></span></div>
           </li>
         </ul>
       </div>
@@ -173,6 +176,7 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
     <ul v-if="hasDocs" class="doclist">
       <li v-for="d in r.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span>
         <span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span>
+        <a v-if="formLink(d)" :href="formLink(d)" target="_blank" rel="noopener" class="cap"> · แบบฟอร์ม ({{ hostOf(formLink(d)) }}) <AppIcon name="external-link" :size="14" /></a>
         <ul class="doc-uses cap t2">
           <li v-for="u in docUses(d)" :key="u.code">
             ตามข้อกำหนด {{ u.code }}<template v-if="u.note">: <span class="strong">{{ u.note }}</span></template>

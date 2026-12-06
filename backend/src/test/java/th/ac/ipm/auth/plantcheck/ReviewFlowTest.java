@@ -52,6 +52,16 @@ class ReviewFlowTest {
         assertEquals("admin", r.versions.get(1).publishedBy);
     }
 
+    @Test void aFormLinkMustBeAGovernmentPage() {
+        service.updateDocuments("R1", List.of(new RequiredDocument("ใบอนุญาต", "", true, "กรมวิชาการเกษตร", " https://www.doa.go.th/form "),
+                new RequiredDocument("สำเนาบัตรประชาชน", "", true, "", null)));
+        var docs = r.versions.get(1).documents;
+        assertEquals("https://www.doa.go.th/form", docs.get(0).formUrl);
+        assertEquals("", docs.get(1).formUrl, "no link is allowed");
+        for (String bad : List.of("https://example.com/form", "https://doa.go.th.example.com/x", "javascript:alert(1)", "ftp://www.doa.go.th/f", "not a url"))
+            assertEquals(HttpStatus.BAD_REQUEST, status(() -> service.updateDocuments("R1", List.of(new RequiredDocument("ใบอนุญาต", "", true, "", bad)))), bad);
+    }
+
     @Test void documentsKeepMandatoryAndIssuingAgency() {
         service.updateDocuments("R1", List.of(new RequiredDocument(" ใบรับรองสุขอนามัยพืช ", " ฉบับจริง ", true, " กรมวิชาการเกษตร "),
                 new RequiredDocument("สำเนาบัตรประชาชน", null, false, null)));

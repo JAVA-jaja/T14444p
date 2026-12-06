@@ -151,7 +151,7 @@ export const updateApplicability = (id, rows) => respond(() => {
 export const updateDocuments = (id, docs) => respond(() => {
   const r = mustGet(id); const d = mustDraft(r)
   if (docs.some(x => !x.name?.trim())) throw new MockError('กรุณาระบุชื่อเอกสารให้ครบทุกรายการ', 400)
-  d.documents = docs.map(x => ({ name: x.name.trim(), note: x.note?.trim() || '', mandatory: x.mandatory !== false, issuingAgency: x.issuingAgency?.trim() || '' }))
+  d.documents = docs.map(x => ({ name: x.name.trim(), note: x.note?.trim() || '', mandatory: x.mandatory !== false, issuingAgency: x.issuingAgency?.trim() || '', formUrl: x.formUrl?.trim() || '' }))
   d.status = 'draft' // an edit sends a reviewed draft back to draft
   return detail(r)
 }, W)

@@ -4,6 +4,7 @@
 import { nextTick, ref, watch } from 'vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import PageHeader from '@/shared/ui/PageHeader.vue'
+import AppIcon from '@/shared/ui/AppIcon.vue'
 import FormField from '@/shared/ui/FormField.vue'
 import StateBlock from '@/shared/ui/StateBlock.vue'
 import DemoDataNotice from '@/subsystems/plant-activity/components/PlantDataNotice.vue'
@@ -12,18 +13,19 @@ import DraftGate from '@/subsystems/plant-activity/components/DraftGate.vue'
 import { toast, saveFailed, confirmDialog } from '@/shared/composables/useFeedback'
 import { plantAdminApi } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { useAdminRequirement } from '@/subsystems/plant-activity/composables/useAdminRequirement'
+import { hostOf, isGovernmentHost } from '@/subsystems/plant-activity/lib/citations'
 
 const { id, detail, loading, error, draft } = useAdminRequirement()
 const docs = ref([])
 const err = ref({})
 const saving = ref(false)
 watch(draft, d => {
-  docs.value = (d?.documents || []).map(x => ({ key: Math.random(), ...x, mandatory: x.mandatory !== false, issuingAgency: x.issuingAgency || '' }))
+  docs.value = (d?.documents || []).map(x => ({ key: Math.random(), ...x, mandatory: x.mandatory !== false, issuingAgency: x.issuingAgency || '', formUrl: x.formUrl || '' }))
   err.value = {}
 }, { immediate: true })
 
 async function add () {
-  docs.value.push({ key: Math.random(), name: '', note: '', mandatory: true, issuingAgency: '' })
+  docs.value.push({ key: Math.random(), name: '', note: '', mandatory: true, issuingAgency: '', formUrl: '' })
   await nextTick(); document.getElementById(`doc-name-${docs.value.length - 1}`)?.focus()
 }
 const remove = i => docs.value.splice(i, 1)
@@ -35,12 +37,14 @@ function validate () {
     const n = d.name.trim()
     if (!n) e[i] = 'กรุณาระบุชื่อเอกสาร หรือลบรายการนี้'
     else if (docs.value.some((x, j) => j < i && x.name.trim() === n)) e[i] = 'ชื่อเอกสารซ้ำกับรายการก่อนหน้า'
+    const u = d.formUrl.trim()
+    if (u && !(/^https?:\/\//i.test(u) && isGovernmentHost(hostOf(u)))) e[`f${i}`] = 'ต้องเป็นหน้าเว็บของหน่วยงานรัฐ (ที่อยู่ลงท้ายด้วย .go.th)'
   })
   return e
 }
 async function save () {
   err.value = validate()
-  if (Object.keys(err.value).length) { await nextTick(); document.querySelector('.has-err input')?.focus(); return }
+  if (Object.keys(err.value).length) { await nextTick(); document.querySelector('.has-err input, input[aria-invalid="true"]')?.focus(); return }
   if (!docs.value.length) {
     const ok = await confirmDialog({ title: 'บันทึกโดยไม่มีเอกสาร?', icon: 'alert-circle', okLabel: 'บันทึกโดยไม่มีเอกสาร',
       intro: 'ยังไม่ได้ระบุรายการเอกสารที่จำเป็น เกษตรกรจะเห็นข้อความว่าไม่มีข้อมูลเอกสารที่เกี่ยวข้อง ตรวจสอบก่อนบันทึก' })
@@ -48,7 +52,7 @@ async function save () {
   }
   saving.value = true
   try {
-    detail.value = await plantAdminApi.updateDocuments(id.value, docs.value.map(({ name, note, mandatory, issuingAgency }) => ({ name, note, mandatory, issuingAgency: issuingAgency.trim() })))
+    detail.value = await plantAdminApi.updateDocuments(id.value, docs.value.map(({ name, note, mandatory, issuingAgency, formUrl }) => ({ name, note, mandatory, issuingAgency: issuingAgency.trim(), formUrl: formUrl.trim() })))
     toast('ok', `บันทึกรายการเอกสารในร่างฉบับที่ ${draft.value.no} แล้ว`, `${docs.value.length} รายการ`)
   } catch (e) { saveFailed(e) } finally { saving.value = false }
 }
@@ -74,6 +78,7 @@ async function save () {
               <FormField :id="`doc-name-${i}`" label="ชื่อเอกสาร" required :error="err[i]"><input :id="`doc-name-${i}`" v-model="d.name" class="input" :aria-invalid="!!err[i]"></FormField>
               <FormField :id="`doc-note-${i}`" label="หมายเหตุ" help="เช่น ฉบับจริงหรือสำเนา ใครเป็นผู้ขอ"><input :id="`doc-note-${i}`" v-model="d.note" class="input"></FormField>
               <FormField :id="`doc-agency-${i}`" label="หน่วยงานที่ออกเอกสาร" help="ไม่บังคับ · ใช้กับเอกสารชื่อนี้ในทุกข้อกำหนด"><input :id="`doc-agency-${i}`" v-model="d.issuingAgency" class="input"></FormField>
+              <FormField :id="`doc-form-${i}`" label="ลิงก์แบบฟอร์มทางราชการ" help="ไม่บังคับ · หน้าเว็บของหน่วยงานรัฐที่มีแบบฟอร์มนี้ (.go.th) · ใช้กับเอกสารชื่อนี้ในทุกข้อกำหนด" :error="err[`f${i}`]"><input :id="`doc-form-${i}`" v-model="d.formUrl" class="input" type="url" inputmode="url" placeholder="https://….go.th/…" :aria-invalid="!!err[`f${i}`]"></FormField>
               <label class="check" style="align-self:end;padding-bottom:10px"><input v-model="d.mandatory" type="checkbox"> จำเป็นต้องใช้</label>
             </div>
             <div class="row" style="gap:4px;flex-wrap:nowrap;align-self:center">
@@ -93,7 +98,7 @@ async function save () {
       <section class="card" style="max-width:880px">
         <h3>เอกสารในฉบับที่ {{ latest.no }}</h3>
         <p v-if="!latest.documents.length" class="t2">ยังไม่มีรายการเอกสาร</p>
-        <ol v-else class="doclist"><li v-for="d in latest.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span><span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span><span v-if="d.note" class="cap t2"> — {{ d.note }}</span></li></ol>
+        <ol v-else class="doclist"><li v-for="d in latest.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span><span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span><span v-if="d.note" class="cap t2"> — {{ d.note }}</span><a v-if="d.formUrl" :href="d.formUrl" target="_blank" rel="noopener" class="cap" style="margin-left:6px">แบบฟอร์ม ({{ hostOf(d.formUrl) }}) <AppIcon name="external-link" :size="14" /></a></li></ol>
       </section>
     </template>
   </DraftGate>

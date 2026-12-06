@@ -14,4 +14,6 @@ public class RequiredDocumentRecord {
     @Indexed(unique = true) public String documentName;
     public String description;
     public String issuingAgency;
+    /** Added (not in the diagram yet): link to the issuing agency's own page for this document's form (a .go.th address). */
+    public String formUrl;
 }

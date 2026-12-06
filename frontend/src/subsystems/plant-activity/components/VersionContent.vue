@@ -9,6 +9,7 @@ import StateBadge from './StateBadge.vue'
 import { JURISDICTION, activityLabel } from '@/subsystems/plant-activity/config/lookups'
 import { loadRegistry, loadVarietiesOf, plantName, varietyName, countryName } from '@/subsystems/plant-activity/composables/useRegistry'
 import { fmtD, fmtDT } from '@/shared/utils/format'
+import { hostOf } from '@/subsystems/plant-activity/lib/citations'
 
 const props = defineProps({
   version: { type: Object, required: true },
@@ -65,7 +66,7 @@ const edit = name => ({ name, query: { id: props.editFor } })
         <div class="row"><h3>เอกสารที่ต้องเตรียม</h3><span class="spacer" />
           <BaseButton v-if="editFor" variant="ghost" size="sm" icon="file-text" :to="edit('plant.documents')">แก้ไข</BaseButton></div>
         <p v-if="!version.documents.length" class="t2">ยังไม่มีรายการเอกสาร</p>
-        <ol v-else class="doclist"><li v-for="d in version.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span><span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span><span v-if="d.note" class="cap t2"> — {{ d.note }}</span></li></ol>
+        <ol v-else class="doclist"><li v-for="d in version.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span><span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span><span v-if="d.note" class="cap t2"> — {{ d.note }}</span><a v-if="d.formUrl" :href="d.formUrl" target="_blank" rel="noopener" class="cap" style="margin-left:6px">แบบฟอร์ม ({{ hostOf(d.formUrl) }})</a></li></ol>
       </section>
       <section class="card" aria-label="แหล่งอ้างอิงกฎหมาย">
         <div class="row"><h3>แหล่งอ้างอิงกฎหมาย</h3><span class="spacer" />

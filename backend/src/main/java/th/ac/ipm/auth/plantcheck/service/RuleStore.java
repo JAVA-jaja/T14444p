@@ -89,7 +89,7 @@ public class RuleStore {
                         .map(d -> {
                             RequiredDocumentRecord row = docRows.get(d.documentId);
                             return new RequiredDocument(row == null ? "(ไม่พบเอกสาร)" : row.documentName, d.conditionNote == null ? "" : d.conditionNote,
-                                    d.isMandatory, row == null ? "" : row.issuingAgency);
+                                    d.isMandatory, row == null ? "" : row.issuingAgency, row == null || row.formUrl == null ? "" : row.formUrl);
                         })
                         .collect(Collectors.toCollection(ArrayList::new));
                 List<LegalReferenceRecord> copies = refs.getOrDefault(rv.id, List.of()).stream().sorted(Comparator.comparingInt(x -> x.sortOrder)).toList();
@@ -202,7 +202,7 @@ public class RuleStore {
         for (int i = 0; i < v.documents.size(); i++) {
             RequiredDocument d = v.documents.get(i);
             RuleDocument rd = new RuleDocument();
-            rd.id = uuid(); rd.ruleVersionId = v.uuid; rd.documentId = documentId(d.name, d.issuingAgency); rd.conditionNote = d.note; rd.isMandatory = d.mandatory; rd.sortOrder = i;
+            rd.id = uuid(); rd.ruleVersionId = v.uuid; rd.documentId = documentId(d.name, d.issuingAgency, d.formUrl); rd.conditionNote = d.note; rd.isMandatory = d.mandatory; rd.sortOrder = i;
             docs.add(rd);
         }
         if (!docs.isEmpty()) mongo.insertAll(docs);
@@ -218,16 +218,19 @@ public class RuleStore {
     }
 
     /** RequiredDocument row of this name (created the first time it is used). The issuing agency belongs to the document
-     *  (RequiredDocument.issuingAgency), so the value given with the version being written updates that row. */
-    private String documentId(String name, String issuingAgency) {
+     *  (RequiredDocument.issuingAgency), so the value given with the version being written updates that row. So does the form link. */
+    private String documentId(String name, String issuingAgency, String formUrl) {
         String agency = issuingAgency == null || issuingAgency.isBlank() ? null : issuingAgency.trim();
+        String form = formUrl == null || formUrl.isBlank() ? null : formUrl.trim();
         RequiredDocumentRecord d = mongo.findOne(Query.query(where("documentName").is(name)), RequiredDocumentRecord.class);
         if (d != null) {
-            if (!java.util.Objects.equals(d.issuingAgency, agency)) { d.issuingAgency = agency; mongo.save(d); }
+            if (!java.util.Objects.equals(d.issuingAgency, agency) || !java.util.Objects.equals(d.formUrl, form)) {
+                d.issuingAgency = agency; d.formUrl = form; mongo.save(d);
+            }
             return d.id;
         }
         d = new RequiredDocumentRecord();
-        d.id = uuid(); d.documentName = name; d.issuingAgency = agency;
+        d.id = uuid(); d.documentName = name; d.issuingAgency = agency; d.formUrl = form;
         try {
             return mongo.insert(d).id;
         } catch (DuplicateKeyException e) { // saved at the same moment by someone else
