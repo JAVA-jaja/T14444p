@@ -26,12 +26,12 @@ watch(id, () => { published.value = null })
 const check = computed(() => (draft.value ? publishCheck(draft.value) : { errors: [], warnings: [] }))
 const base = computed(() => detail.value?.versions.find(v => v.status === 'published') || null) // latest published (versions are newest first)
 const FIELDS = [
-  ['title', 'ชื่อข้อกำหนด'], ['conditions', 'รายละเอียดเงื่อนไข'], ['jurisdiction', 'เขตอำนาจ'], ['permit', 'ผลด้านการขออนุญาต'],
+  ['title', 'ชื่อข้อกำหนด'], ['conditions', 'รายละเอียดเงื่อนไข'], ['plainSummary', 'สรุปง่าย ๆ สำหรับเกษตรกร'], ['jurisdiction', 'เขตอำนาจ'], ['permit', 'ผลด้านการขออนุญาต'],
   ['checksVarietyStatus', 'การแสดงสถานะพันธุ์'], ['applicability', 'ชนิดพืชและกิจกรรม'], ['documents', 'เอกสารที่ต้องเตรียม'],
   ['referenceIds', 'แหล่งอ้างอิง'], ['effectiveFrom', 'วันที่มีผลบังคับใช้']
 ]
 const changed = computed(() => (draft.value && base.value
-  ? FIELDS.filter(([k]) => JSON.stringify(draft.value[k]) !== JSON.stringify(base.value[k])).map(([, l]) => l)
+  ? FIELDS.filter(([k]) => JSON.stringify(draft.value[k] ?? '') !== JSON.stringify(base.value[k] ?? '')).map(([, l]) => l)
   : null))
 const today = new Date().toISOString().slice(0, 10)
 const startsText = v => (v.effectiveFrom <= today ? 'ใช้ตรวจสอบทันทีหลังเผยแพร่' : `เริ่มใช้ตรวจสอบตั้งแต่ ${fmtD(v.effectiveFrom)}`)

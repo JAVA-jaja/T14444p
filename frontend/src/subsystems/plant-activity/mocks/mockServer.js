@@ -64,7 +64,7 @@ function evaluateSync (input) {
     items.push({
       requirementId: r.id, code: r.code, versionNo: v.no, effectiveFrom: v.effectiveFrom, publishedAt: v.publishedAt,
       title: v.title, jurisdiction: v.jurisdiction, countryName: v.jurisdiction === 'DEST' ? countryNameSync(q.countryCode) : null,
-      permit: v.permit, conditions: v.conditions, checksVarietyStatus: v.checksVarietyStatus,
+      permit: v.permit, conditions: v.conditions, plainSummary: v.plainSummary || '', terms: [], checksVarietyStatus: v.checksVarietyStatus,
       documents: v.documents.map(d => ({ ...d, mandatory: d.mandatory !== false, issuingAgency: d.issuingAgency || '' })),
       references: v.referenceIds.map(refOf).filter(Boolean).map(({ kind, title, lawId, url, section }) => ({ kind, title, lawId: lawId || null, url: url || null, section: section || '' }))
     })
@@ -94,8 +94,9 @@ function evaluateSync (input) {
   const docs = []
   items.forEach(i => i.documents.forEach(d => {
     const same = docs.find(x => x.name === d.name)
-    if (!same) docs.push({ ...d, from: [i.code] })
-    else { same.from.push(i.code); if (d.mandatory) same.mandatory = true } // needed by one requirement = needed
+    const use = { code: i.code, note: d.note || '' } // which requirement asks for it, and under which condition
+    if (!same) docs.push({ ...d, from: [i.code], uses: [use] })
+    else { same.from.push(i.code); same.uses.push(use); if (d.mandatory) same.mandatory = true } // needed by one requirement = needed
   }))
 
   return {

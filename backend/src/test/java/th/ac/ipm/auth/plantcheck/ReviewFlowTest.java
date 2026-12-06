@@ -65,6 +65,18 @@ class ReviewFlowTest {
         assertEquals(longAgency, r.versions.get(1).documents.get(0).issuingAgency, "no length limit (the database document gives none)");
     }
 
+    @Test void draftKeepsAPlainSummaryOnePointPerLine() {
+        var d = r.versions.get(1); d.title = "ขาย"; d.conditions = "ตามมาตรา 33"; d.jurisdiction = "TH"; d.permit = "conditional";
+        service.updateDraft("R1", new AdminService.DraftFields(null, null, null, null, null, null, null,
+                "  แลกเปลี่ยนใช้เอง → ไม่ต้องขออนุญาต \n\n แลกเปลี่ยนเพื่อการค้า → ต้องมีหนังสืออนุญาต "));
+        String two = "แลกเปลี่ยนใช้เอง → ไม่ต้องขออนุญาต\nแลกเปลี่ยนเพื่อการค้า → ต้องมีหนังสืออนุญาต";
+        assertEquals(two, r.versions.get(1).plainSummary);
+        service.updateDraft("R1", new AdminService.DraftFields(null, null, null, null, null, null, "แก้หมายเหตุ"));
+        assertEquals(two, r.versions.get(1).plainSummary, "left out = kept");
+        service.updateDraft("R1", new AdminService.DraftFields(null, null, null, null, null, null, null, " "));
+        assertEquals("", r.versions.get(1).plainSummary, "optional, and it can be cleared");
+    }
+
     @Test void referencesKeepTheSection() {
         when(rules.lawExists("L10")).thenReturn(true);
         when(rules.findAllReferences()).thenReturn(List.of());

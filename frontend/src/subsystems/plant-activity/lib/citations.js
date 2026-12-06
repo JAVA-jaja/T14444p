@@ -67,3 +67,40 @@ export function latestEffectiveOn (references) {
 /** True when the text of a cited law was taken from a government source: the law names its source and its source link
  *  is on a Thai government site (the Office of the Council of State, searchlaw.ocs.go.th). */
 export const isOfficialText = law => !!law?.source && isGovernmentHost(hostOf(law.sourceUrl))
+
+/** term → [{ term, meaning, lawName, lawId, section }] from the backend's item.terms: words the cited laws define in
+ *  their definitions section, with the law's own meaning. Entries without a meaning are left out. */
+export function termIndex (terms = []) {
+  const index = new Map()
+  for (const t of terms || []) {
+    if (!t?.term || !t.meaning) continue
+    const list = index.get(t.term) || []
+    if (!list.some(x => x.lawId === t.lawId)) list.push(t)
+    index.set(t.term, list)
+  }
+  return index
+}
+
+/** Marks the first place each defined term is used, across all paragraphs, longest term first (so "พันธุ์พืช" wins over
+ *  "พืช"). Section links are left as they are. Returns new paragraphs; parts with a term get { text, term }. */
+export function markTerms (paras, index) {
+  if (!index?.size) return paras
+  const terms = [...index.keys()].sort((a, b) => b.length - a.length)
+  const used = new Set()
+  return paras.map(parts => parts.flatMap(part => (part.key ? [part] : splitTerm(part.text, terms, used))))
+}
+
+function splitTerm (text, terms, used) {
+  for (const term of terms) {
+    if (used.has(term)) continue
+    const at = text.indexOf(term)
+    if (at < 0) continue
+    used.add(term)
+    const out = at > 0 ? splitTerm(text.slice(0, at), terms, used) : []
+    out.push({ text: term, term })
+    const rest = text.slice(at + term.length)
+    if (rest) out.push(...splitTerm(rest, terms, used))
+    return out
+  }
+  return text ? [{ text }] : []
+}

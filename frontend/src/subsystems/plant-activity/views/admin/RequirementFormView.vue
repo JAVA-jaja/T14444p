@@ -20,9 +20,9 @@ const { id, detail, loading, error, draft } = useAdminRequirement({ fromParams: 
 const isNew = computed(() => !id.value)
 const PERMITS = ['required', 'conditional', 'not_required']
 
-const blank = () => ({ title: '', jurisdiction: 'TH', permit: '', checksVarietyStatus: false, conditions: '', effectiveFrom: '', note: '' })
+const blank = () => ({ title: '', jurisdiction: 'TH', permit: '', checksVarietyStatus: false, conditions: '', plainSummary: '', effectiveFrom: '', note: '' })
 const form = reactive(blank())
-watch(draft, d => { Object.assign(form, blank(), d ? { title: d.title, jurisdiction: d.jurisdiction, permit: d.permit, checksVarietyStatus: d.checksVarietyStatus, conditions: d.conditions, effectiveFrom: d.effectiveFrom, note: d.note } : {}) }, { immediate: true })
+watch(draft, d => { Object.assign(form, blank(), d ? { title: d.title, jurisdiction: d.jurisdiction, permit: d.permit, checksVarietyStatus: d.checksVarietyStatus, conditions: d.conditions, plainSummary: d.plainSummary || '', effectiveFrom: d.effectiveFrom, note: d.note } : {}) }, { immediate: true })
 
 const err = ref({})
 const saving = ref(false)
@@ -41,7 +41,7 @@ function validate () {
 async function submit () {
   err.value = validate()
   if (errCount.value) { await nextTick(); document.querySelector('.has-err input, .has-err select, .has-err textarea')?.focus(); return }
-  const data = { ...form, title: form.title.trim(), conditions: form.conditions.trim(), note: form.note.trim() }
+  const data = { ...form, title: form.title.trim(), conditions: form.conditions.trim(), plainSummary: form.plainSummary.trim(), note: form.note.trim() }
   saving.value = true
   try {
     if (isNew.value) {
@@ -85,8 +85,11 @@ const crumbs = computed(() => [{ label: 'หน้าหลัก', to: { name: 
           </div>
           <InfoBanner v-if="hasDestRows" tone="warn" icon="alert-circle" title="เปลี่ยนเขตอำนาจแล้ว ต้องตรวจความสัมพันธ์พืชและกิจกรรมอีกครั้ง"
                       message="กฎหมายไทยไม่ใช้ประเทศปลายทาง ส่วนข้อกำหนดของประเทศปลายทางต้องเป็นกิจกรรมส่งออกและระบุประเทศ" />
-          <FormField id="rq-cond" label="รายละเอียดเงื่อนไข" required :error="err.conditions" help="เขียนเป็นภาษาที่เกษตรกรเข้าใจง่าย">
+          <FormField id="rq-cond" label="รายละเอียดเงื่อนไข" required :error="err.conditions" help="สรุปเงื่อนไขจากตัวบท อ้างเลขมาตราได้ (เช่น มาตรา 33) · เกษตรกรกดเลขมาตราเพื่อดูถ้อยคำจริงได้">
             <textarea id="rq-cond" v-model="form.conditions" class="textarea" placeholder="สิ่งที่เกษตรกรต้องปฏิบัติตาม" :aria-invalid="!!err.conditions" />
+          </FormField>
+          <FormField id="rq-plain" label="สรุปง่าย ๆ สำหรับเกษตรกร (ไม่บังคับ)" help="หนึ่งบรรทัดต่อหนึ่งกรณี เช่น “แลกเปลี่ยนใช้เอง ไม่ได้หวังกำไร → ไม่ต้องขออนุญาต” · ใช้คำง่าย ๆ และต้องตรงกับรายละเอียดเงื่อนไขและตัวบท · แสดงบนสุดของผลการตรวจสอบ และตรวจทานพร้อมฉบับนี้">
+            <textarea id="rq-plain" v-model="form.plainSummary" class="textarea" rows="4" placeholder="กรณีที่ 1 → ต้องทำอะไร&#10;กรณีที่ 2 → ต้องทำอะไร" />
           </FormField>
           <label class="check"><input v-model="form.checksVarietyStatus" type="checkbox">แสดงสถานะการขึ้นทะเบียน / การคุ้มครองพันธุ์จากทะเบียนพันธุ์พืช เมื่อใช้ข้อกำหนดนี้</label>
         </fieldset>

@@ -489,3 +489,11 @@ code.cls{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:v
   .card,.req-item,.verdict{break-inside:avoid;box-shadow:none}
   a{color:inherit;text-decoration:none}
 }
+.doc-uses{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.term-btn{display:inline;border:0;background:transparent;color:inherit;padding:0;font:inherit;text-decoration:underline dashed var(--olive-ink);text-underline-offset:4px;cursor:help}
+.term-btn:hover,.term-btn[aria-expanded="true"]{background:var(--olive-bg);color:var(--olive-ink);border-radius:4px}
+.term-btn:focus-visible{outline:2px solid var(--olive-ink);outline-offset:2px}
+.cited-list{margin:0;padding-left:20px}
+.cited-list > li{display:list-item}
+.plain-box{border:1px solid var(--olive);background:var(--olive-bg);border-radius:8px;padding:12px 14px}
+.plain-box .cited-list{font-size:16px;line-height:1.7}

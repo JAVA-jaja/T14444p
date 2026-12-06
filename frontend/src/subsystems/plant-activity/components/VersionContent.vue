@@ -38,6 +38,7 @@ const edit = name => ({ name, query: { id: props.editFor } })
         <div><dt>เผยแพร่เมื่อ</dt><dd>{{ version.publishedAt ? `${fmtDT(version.publishedAt)} · ${version.publishedBy}` : 'ยังไม่เผยแพร่' }}</dd></div>
       </dl>
       <div><span class="cap t2">รายละเอียดเงื่อนไข</span><p style="white-space:pre-wrap;margin:4px 0 0">{{ version.conditions }}</p></div>
+      <div><span class="cap t2">สรุปง่าย ๆ สำหรับเกษตรกร</span><p style="white-space:pre-wrap;margin:4px 0 0">{{ version.plainSummary || '–' }}</p></div>
     </section>
 
     <section class="card" aria-label="ชนิดพืชและกิจกรรม">

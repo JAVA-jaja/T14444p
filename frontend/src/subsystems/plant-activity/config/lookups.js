@@ -53,3 +53,6 @@ export const REQUIREMENT_STATE = {
   scheduled: { label: 'รอวันมีผล', badge: 'b-olive' },
   unpublished: { label: 'ยังไม่เคยเผยแพร่', badge: 'b-neu' }
 }
+
+/** Label on the plain-language summary: written by the administrator, reviewed before publishing, the law comes first. */
+export const PLAIN_LABEL = 'เรียบเรียงโดยผู้ดูแลระบบ · ตรวจทานก่อนเผยแพร่ · ถ้าต่างจากตัวบท ให้ยึดตัวบท'

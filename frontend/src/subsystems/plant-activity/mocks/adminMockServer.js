@@ -86,7 +86,10 @@ export const confirmLawChangesReviewed = () => respond(() => { throw new MockErr
 export const listRequirements = () => respond(() => db.requirements.map(listRow))
 export const getRequirement = id => respond(() => detail(mustGet(id)))
 
-const BASIC = ['title', 'jurisdiction', 'permit', 'checksVarietyStatus', 'conditions', 'effectiveFrom', 'note']
+const BASIC = ['title', 'jurisdiction', 'permit', 'checksVarietyStatus', 'conditions', 'plainSummary', 'effectiveFrom', 'note']
+/** Plain summary as stored: trimmed lines, empty lines dropped (same as the backend). */
+const plain = t => String(t ?? '').split('\n').map(l => l.trim()).filter(Boolean).join('\n')
+
 function checkBasic (d) {
   if (!d.title?.trim() || !d.conditions?.trim() || !d.jurisdiction || !d.permit) throw new MockError('ข้อมูลข้อกำหนดไม่ครบถ้วน', 400)
 }
@@ -98,7 +101,7 @@ export const createRequirement = data => respond(() => {
   const draft = {
     no: 1, status: 'draft', createdAt: nowISO(), createdBy: currentUserName(), publishedAt: null, publishedBy: null,
     title: data.title.trim(), jurisdiction: data.jurisdiction, permit: data.permit, checksVarietyStatus: !!data.checksVarietyStatus,
-    conditions: data.conditions.trim(), effectiveFrom: data.effectiveFrom || '', note: data.note?.trim() || 'ฉบับแรก',
+    conditions: data.conditions.trim(), plainSummary: plain(data.plainSummary), effectiveFrom: data.effectiveFrom || '', note: data.note?.trim() || 'ฉบับแรก',
     applicability: [], documents: [], referenceIds: []
   }
   db.requirements.push({ id, code: `PR-${String(n).padStart(3, '0')}`, versions: [draft] })
@@ -118,7 +121,7 @@ export const createDraft = id => respond(() => {
 export const updateDraft = (id, data) => respond(() => {
   const d = mustDraft(mustGet(id))
   checkBasic({ ...d, ...data })
-  BASIC.forEach(k => { if (k in data) d[k] = typeof data[k] === 'string' ? data[k].trim() : data[k] })
+  BASIC.forEach(k => { if (k in data) d[k] = k === 'plainSummary' ? plain(data[k]) : typeof data[k] === 'string' ? data[k].trim() : data[k] })
   if (d.jurisdiction === 'TH') d.applicability.forEach(a => { a.countries = null })
   d.status = 'draft' // an edit sends a reviewed draft back to draft
   return detail(mustGet(id))

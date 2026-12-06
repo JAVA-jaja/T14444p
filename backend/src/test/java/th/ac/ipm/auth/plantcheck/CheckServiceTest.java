@@ -168,6 +168,41 @@ class CheckServiceTest {
         assertEquals(List.of("PR-001", "PR-002"), all.get(0).get("from"));
     }
 
+    @Test void termsTheCitedLawDefinesAreExplainedWithItsOwnWords() {
+        LawReader lawReader = mock(LawReader.class);
+        CheckService withLaws = new CheckService(rules, checks, PlantDirectory.demo(), lawReader);
+        when(lawReader.law("L9")).thenReturn(Optional.of(new LawReader.LawInfo("L9", "พ.ร.บ.คุ้มครองพันธุ์พืช", "ใช้บังคับ", null, null, 1, null, null, null, null,
+                "มาตรา ๓ ในพระราชบัญญัตินี้\n“พืช” หมายความว่า สิ่งมีชีวิตในอาณาจักรพืช\n“ส่วนขยายพันธุ์” หมายความว่า ส่วนของพืชที่ทำให้เกิดต้นใหม่ได้\n“ชุมชน” หมายความว่า กลุ่มของประชาชน\n\nมาตรา ๓๓ ผู้ทรงสิทธิ")));
+        when(lawReader.states()).thenReturn(Map.of());
+        LegalReference ref = new LegalReference(); ref.id = "REF-1"; ref.kind = "law"; ref.lawId = "L9"; ref.title = "พ.ร.บ.คุ้มครองพันธุ์พืช มาตรา 33";
+        RequirementVersion v = add("R1", "PR-001", "TH", "required", days(-1), RICE, List.of("sell"), null, null).versions.get(0);
+        v.referenceCopies = List.of(ref);
+        v.conditions = "การขายส่วนขยายพันธุ์ของพืชต้องได้รับอนุญาตจากผู้ทรงสิทธิ";
+        @SuppressWarnings("unchecked") List<Map<String, Object>> terms = (List<Map<String, Object>>) items(withLaws.evaluate(new CheckInput(RICE, "sell", null, null))).get(0).get("terms");
+        assertEquals(List.of("ส่วนขยายพันธุ์", "พืช"), terms.stream().map(t -> t.get("term")).toList(), "only terms in the text, longest first; ชุมชน is not used");
+        assertEquals("ส่วนของพืชที่ทำให้เกิดต้นใหม่ได้", terms.get(0).get("meaning"));
+        assertEquals("มาตรา 3", terms.get(0).get("section"));
+        assertEquals("L9", terms.get(0).get("lawId"));
+    }
+
+    @Test void eachItemCarriesThePlainSummary() {
+        RequirementVersion v = add("R1", "PR-001", "TH", "required", days(-1), RICE, List.of("sell"), null, null).versions.get(0);
+        v.plainSummary = "ขาย → ต้องขออนุญาต";
+        assertEquals("ขาย → ต้องขออนุญาต", items(service.evaluate(new CheckInput(RICE, "sell", null, null))).get(0).get("plainSummary"));
+        v.plainSummary = null;
+        assertEquals("", items(service.evaluate(new CheckInput(RICE, "sell", null, null))).get(0).get("plainSummary"), "none = empty");
+    }
+
+    @Test void theDocumentSummaryKeepsEachRequirementsCondition() {
+        RequirementVersion a = add("R1", "PR-001", "TH", "required", days(-1), RICE, List.of("sell"), null, null).versions.get(0);
+        a.documents = new ArrayList<>(List.of(new RequiredDocument("หนังสืออนุญาต", "เฉพาะการแลกเปลี่ยนเพื่อการค้า", true, "")));
+        RequirementVersion b = add("R2", "PR-002", "TH", "required", days(-1), RICE, List.of("sell"), null, null).versions.get(0);
+        b.documents = new ArrayList<>(List.of(new RequiredDocument("หนังสืออนุญาต", null, true, "")));
+        @SuppressWarnings("unchecked") List<Map<String, Object>> all = (List<Map<String, Object>>) service.evaluate(new CheckInput(RICE, "sell", null, null)).get("documents");
+        assertEquals(List.of(Map.of("code", "PR-001", "note", "เฉพาะการแลกเปลี่ยนเพื่อการค้า"), Map.of("code", "PR-002", "note", "")),
+                all.get(0).get("uses"), "one line per requirement with its condition; no note = always");
+    }
+
     @Test void theSectionFieldAlsoNamesSectionsToShow() {
         LawReader lawReader = mock(LawReader.class);
         CheckService withLaws = new CheckService(rules, checks, PlantDirectory.demo(), lawReader);

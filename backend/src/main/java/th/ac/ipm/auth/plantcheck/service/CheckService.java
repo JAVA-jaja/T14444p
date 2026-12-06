@@ -6,11 +6,13 @@ import static th.ac.ipm.auth.plantcheck.service.RequirementRules.effectiveVersio
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -88,6 +90,7 @@ public class CheckService {
         item.put("title", v.title); item.put("jurisdiction", v.jurisdiction);
         item.put("countryName", "DEST".equals(v.jurisdiction) ? plants.countryName(countryCode) : null);
         item.put("permit", v.permit); item.put("conditions", v.conditions);
+        item.put("plainSummary", v.plainSummary == null ? "" : v.plainSummary);
         item.put("documents", v.documents.stream().map(d -> Map.<String, Object>of("name", d.name, "note", d.note == null ? "" : d.note,
                 "mandatory", d.mandatory, "issuingAgency", d.issuingAgency == null ? "" : d.issuingAgency)).toList());
         item.put("checksVarietyStatus", v.checksVarietyStatus);
@@ -106,7 +109,32 @@ public class CheckService {
             if ("law".equals(ref.kind)) lawView.law(ref.lawId).ifPresent(law -> addLaw(m, ref, law));
             return m;
         }).toList());
+        item.put("terms", terms(item, refs, lawView));
         return item;
+    }
+
+    /** Words in this requirement's texts that a cited law defines (its definitions section), with the law's own
+     *  meaning. Only terms that appear in the text shown to the farmer, longest first; none are made up. */
+    private static List<Map<String, Object>> terms(Map<String, Object> item, List<LegalReference> refs, LawView lawView) {
+        StringBuilder shown = new StringBuilder().append(item.get("title")).append('\n').append(item.get("conditions")).append('\n').append(item.get("plainSummary"));
+        for (Object o : (List<?>) item.get("documents")) { Map<?, ?> d = (Map<?, ?>) o; shown.append('\n').append(d.get("name")).append(' ').append(d.get("note")); }
+        String text = shown.toString();
+        List<Map<String, Object>> out = new ArrayList<>();
+        Set<String> seenLaws = new HashSet<>();
+        for (LegalReference ref : refs) {
+            if (!"law".equals(ref.kind) || ref.lawId == null || !seenLaws.add(ref.lawId)) continue;
+            lawView.law(ref.lawId).ifPresent(law -> {
+                for (LawSections.Definition d : LawSections.definitions(law.content())) {
+                    if (!text.contains(d.term())) continue;
+                    Map<String, Object> t = new LinkedHashMap<>();
+                    t.put("term", d.term()); t.put("meaning", d.meaning()); t.put("lawId", law.code()); t.put("lawName", law.name());
+                    t.put("section", d.section() == null ? "" : "มาตรา " + d.section());
+                    out.add(t);
+                }
+            });
+        }
+        out.sort(Comparator.comparingInt((Map<String, Object> t) -> ((String) t.get("term")).length()).reversed());
+        return out;
     }
 
     /** The cited law as kept in ระบบคลังกฎหมายและมาตรฐาน: its newest version and source, and the wording of the sections
@@ -139,16 +167,27 @@ public class CheckService {
                 if (same.isPresent()) {
                     @SuppressWarnings("unchecked") List<String> from = (List<String>) same.get().get("from");
                     from.add((String) i.get("code"));
+                    @SuppressWarnings("unchecked") List<Map<String, Object>> uses = (List<Map<String, Object>>) same.get().get("uses");
+                    uses.add(use(i, d));
                     if (Boolean.TRUE.equals(d.get("mandatory"))) same.get().put("mandatory", true); // needed by at least one requirement
                 } else {
                     Map<String, Object> m = new LinkedHashMap<>();
                     m.put("name", d.get("name")); m.put("note", d.get("note")); m.put("from", new ArrayList<>(List.of((String) i.get("code"))));
                     m.put("mandatory", d.get("mandatory")); m.put("issuingAgency", d.get("issuingAgency"));
+                    m.put("uses", new ArrayList<>(List.of(use(i, d))));
                     docs.add(m);
                 }
             }
         }
         return docs;
+    }
+
+    /** Which requirement asks for a document and under which condition (its note, "" = always), so the summary keeps
+     *  conditions such as "เฉพาะการแลกเปลี่ยนเพื่อการค้า" instead of listing the document as always needed. */
+    private static Map<String, Object> use(Map<String, Object> item, Map<?, ?> doc) {
+        Map<String, Object> u = new LinkedHashMap<>();
+        u.put("code", item.get("code")); u.put("note", doc.get("note") == null ? "" : doc.get("note"));
+        return u;
     }
 
     private Map<String, Object> input(String plantId, String activity, String varietyId, boolean varietyUnknown, String countryCode) {

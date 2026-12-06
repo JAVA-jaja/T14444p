@@ -2,13 +2,13 @@
 /* U4: the result of a requirement check — used on the result step, the history detail and the print page.
    Shows the overall verdict (strictest wins), every requirement used with its version, documents,
    legal references, variety status and warnings. When nothing matches it says so, never "no permit needed". */
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '@/shared/ui/AppIcon.vue'
 import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import PermitBadge from './PermitBadge.vue'
 import CitedSummary from './CitedSummary.vue'
-import { activityLabel, PERMIT, VERDICT, JURISDICTION, DISCLAIMER, SUMMARY_LABEL, EXPERT_REVIEW } from '@/subsystems/plant-activity/config/lookups'
+import { activityLabel, PERMIT, VERDICT, JURISDICTION, DISCLAIMER, SUMMARY_LABEL, EXPERT_REVIEW, PLAIN_LABEL } from '@/subsystems/plant-activity/config/lookups'
 import { hostOf, isGovernmentHost, isOfficialText, latestEffectiveOn } from '@/subsystems/plant-activity/lib/citations'
 import { fmtD, fmtDT } from '@/shared/utils/format'
 
@@ -20,6 +20,14 @@ const hasDocs = computed(() => r.value.documents.length > 0)
 /* Where a reference can be read in its official form: the law's source (Office of the Council of State) or the link. */
 const officialLink = ref => ref.law?.sourceUrl || ref.url || null
 const officialHost = ref => hostOf(officialLink(ref))
+/* One line per requirement that asks for the document, with its condition (older saved results have only "from"). */
+const docUses = d => d.uses?.length ? d.uses : (d.from || []).map(code => ({ code, note: d.from.length === 1 ? (d.note || '') : null })) // null = not known
+/* Folded legal summaries are opened for printing, then put back. */
+let reopened = []
+const openForPrint = () => { reopened = [...document.querySelectorAll('details.legal-summary:not([open])')]; reopened.forEach(d => { d.open = true }) }
+const closeAfterPrint = () => { reopened.forEach(d => { d.open = false }); reopened = [] }
+onMounted(() => { window.addEventListener('beforeprint', openForPrint); window.addEventListener('afterprint', closeAfterPrint) })
+onBeforeUnmount(() => { window.removeEventListener('beforeprint', openForPrint); window.removeEventListener('afterprint', closeAfterPrint) })
 const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
 </script>
 
@@ -73,11 +81,19 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
       </div>
       <InfoBanner v-if="it.lawAlerts?.length" tone="warn" icon="alert-circle" title="กฎหมายที่อ้างอิงมีการเปลี่ยนแปลงหลังผู้ดูแลระบบทบทวนข้อกำหนดนี้"
                   :message="`${it.lawAlerts.map(a => `${a.lawName}: ${a.message}`).join(' · ')} — ผู้ดูแลระบบยังไม่ได้ทบทวนข้อกำหนดนี้ ควรตรวจกับตัวบทล่าสุดก่อนใช้`" />
-      <div class="stack s8">
-        <div class="row" style="gap:8px"><span class="cap muted">สรุปเงื่อนไขและข้อกำหนดที่ต้องปฏิบัติ</span><span class="badge b-neu">{{ SUMMARY_LABEL }}</span></div>
-        <CitedSummary :text="it.conditions" :references="it.references" :id-prefix="`law-${it.requirementId}`" />
-        <p v-if="it.references.some(x => x.sections?.length)" class="cap t2">กดที่เลขมาตราเพื่อดูถ้อยคำในกฎหมาย ถ้าข้อความสรุปต่างจากตัวบท ให้ยึดตัวบท</p>
+      <div v-if="it.plainSummary" class="plain-box stack s8">
+        <div class="row" style="gap:8px;flex-wrap:wrap"><strong>สรุปง่าย ๆ: คุณต้องทำอะไร</strong><span class="badge b-neu">{{ PLAIN_LABEL }}</span></div>
+        <CitedSummary list :text="it.plainSummary" :references="it.references" :terms="it.terms" :id-prefix="`plain-${it.requirementId}`" />
       </div>
+      <!-- with a plain summary, the summary from the law text folds away under "รายละเอียดตามกฎหมาย" (opened when printing) -->
+      <component :is="it.plainSummary ? 'details' : 'div'" :class="it.plainSummary ? 'law-details legal-summary' : 'stack s8'">
+        <summary v-if="it.plainSummary">รายละเอียดตามกฎหมาย (สรุปจากตัวบท)</summary>
+        <div class="stack s8">
+          <div class="row" style="gap:8px"><span class="cap muted">สรุปเงื่อนไขและข้อกำหนดที่ต้องปฏิบัติ</span><span class="badge b-neu">{{ SUMMARY_LABEL }}</span></div>
+          <CitedSummary :text="it.conditions" :references="it.references" :terms="it.terms" :id-prefix="`law-${it.requirementId}`" />
+          <p v-if="it.references.some(x => x.sections?.length) || it.terms?.length" class="cap t2">กดที่เลขมาตราหรือคำที่ขีดเส้นประ เพื่อดูถ้อยคำและความหมายในกฎหมาย ถ้าข้อความสรุปต่างจากตัวบท ให้ยึดตัวบท</p>
+        </div>
+      </component>
       <div class="stack s8">
         <span class="cap muted">เอกสารที่ต้องเตรียม</span>
         <ul v-if="it.documents.length" class="doclist"><li v-for="d in it.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span><span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span><span v-if="d.note" class="cap t2"> — {{ d.note }}</span></li></ul>
@@ -134,7 +150,14 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
     <h2 id="h-docs" style="font-size:18px">สรุปเอกสารที่ต้องเตรียมทั้งหมด</h2>
     <ul v-if="hasDocs" class="doclist">
       <li v-for="d in r.documents" :key="d.name">{{ d.name }}<span v-if="d.mandatory === false" class="badge b-neu" style="margin-left:6px">ไม่บังคับ</span>
-        <span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span> <span class="cap t2">(ตามข้อกำหนด {{ d.from.join(', ') }})</span></li>
+        <span v-if="d.issuingAgency" class="cap t2"> · ออกโดย {{ d.issuingAgency }}</span>
+        <ul class="doc-uses cap t2">
+          <li v-for="u in docUses(d)" :key="u.code">
+            <template v-if="u.note"><strong class="strong">ต้องมีเฉพาะกรณี:</strong> {{ u.note }} </template>
+            <template v-else-if="u.note === ''">ต้องมีทุกกรณี </template>
+            <span>(ตามข้อกำหนด {{ u.code }})</span>
+          </li>
+        </ul></li>
     </ul>
     <p v-else class="t2">ไม่มีข้อมูลเอกสารที่จำเป็นในรายการข้อกำหนดที่พบ</p>
   </section>

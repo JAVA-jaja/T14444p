@@ -57,4 +57,19 @@ class LawSectionsTest {
         String text = LawSections.text("มาตรา ๑ " + "ก".repeat(5000), "1").orElseThrow();
         assertTrue(text.length() < 4100 && text.endsWith("…"));
     }
+
+    @Test void readsTheDefinitionsTheLawReallyGives() {
+        String law = String.join("\n", "มาตรา ๒ พระราชบัญญัตินี้ให้ใช้บังคับ", "", "มาตรา ๓ ในพระราชบัญญัตินี้",
+                "“พืช” หมายความว่า สิ่งมีชีวิตในอาณาจักรพืช",
+                "“ส่วนขยายพันธุ์” หมายความว่า พืชหรือส่วนหนึ่งส่วนใดของพืชที่สามารถทำให้เกิดพืชต้นใหม่ได้",
+                "“ขาย” หรือ “จำหน่าย” หมายความว่า จำหน่าย จ่าย แจก หรือแลกเปลี่ยน", "",
+                "มาตรา ๓๓ ผู้ทรงสิทธิมีสิทธิแต่เพียงผู้เดียว ซึ่งไม่ได้นิยามไว้ในมาตรานิยาม");
+        List<LawSections.Definition> defs = LawSections.definitions(law);
+        assertEquals(List.of("พืช", "ส่วนขยายพันธุ์", "ขาย", "จำหน่าย"), defs.stream().map(LawSections.Definition::term).toList());
+        assertEquals("พืชหรือส่วนหนึ่งส่วนใดของพืชที่สามารถทำให้เกิดพืชต้นใหม่ได้", defs.get(1).meaning());
+        assertEquals("3", defs.get(1).section());
+        assertEquals("จำหน่าย จ่าย แจก หรือแลกเปลี่ยน", defs.get(3).meaning(), "two terms, one meaning");
+        assertTrue(defs.stream().noneMatch(d -> d.term().equals("ผู้ทรงสิทธิ")), "a word the law does not define gets nothing");
+        assertEquals(List.of(), LawSections.definitions(null));
+    }
 }

@@ -31,7 +31,11 @@ import th.ac.ipm.auth.plantcheck.model.RequirementVersion;
 public class AdminService {
     /** Fields of a draft that U8 / U12 may change. */
     public record DraftFields(String title, String jurisdiction, String permit, Boolean checksVarietyStatus,
-                              String conditions, String effectiveFrom, String note) { }
+                              String conditions, String effectiveFrom, String note, String plainSummary) {
+        public DraftFields(String title, String jurisdiction, String permit, Boolean checksVarietyStatus, String conditions, String effectiveFrom, String note) {
+            this(title, jurisdiction, permit, checksVarietyStatus, conditions, effectiveFrom, note, null);
+        }
+    }
     public record ReferenceInput(String kind, String title, String lawId, String url, String section) {
         public ReferenceInput(String kind, String title, String lawId, String url) { this(kind, title, lawId, url, null); }
     }
@@ -146,10 +150,17 @@ public class AdminService {
         d.checksVarietyStatus = Boolean.TRUE.equals(f.checksVarietyStatus()); d.conditions = f.conditions().trim();
         d.effectiveFrom = blank(f.effectiveFrom()) ? "" : f.effectiveFrom();
         d.note = blank(f.note()) ? "ฉบับแรก" : f.note().trim();
+        d.plainSummary = plain(f.plainSummary());
         Requirement r = new Requirement();
         r.id = "R" + nextId; r.code = String.format("PR-%03d", nextId); r.versions.add(d);
         requirements.insert(r);
         return Map.of("id", r.id);
+    }
+
+    /** Plain summary as stored: trimmed lines, empty lines dropped ("" = none). */
+    static String plain(String text) {
+        if (text == null) return "";
+        return text.lines().map(String::trim).filter(l -> !l.isEmpty()).collect(java.util.stream.Collectors.joining("\n"));
     }
 
     /** U12: a new draft is a copy of the latest version (only one draft at a time). */
@@ -177,6 +188,7 @@ public class AdminService {
         d.title = title; d.conditions = conditions; d.jurisdiction = jurisdiction; d.permit = permit; d.effectiveFrom = effectiveFrom;
         if (f.checksVarietyStatus() != null) d.checksVarietyStatus = f.checksVarietyStatus();
         if (f.note() != null) d.note = f.note().trim();
+        if (f.plainSummary() != null) d.plainSummary = plain(f.plainSummary());
         if ("TH".equals(d.jurisdiction)) d.applicability.forEach(a -> a.countries = null);
         return detail(requirements.save(r));
     }

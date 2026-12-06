@@ -16,6 +16,8 @@ public class RequirementVersion {
     public String permit; // required | conditional | not_required
     public boolean checksVarietyStatus;
     public String conditions;
+    /** Plain-language summary for farmers, one point per line ("" = none). Written by an Admin, reviewed and published with the version. */
+    public String plainSummary = "";
     public List<Applicability> applicability = new ArrayList<>();
     public List<RequiredDocument> documents = new ArrayList<>();
     public List<String> referenceIds = new ArrayList<>();

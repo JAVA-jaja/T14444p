@@ -73,3 +73,20 @@ test('law text from a government source', async () => {
   assert.equal(isOfficialText({ source: 'x', sourceUrl: 'https://evil.com/?go.th' }), false)
   assert.equal(isOfficialText(null), false)
 })
+
+test('defined terms: first use only, longest first, section links untouched', async () => {
+  const { termIndex, markTerms, paragraphs, sectionIndex: si } = await import('../../src/subsystems/plant-activity/lib/citations.js')
+  const idx = termIndex([
+    { term: 'พืช', meaning: 'สิ่งมีชีวิตในอาณาจักรพืช', lawId: 'L9', lawName: 'พ.ร.บ.คุ้มครองพันธุ์พืช', section: 'มาตรา 3' },
+    { term: 'ส่วนขยายพันธุ์', meaning: 'ส่วนของพืชที่ทำให้เกิดต้นใหม่ได้', lawId: 'L9', section: 'มาตรา 3' },
+    { term: 'ว่าง', meaning: '' }
+  ])
+  assert.deepEqual([...idx.keys()], ['พืช', 'ส่วนขยายพันธุ์'], 'a term without a meaning is left out')
+  const refs = [{ kind: 'law', lawId: 'L9', sections: [{ key: '33', text: 'มาตรา ๓๓ ...' }] }]
+  const paras = markTerms(paragraphs('ขายส่วนขยายพันธุ์ของพืช ตามมาตรา 33\nพืชอื่นและส่วนขยายพันธุ์', si(refs)), idx)
+  const flat = paras.map(p => p.map(x => x.term ? `[${x.text}]` : x.key ? `{${x.text}}` : x.text).join(''))
+  assert.deepEqual(flat, ['ขาย[ส่วนขยายพันธุ์]ของ[พืช] ตาม{มาตรา 33}', 'พืชอื่นและส่วนขยายพันธุ์'])
+  assert.equal(paras, paras)
+  const none = paragraphs('ข้อความ', new Map())
+  assert.equal(markTerms(none, new Map()), none)
+})

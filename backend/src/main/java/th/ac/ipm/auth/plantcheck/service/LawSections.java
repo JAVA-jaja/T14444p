@@ -50,6 +50,36 @@ public final class LawSections {
         return Optional.empty();
     }
 
+    /** A term defined in the law's definitions section: “ส่วนขยายพันธุ์” หมายความว่า … (section = "3"). */
+    public record Definition(String term, String meaning, String section) { }
+
+    /** “X” หมายความว่า … or “X” หรือ “Y” หมายความว่า … at the start of a line (as in the definitions section). */
+    private static final Pattern DEFINES = Pattern.compile("(?m)^[ \u00A0]*((?:[“\"][^”\"\n]{1,60}[”\"]\\s*(?:หรือ|และ)?\\s*)+)หมายความว่า[ \u00A0]*(.+)$");
+    private static final Pattern QUOTED = Pattern.compile("[“\"]([^”\"\n]{1,60})[”\"]");
+    private static final Pattern SECTION_HEAD = Pattern.compile("(?m)^มาตรา ([๐-๙0-9]+(?: (?:" + SUFFIX + "))?)(?=[ \u00A0\\[])");
+    private static final int MAX_MEANING = 1000;
+
+    /** Every term the stored law text defines, with its meaning (the rest of that line) and the section it is in.
+     *  Only definitions really written in the text are returned; a term the law does not define gets nothing. */
+    public static List<Definition> definitions(String content) {
+        List<Definition> out = new ArrayList<>();
+        if (content == null) return out;
+        Matcher m = DEFINES.matcher(content);
+        while (m.find()) {
+            String meaning = m.group(2).trim();
+            if (meaning.length() > MAX_MEANING) meaning = meaning.substring(0, MAX_MEANING).trim() + " …";
+            String section = null;
+            Matcher h = SECTION_HEAD.matcher(content.substring(0, m.start()));
+            while (h.find()) section = arabic(h.group(1));
+            Matcher q = QUOTED.matcher(m.group(1));
+            while (q.find()) {
+                String term = q.group(1).trim();
+                if (!term.isEmpty() && out.stream().noneMatch(d -> d.term().equals(term))) out.add(new Definition(term, meaning, section));
+            }
+        }
+        return out;
+    }
+
     static String arabic(String digits) {
         StringBuilder b = new StringBuilder();
         for (char c : digits.toCharArray()) b.append(c >= '๐' && c <= '๙' ? (char) ('0' + (c - '๐')) : c);

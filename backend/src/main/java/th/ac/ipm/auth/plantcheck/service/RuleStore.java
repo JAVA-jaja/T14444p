@@ -80,7 +80,7 @@ public class RuleStore {
             for (RuleVersion rv : byRule.getOrDefault(rule.id, List.of())) {
                 RequirementVersion v = new RequirementVersion();
                 v.uuid = rv.id; v.no = rv.versionNumber; v.status = rv.status == null ? null : rv.status.toLowerCase(java.util.Locale.ROOT); v.title = rv.title; v.jurisdiction = rv.jurisdictionType; // status DRAFT → draft (older rows are lowercase already)
-                v.permit = rv.permit; v.checksVarietyStatus = rv.checksVarietyStatus; v.conditions = rv.conditions;
+                v.permit = rv.permit; v.checksVarietyStatus = rv.checksVarietyStatus; v.conditions = rv.conditions; v.plainSummary = rv.plainSummary == null ? "" : rv.plainSummary;
                 v.effectiveFrom = rv.effectiveFrom == null ? "" : rv.effectiveFrom; v.note = rv.changeNote == null ? "" : rv.changeNote;
                 v.createdAt = rv.createdAt; v.createdBy = rv.createdBy; v.publishedAt = rv.publishedAt; v.publishedBy = rv.publishedBy;
                 v.lawsReviewedAt = rv.lawsReviewedAt; v.lawsReviewedBy = rv.lawsReviewedBy;
@@ -158,7 +158,7 @@ public class RuleStore {
             rv.id = v.uuid; rv.ruleId = r.uuid; rv.versionNumber = v.no; rv.status = v.status.toUpperCase(java.util.Locale.ROOT); // RuleStatus: DRAFT | REVIEWED | PUBLISHED
             rv.effectiveFrom = v.effectiveFrom; rv.effectiveTo = effectiveTo(published, v);
             rv.changeNote = v.note; rv.publishedAt = v.publishedAt; rv.title = v.title; rv.jurisdictionType = v.jurisdiction;
-            rv.permit = v.permit; rv.conditions = v.conditions; rv.checksVarietyStatus = v.checksVarietyStatus;
+            rv.permit = v.permit; rv.conditions = v.conditions; rv.plainSummary = v.plainSummary == null || v.plainSummary.isEmpty() ? null : v.plainSummary; rv.checksVarietyStatus = v.checksVarietyStatus;
             rv.createdAt = v.createdAt; rv.createdBy = v.createdBy; rv.publishedBy = v.publishedBy;
             rv.lawsReviewedAt = v.lawsReviewedAt; rv.lawsReviewedBy = v.lawsReviewedBy;
             mongo.save(rv);
