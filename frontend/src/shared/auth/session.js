@@ -87,7 +87,12 @@ export function signOut () {
 /* Every API call sends the token; a 401 signs out (the route guard then shows /login). */
 let unauthorizedHandler = () => {}
 export const onUnauthorized = fn => { unauthorizedHandler = fn }
-setAuthProvider({ getToken: () => state.auth.token, onUnauthorized: () => { signOut(); unauthorizedHandler() } })
+setAuthProvider({
+  getToken: () => state.auth.token,
+  // TEMPORARY (see http.js): who is signed in, read by the backend's CurrentUser.java
+  getIdentity: () => (state.auth.signedIn ? { 'X-User-Name': encodeURIComponent(currentUserName()), 'X-User-Role': state.role } : {}),
+  onUnauthorized: () => { signOut(); unauthorizedHandler() }
+})
 
 /** Permission check for the signed-in user (see permissions.js). */
 export const can = permission => roleCan(state.role, permission)

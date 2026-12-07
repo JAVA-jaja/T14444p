@@ -8,17 +8,16 @@ import * as usersRoutes from './users/routes'
 import * as usersNav from './users/navigation'
 import * as usersPermissions from './users/permissions'
 
-/* Example entry (one per subsystem):
-import * as certRoutes from './cert/routes'
-import * as certNav from './cert/navigation'
-import * as certPermissions from './cert/permissions'
+import * as plantRoutes from './plant-activity/routes'
+import * as plantNav from './plant-activity/navigation'
+import * as plantPermissions from './plant-activity/permissions'
 
-  {
-    index: certRoutes.CERT_SUBSYSTEM, home: 'cert.home', routes: certRoutes.routes,
-    nav: certNav.NAV, parentRoute: certNav.PARENT_ROUTE, permissions: certPermissions
-  }
-*/
 const MODULES = [
+  {
+    index: plantRoutes.PLANT_SUBSYSTEM, home: 'plant.home', ui: 'roomy',
+    routes: plantRoutes.plantRoutes,
+    nav: plantNav.NAV, parentRoute: plantNav.PARENT_ROUTE, permissions: plantPermissions
+  },
   {
     index: usersRoutes.USER_MANAGEMENT_SUBSYSTEM,
     home: 'users.home',
@@ -31,8 +30,9 @@ const MODULES = [
 
 MODULES.forEach(m => registerPermissions(m.permissions))
 
-/** index → { home, nav, parentRoute } used by the sidebar, header and breadcrumbs. */
-export const SUBSYSTEM_MODULES = Object.fromEntries(MODULES.map(m => [m.index, { home: m.home, nav: m.nav, parentRoute: m.parentRoute }]))
+/** index → { home, nav, parentRoute, ui } used by the sidebar, header and breadcrumbs.
+ *  ui: 'roomy' = larger text and more space on that subsystem's pages (assets/styles/readable.css). */
+export const SUBSYSTEM_MODULES = Object.fromEntries(MODULES.map(m => [m.index, { home: m.home, nav: m.nav, parentRoute: m.parentRoute, ui: m.ui || null }]))
 
 /** The subsystem "/" opens (first registered), or null when none is registered. */
 export const DEFAULT_SUBSYSTEM = MODULES[0]?.index ?? null
