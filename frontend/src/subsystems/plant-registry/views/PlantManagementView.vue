@@ -155,7 +155,7 @@ onMounted(loadPlants)
   >
     <template #actions>
       <BaseButton v-if="can('plant.manage')" icon="plus" @click="openCreateModal">
-        + เพิ่มพันธุ์พืชใหม่
+        เพิ่มพันธุ์พืชใหม่
       </BaseButton>
     </template>
   </PageHeader>
