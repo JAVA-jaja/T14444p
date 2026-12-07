@@ -108,6 +108,7 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 | `VITE_DEMO_LOGIN` | `false` | `false` เข้าสู่ระบบผ่าน backend จริง · `true` ผู้ใช้สาธิต ไม่ต้องมี backend |
 | `VITE_API_URL` | `http://localhost:8080` | ที่อยู่ backend (ระบบเติม `/api` ให้) |
 | `VITE_USE_MOCK` | `true` | ข้อมูลของระบบย่อย: `true` ใช้ข้อมูลสาธิต · `false` เรียก API จริง |
+| `VITE_USERS_USE_MOCK` | ตาม `VITE_USE_MOCK` | `false` เรียก backend ของหน้าจัดการผู้ใช้/สิทธิ์/ประวัติ · ต้องตั้ง `VITE_API_BASE_URL=/api` เพื่อผ่าน Vite proxy |
 
 ## การเข้าสู่ระบบ
 
@@ -117,9 +118,14 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 4. ทุก API หลังจากนั้นส่ง `Authorization: Bearer <token>` · ถ้า backend ตอบ 401 จะออกจากระบบอัตโนมัติ
 
 **Role:** Admin (ผู้ดูแลระบบ) · Verifier (ผู้ตรวจสอบข้อมูล) · Farmer (เกษตรกร) · Public (บุคคลทั่วไป)
-ตอนนี้ backend ยังไม่ส่ง role → ทุกคนที่ login จริงเป็น `Public`
-เมื่อพร้อม ให้ backend ส่ง `role` (และ `name`) มาในผล login เช่น `{ token, tokenType, message, role: "Farmer", name: "…" }`
-frontend จะใช้ทันทีโดยไม่ต้องแก้
+การเข้าสู่ระบบด้วยรหัสผ่านเดิมยังใช้ role เริ่มต้น `Public`; Google OAuth จะใช้ role จากบัญชีที่ผูกกับอีเมลนั้น หรือ `Public` สำหรับบัญชีใหม่
+
+### Google OAuth (Spring Boot)
+
+- ตั้ง environment ของ process ที่รัน backend: `GOOGLE_OAUTH_ENABLED=true`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FRONTEND_ORIGIN=http://localhost:5174`.
+- ใน Google Cloud เพิ่ม Authorized redirect URI `http://localhost:8080/login/oauth2/code/google`.
+- ปุ่ม Google เริ่มที่ `http://localhost:8080/oauth2/authorization/google`; หลังยืนยัน backend จะกลับมาที่หน้า callback ของ frontend และสร้าง/เชื่อมบัญชีด้วยอีเมลที่ Google ยืนยันแล้ว
+- เก็บ client secret ใน environment เท่านั้น ห้ามใส่ใน `application.properties` หรือ commit ลง Git
 
 ## ดีไซน์กลาง
 

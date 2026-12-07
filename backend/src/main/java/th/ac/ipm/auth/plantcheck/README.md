@@ -41,6 +41,23 @@ Spring Boot + MongoDB · package `th.ac.ipm.auth.plantcheck` (อยู่ใต
 ข้อผิดพลาดตอบเป็น `{ "message": "ข้อความภาษาไทย" }` ผ่าน `ApiExceptionHandler` ของทีม (400 ข้อมูลไม่ครบ ·
 401 ไม่ได้เข้าสู่ระบบ · 403 ไม่มีสิทธิ์ · 404 ไม่พบ · 409 ขัดกับกติกาเวอร์ชัน หรือถูกแก้ไขโดยผู้ใช้อื่น)
 
+## API เพิ่มเติมของหน้าจัดการผู้ใช้งานและทะเบียนพืช
+
+Backend มี API รองรับหน้าจอ `frontend/src/subsystems/users/` และบริการอ้างอิงพืชที่ใช้ร่วมกัน:
+
+| สิทธิ์ | Method + Path | การทำงาน |
+|---|---|---|
+| Admin | `GET/POST /api/users` · `PUT /api/users/{id}` | อ่าน/สร้าง/แก้บัญชี; email ไม่ซ้ำ |
+| Admin | `PATCH /api/users/{id}/status` `{status, reason}` | `active`, `suspended`, `disabled` พร้อม audit log |
+| Admin | `GET/PUT /api/users/roles` | อ่าน/บันทึกตารางระบบที่แต่ละบทบาทเข้าถึงได้ |
+| Admin | `GET /api/users/audit` | audit log ล่าสุดไม่เกิน 1,000 รายการ |
+| ผู้ใช้ที่เข้าสู่ระบบ | `GET/PUT /api/users/me` | อ่าน/แก้โปรไฟล์ตามชื่อที่ backend ระบุตัวตนได้ |
+| ผู้ใช้ที่เข้าสู่ระบบ | `GET /api/plant-registry/plants`, `GET /api/plant-registry/plants/{id}` | อ่านทะเบียนพืช |
+| ผู้ใช้ที่เข้าสู่ระบบ | `GET /api/plant-registry/plants/{id}/varieties`, `GET /api/plant-registry/varieties/{id}/status` | อ่านพันธุ์และสถานะขึ้นทะเบียน/คุ้มครอง |
+
+ข้อมูลบัญชีตัวอย่าง 5 รายการถูกเพิ่มเฉพาะเมื่อ collection `user_accounts` ว่าง และเก็บแยกจาก credential login; audit เก็บใน `user_audit`, ตารางสิทธิ์เก็บใน `role_access`.
+การยืนยันตัวตนของแอปยังใช้ header ชั่วคราว `X-User-Name`/`X-User-Role` ตามข้อจำกัดด้านล่าง; endpoint เหล่านี้จึงยังไม่ควรเปิดสู่ production จนกว่าจะเปลี่ยนเป็นการตรวจ token ฝั่ง server.
+
 ## ⚠️ ตัวตนผู้ใช้ (ชั่วคราว)
 
 Login ของทีมยังไม่บอกว่าใครเป็นใครและมีบทบาทอะไร หน้าเว็บจึงส่ง header `X-User-Name` (URL-encoded) และ

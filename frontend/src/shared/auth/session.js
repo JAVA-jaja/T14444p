@@ -79,7 +79,17 @@ export async function signIn ({ username, password, remember }) {
   persist()
 }
 
+/** Completes a Google sign-in backed by the Spring Security browser session. */
+export function completeGoogleSignIn ({ name, email, role }) {
+  state.auth = { signedIn: true, token: `google-session-${Date.now()}`, username: email || '', name: name || email || '', remember: false }
+  state.role = ROLES.includes(role) ? role : 'Public'
+  persist()
+}
+
 export function signOut () {
+  if (state.auth.token?.startsWith('google-session-')) {
+    void http.post('/auth/logout').catch(() => {})
+  }
   state.auth = { signedIn: false, token: null, username: '', name: '', remember: false }
   persist()
 }
@@ -111,12 +121,12 @@ export function useSession () {
     isAdmin: computed(() => can('law.manage')),
     canVerify: computed(() => can('law.verify')),
     canSeeEdits: computed(() => can('law.editHistory.view')),
-    setRole: role => { state.role = role; persist() },
+    setRole: role => { state.role = role; if (DEMO_LOGIN_ENABLED) state.auth.name = DEMO_USERS[role]?.name || ''; persist() },
     signOut
   }
 }
 
 /** Plain access for non-component code (services, mocks). */
 export const sessionState = state
-export const currentUserName = () => DEMO_USERS[state.role].name
+export const currentUserName = () => state.auth.name || DEMO_USERS[state.role].name
 export const persistSession = persist

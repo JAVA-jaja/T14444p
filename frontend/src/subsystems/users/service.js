@@ -1,5 +1,9 @@
 /* Prototype store. Replace these local demo records with authenticated API calls before production. */
 import { reactive } from 'vue'
+import { http, USE_MOCK } from '@/shared/services/http'
+
+const usersFlag = import.meta.env.VITE_USERS_USE_MOCK
+export const USERS_USE_MOCK = usersFlag === undefined || usersFlag === '' ? USE_MOCK : String(usersFlag) !== 'false'
 
 const KEY = 'plant-rights-user-admin-demo-v1'
 const seed = {
@@ -45,7 +49,21 @@ function record (action, target, detail = '') {
   demoStore.audit.unshift({ at: new Date().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }), actor: 'สมชาย ใจดี (ตัวอย่าง)', action, target, detail })
   persist()
 }
-export function saveUser (data) {
+export async function loadUsers () {
+  if (USERS_USE_MOCK) return demoStore.users
+  const rows = await http.get('/users')
+  demoStore.users.splice(0, demoStore.users.length, ...rows)
+  return demoStore.users
+}
+export async function saveUser (data) {
+  if (!USERS_USE_MOCK) {
+    const payload = { name: data.name, email: data.email, phone: data.phone || '', address: data.address || '', role: data.role }
+    const saved = data.id ? await http.put(`/users/${encodeURIComponent(data.id)}`, payload) : await http.post('/users', payload)
+    const index = demoStore.users.findIndex(user => user.id === saved.id)
+    if (index < 0) demoStore.users.unshift(saved)
+    else demoStore.users.splice(index, 1, saved)
+    return saved
+  }
   const existing = demoStore.users.find(u => u.id === data.id)
   if (existing) { Object.assign(existing, data); record('แก้ไขข้อมูลบัญชี', data.name, 'ปรับปรุงข้อมูลบัญชีผู้ใช้') }
   else {
@@ -54,7 +72,12 @@ export function saveUser (data) {
   }
   persist()
 }
-export function changeStatus (user, status, reason) {
+export async function changeStatus (user, status, reason) {
+  if (!USERS_USE_MOCK) {
+    const saved = await http.patch(`/users/${encodeURIComponent(user.id)}/status`, { status, reason })
+    Object.assign(user, saved)
+    return saved
+  }
   user.status = status
   user.reason = status === 'active' ? '' : reason
   record(status === 'active' ? 'ปลดระงับบัญชี' : status === 'suspended' ? 'ระงับบัญชี' : 'ปิดใช้งานบัญชี', user.name, reason)
@@ -65,15 +88,54 @@ export function saveAccess (role, keys) {
   record('ปรับสิทธิ์บทบาท', ROLE_OPTIONS.find(r => r.value === role)?.label || role, `เปิดสิทธิ์ ${keys.length} ระบบ`)
   persist()
 }
-export function saveAccessMatrix (matrix) {
+export async function loadRoleAccess () {
+  if (!USERS_USE_MOCK) {
+    const access = await http.get('/users/roles')
+    Object.assign(demoStore.access, access)
+  }
+  return demoStore.access
+}
+export async function saveAccessMatrix (matrix) {
   const changed = ROLE_OPTIONS.filter(role => JSON.stringify(demoStore.access[role.value]) !== JSON.stringify(matrix[role.value]))
   if (!changed.length) return false
+  if (!USERS_USE_MOCK) {
+    const access = await http.put('/users/roles', Object.fromEntries(ROLE_OPTIONS.map(role => [role.value, [...matrix[role.value]]])))
+    Object.assign(demoStore.access, access)
+    return true
+  }
   for (const role of changed) demoStore.access[role.value] = [...matrix[role.value]]
   record('ปรับสิทธิ์บทบาท', changed.map(role => role.label).join(', '), `แก้ไข ${changed.length} บทบาท`)
   persist()
   return true
 }
-export function saveProfile (changes, role, email) {
+export async function loadAudit () {
+  if (!USERS_USE_MOCK) {
+    const rows = await http.get('/users/audit')
+    demoStore.audit.splice(0, demoStore.audit.length, ...rows.map(row => ({
+      ...row,
+      at: Number.isNaN(Date.parse(row.at)) ? row.at : new Date(row.at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })
+    })))
+  }
+  return demoStore.audit
+}
+export async function loadSupportRequests () {
+  return http.get('/support-requests')
+}
+export async function reviewSupportRequest (id, status, adminNote) {
+  return http.patch(`/support-requests/${encodeURIComponent(id)}`, { status, adminNote })
+}
+export async function loadProfile (role, email) {
+  if (!USERS_USE_MOCK) return http.get('/users/me')
+  return demoStore.users.find(u => u.email.toLowerCase() === email?.toLowerCase()) || demoStore.users.find(u => u.role === role) || demoStore.users[0]
+}
+export async function saveProfile (changes, role, email) {
+  if (!USERS_USE_MOCK) {
+    const saved = await http.put('/users/me', { name: changes.name, email: changes.email, phone: changes.phone || '', address: changes.address || '' })
+    const index = demoStore.users.findIndex(user => user.id === saved.id)
+    if (index < 0) demoStore.users.unshift(saved)
+    else demoStore.users.splice(index, 1, saved)
+    return saved
+  }
   const user = demoStore.users.find(u => u.email.toLowerCase() === email?.toLowerCase()) || demoStore.users.find(u => u.role === role) || demoStore.users[0]
   Object.assign(user, changes)
   record('แก้ไขข้อมูลส่วนตัว', user.name, 'อัปเดตโปรไฟล์')

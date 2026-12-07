@@ -1,11 +1,11 @@
 <script setup>
-import { reactive } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import PageHeader from '@/shared/ui/PageHeader.vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import AppIcon from '@/shared/ui/AppIcon.vue'
 import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
-import { toast } from '@/shared/composables/useFeedback'
-import { demoStore, SYSTEM_OPTIONS, saveAccessMatrix } from '../service'
+import { toast, saveFailed } from '@/shared/composables/useFeedback'
+import { demoStore, SYSTEM_OPTIONS, saveAccessMatrix, loadUsers, loadRoleAccess, USERS_USE_MOCK } from '../service'
 
 const matrixRoles = [
   { value: 'Public', label: 'ผู้ใช้ทั่วไป', english: 'General Public' },
@@ -14,23 +14,36 @@ const matrixRoles = [
   { value: 'Admin', label: 'ผู้ดูแลระบบ', english: 'Administrator' }
 ]
 const draft = reactive(Object.fromEntries(matrixRoles.map(role => [role.value, [...(demoStore.access[role.value] || [])]])))
+const loading = ref(true)
+const saving = ref(false)
+
+onMounted(async () => {
+  try {
+    const [, access] = await Promise.all([loadUsers(), loadRoleAccess()])
+    for (const role of matrixRoles) draft[role.value] = [...(access[role.value] || [])]
+  } catch (error) { saveFailed(error) } finally { loading.value = false }
+})
 
 function allowed (role, system) { return draft[role].includes(system) }
 function toggle (role, system) {
   if (role === 'Admin' || system === 'home') return
   draft[role] = allowed(role, system) ? draft[role].filter(key => key !== system) : [...draft[role], system]
 }
-function save () {
-  const changed = saveAccessMatrix(draft)
-  toast(changed ? 'ok' : 'info', changed ? 'บันทึกสิทธิ์แล้ว' : 'ไม่มีรายการเปลี่ยนแปลง', changed ? 'ปรับปรุงตารางสิทธิ์ตัวอย่างเรียบร้อย' : '')
+async function save () {
+  saving.value = true
+  try {
+    const changed = await saveAccessMatrix(draft)
+    toast(changed ? 'ok' : 'info', changed ? 'บันทึกสิทธิ์แล้ว' : 'ไม่มีรายการเปลี่ยนแปลง', changed ? 'บันทึกตารางสิทธิ์แล้ว' : '')
+  } catch (error) { saveFailed(error) } finally { saving.value = false }
 }
 </script>
 
 <template>
   <PageHeader title="บทบาทและสิทธิ์การเข้าถึง" sub="เปรียบเทียบและกำหนดสิทธิ์ระบบย่อยสำหรับแต่ละบทบาท" :crumbs="[{ label: 'แพลตฟอร์ม' }, { label: 'ระบบจัดการผู้ใช้งานและสิทธิ์เข้าถึง' }, { label: 'บทบาทและสิทธิ์' }]">
-    <template #actions><BaseButton icon="save" @click="save">บันทึกสิทธิ์</BaseButton></template>
+    <template #actions><BaseButton icon="save" :disabled="loading || saving" @click="save">{{ saving ? 'กำลังบันทึก…' : 'บันทึกสิทธิ์' }}</BaseButton></template>
   </PageHeader>
-  <DemoDataNotice message="ตารางนี้เป็นข้อเสนอการแบ่งสิทธิ์ระดับระบบย่อยเพื่อสาธิต การบังคับสิทธิ์จริงต้องเชื่อม API และตรวจซ้ำที่ backend" />
+  <DemoDataNotice v-if="USERS_USE_MOCK" message="ตารางนี้เป็นข้อเสนอการแบ่งสิทธิ์ระดับระบบย่อยเพื่อสาธิต" />
+  <p v-else class="cap t2 matrix-source">ตารางนี้บันทึกลง backend แล้ว แต่ยังไม่เปลี่ยนการอนุญาต route หรือสิทธิ์ของ endpoint ระบบอื่น</p>
   <section class="card matrix-card">
     <div class="card-h matrix-heading">
       <div><h2>ตารางสิทธิ์ระบบย่อย</h2><p class="t2 cap">เลือกช่องเพื่อกำหนดว่าบทบาทใดเข้าถึงระบบใดได้บ้าง</p></div>
@@ -46,7 +59,7 @@ function save () {
             <th scope="row" class="system-name"><span class="system-icon"><AppIcon :name="system.key === 'users' || system.key === 'roles' ? 'users' : system.key === 'audit' ? 'history' : 'grid'" :size="18" /></span><span>{{ system.label }}</span></th>
             <td v-for="role in matrixRoles" :key="role.value" :class="['permission-cell', { fixed: role.value === 'Admin' || system.key === 'home' }]">
               <label class="permission-toggle" :aria-label="`${allowed(role.value, system.key) ? 'อนุญาต' : 'ไม่อนุญาต'} ${role.label} เข้าถึง ${system.label}`">
-                <input type="checkbox" :checked="allowed(role.value, system.key)" :disabled="role.value === 'Admin' || system.key === 'home'" @change="toggle(role.value, system.key)" />
+                <input type="checkbox" :checked="allowed(role.value, system.key)" :disabled="loading || saving || role.value === 'Admin' || system.key === 'home'" @change="toggle(role.value, system.key)" />
                 <span>{{ allowed(role.value, system.key) ? 'อนุญาต' : 'ไม่อนุญาต' }}</span>
               </label>
             </td>

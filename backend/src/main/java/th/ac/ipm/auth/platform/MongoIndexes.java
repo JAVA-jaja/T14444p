@@ -27,7 +27,8 @@ public class MongoIndexes implements ApplicationRunner {
         "th.ac.ipm.auth.lawrepo.db.LawRecord", "th.ac.ipm.auth.lawrepo.db.LawVersionRecord", "th.ac.ipm.auth.lawrepo.db.RevisionHistory",
         "th.ac.ipm.auth.lawrepo.db.LawSummaryRecord", "th.ac.ipm.auth.lawrepo.db.VerificationHistory", "th.ac.ipm.auth.lawrepo.db.TopicRecord",
         "th.ac.ipm.auth.lawrepo.db.LawTopic", "th.ac.ipm.auth.lawrepo.db.LawPlant", "th.ac.ipm.auth.lawrepo.db.SearchLogRecord",
-        "th.ac.ipm.auth.platform.master.PlantVarietyRecord", "th.ac.ipm.auth.platform.master.CountryRecord", "th.ac.ipm.auth.platform.master.ProtectionRecordRow"};
+        "th.ac.ipm.auth.platform.master.PlantVarietyRecord", "th.ac.ipm.auth.platform.master.CountryRecord", "th.ac.ipm.auth.platform.master.ProtectionRecordRow",
+        "th.ac.ipm.auth.platform.master.UserAccount", "th.ac.ipm.auth.platform.master.SupportRequest"};
 
     private final MongoTemplate mongo;
     private final MongoMappingContext mapping;

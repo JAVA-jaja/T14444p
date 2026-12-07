@@ -21,6 +21,7 @@ export async function request (method, path, body, { skipAuth = false, headers: 
   try {
     res = await fetch(BASE + path, {
       method,
+      credentials: 'include',
       headers: {
         Accept: 'application/json',
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
