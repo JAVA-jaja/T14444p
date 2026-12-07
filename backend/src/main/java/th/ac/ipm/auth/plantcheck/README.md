@@ -21,7 +21,7 @@ Spring Boot + MongoDB · package `th.ac.ipm.auth.plantcheck` (อยู่ใต
 
 ตามตารางในเอกสารรวม database (1 ตาราง = 1 collection, คลาสใน `db/`, อ่าน/เขียนผ่าน `service/RuleStore` และ `service/CheckStore`):
 `rules` · `rule_versions` · `rule_scopes` · `rule_documents` · `required_documents` · `legal_references` · `check_records` ·
-`check_results` · `requirement_results` · `app_sequences` (ใช้ร่วม) — รายละเอียดฟิลด์และฟิลด์ที่เพิ่ม: `DATABASE-MAPPING.md`
+`check_results` · `requirement_results` · `app_sequences` (ใช้ร่วม)
 
 ## API (ทุก path ขึ้นต้นด้วย `/api/plant-check`)
 
