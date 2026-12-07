@@ -9,6 +9,25 @@
 | `backend/` | Java 17 + Spring Boot 3.4 REST API | `http://localhost:8080/api/auth/login` |
 | ฐานข้อมูล | MongoDB 8 (Docker) | `localhost:27017` |
 
+## งานที่ส่งใน branch นี้ (Sprint 1)
+
+**ระบบตรวจสอบข้อกำหนดตามพืชและกิจกรรม** (ระบบที่ 5) · เกษตรกรเลือกชนิดพืชและกิจกรรม แล้วระบบแสดงว่าต้องขออนุญาตหรือไม่
+พร้อมเงื่อนไข เอกสารที่ต้องเตรียม และกฎหมายที่อ้างอิง · ผู้ดูแลระบบจัดการข้อกำหนด เวอร์ชัน และเผยแพร่ (Use Case U1–U13)
+
+| ส่วน | ที่อยู่ |
+|---|---|
+| หน้าเว็บของระบบ | `frontend/src/subsystems/plant-activity/` — **README ของระบบ: วิธีรัน, Use Case ↔ หน้าเว็บ, API, การทดสอบ** |
+| backend ของระบบ | `backend/src/main/java/th/ac/ipm/auth/plantcheck/` (มี README) |
+| ตารางกลางและการใส่ข้อมูลเริ่มต้น | `backend/src/main/java/th/ac/ipm/auth/platform/` · ข้อมูลจริงสำหรับฐานข้อมูลใหม่ `backend/src/main/resources/seed-data/plant-check/` |
+| ทดสอบ | `backend/src/test/java/` (`mvn test`) · `frontend/tests/` (`npm run test:unit`) |
+
+**รันเร็ว (PowerShell, จากโฟลเดอร์บนสุด):** `docker compose -f backend/compose.yaml up -d` →
+ใน `backend`: `$env:MONGODB_URI = "mongodb://T14DB:T14MongoDB@localhost:27017/plant_rights_v2?authSource=admin"; mvn spring-boot:run` →
+ใน `frontend`: `Copy-Item .env.plant-check.example .env.local; npm install; npm run dev` → เปิด `http://localhost:5173/plant`
+เข้าสู่ระบบด้วย `farmer` หรือ `admin` (รหัสผ่านใดก็ได้) · รายละเอียดอยู่ใน README ของระบบ
+
+ส่วนที่เหลือของไฟล์นี้อธิบายแพลตฟอร์มกลางของทีม (โครงหน้า, การเข้าสู่ระบบ, ดีไซน์กลาง)
+
 ## โครงสร้าง
 
 ```
