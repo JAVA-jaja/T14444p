@@ -74,6 +74,8 @@ public class PlantDirectory {
 
     public boolean plantExists(String plantId) { return plantId != null && data().plants().containsKey(plantId); }
     public String plantName(String plantId) { return data().plants().getOrDefault(plantId, "(ไม่พบในทะเบียนพืช)"); }
+    public Map<String, String> plants() { return data().plants(); }
+    public List<Variety> varieties(String plantId) { return data().varieties().stream().filter(v -> v.plantId().equals(plantId)).toList(); }
     public Optional<Variety> variety(String varietyId) {
         return data().varieties().stream().filter(v -> v.varietyId().equals(varietyId)).findFirst();
     }

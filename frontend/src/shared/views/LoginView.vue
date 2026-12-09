@@ -23,7 +23,10 @@ const isDevelopment = import.meta.env.DEV
 const SUCCESS_DELAY_MS = 1000
 
 /* Same browser-tab title as the original login page. */
-onMounted(() => { document.title = `เข้าสู่ระบบ | ${PLATFORM_NAME}` })
+onMounted(() => {
+  document.title = `เข้าสู่ระบบ | ${PLATFORM_NAME}`
+  if (route.query.oauthError) error.value = 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'
+})
 onBeforeUnmount(() => { document.title = PLATFORM_NAME })
 
 async function submit () {
@@ -51,6 +54,12 @@ function fillTestAccount (account) {
   password.value = account.password
   error.value = ''
 }
+
+function startGoogleLogin () {
+  if (route.query.redirect) sessionStorage.setItem('google-login-redirect', String(route.query.redirect))
+  const url = import.meta.env.VITE_GOOGLE_OAUTH_LOGIN_URL || 'http://localhost:8080/oauth2/authorization/google'
+  window.location.assign(url)
+}
 </script>
 
 <template>
@@ -60,7 +69,7 @@ function fillTestAccount (account) {
         <span class="brand-mark"><Leaf :size="25" :stroke-width="2" /></span>
         <span class="brand-copy"><strong>{{ PLATFORM_NAME }}</strong><small>{{ PLATFORM_SUB }}</small></span>
       </a>
-      <nav><a href="#help">คู่มือการใช้งาน</a><a href="mailto:support@example.com">ติดต่อเจ้าหน้าที่</a></nav>
+      <nav><a href="#help">คู่มือการใช้งาน</a><RouterLink :to="{ name: 'support.request' }">ติดต่อเจ้าหน้าที่</RouterLink></nav>
     </header>
 
     <main class="main-content">
@@ -100,13 +109,13 @@ function fillTestAccount (account) {
               <LoaderCircle v-if="loading" class="spinner" :size="18" />{{ loading ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ' }}
             </button>
             <div class="divider"><span>หรือ</span></div>
-            <button class="google-button" type="button" @click="error = 'การเข้าสู่ระบบด้วย Google ยังไม่ได้เปิดใช้งาน'">
+            <button class="google-button" type="button" @click="startGoogleLogin">
               <span class="google-g">G</span><span>เข้าสู่ระบบด้วย Google</span>
             </button>
             <p class="register">ยังไม่มีบัญชีผู้ใช้? <RouterLink :to="{ name: 'users.register' }">ลงทะเบียน</RouterLink></p>
           </form>
         </article>
-        <p id="help" class="help-text">พบปัญหาในการเข้าสู่ระบบ? <a href="mailto:support@example.com">ติดต่อเจ้าหน้าที่</a></p>
+        <p id="help" class="help-text">พบปัญหาในการเข้าสู่ระบบ? <RouterLink :to="{ name: 'support.request' }">ติดต่อเจ้าหน้าที่</RouterLink></p>
       </section>
     </main>
   </div>
