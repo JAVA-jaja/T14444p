@@ -10,6 +10,8 @@ const defaultHome = DEFAULT_SUBSYSTEM !== null ? SUBSYSTEM_MODULES[DEFAULT_SUBSY
 const routes = [
   { path: '/', redirect: defaultHome ? { name: defaultHome } : { name: 'platform-home' } },
   { path: '/login', name: 'login', component: () => import('@/shared/views/LoginView.vue'), meta: { public: true, layout: 'blank' } },
+  { path: '/support', name: 'support.request', component: () => import('@/shared/views/SupportRequestView.vue'), meta: { public: true, layout: 'blank' } },
+  { path: '/auth/google/callback', name: 'google-callback', component: () => import('@/shared/views/GoogleCallbackView.vue'), meta: { public: true, layout: 'blank' } },
   { path: '/platform', name: 'platform-home', component: () => import('@/shared/views/PlatformHomeView.vue'), meta: { permission: 'platform.view' } },
   ...subsystemRoutes,
   { path: '/403', name: FORBIDDEN, component: () => import('@/shared/views/ForbiddenView.vue') },

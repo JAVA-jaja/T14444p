@@ -1,0 +1,625 @@
+[{
+	"_id": "01ade60f-b7c4-4b4c-b44a-3df1ffcf84a0",
+	"lawName": "รายชื่อเมล็ดพันธุ์ควบคุม ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 (กรมวิชาการเกษตร, 34 รายการ)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2024/04/PP-CrS-name-04.2024-ver4-add-in-Amended-table.pdf",
+	"ruleVersionId": "e971abd0-a921-4ab4-aa9d-0ece0bd8b4dd",
+	"kind": "external",
+	"sourceCode": "REF-6",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "073ccc0b-30e2-46f3-a2ff-91bd7b597fec",
+	"lawName": "กฎกระทรวงกำหนดมาตรฐานสินค้าเกษตรสำหรับหลักปฏิบัติในการตรวจและรับผลทุเรียนสำหรับโรงรวบรวมและโรงคัดบรรจุเป็นมาตรฐานบังคับ พ.ศ. 2567",
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"lawId": "6e777c13-1cd4-467f-94b7-309088a58995",
+	"kind": "law",
+	"sourceCode": "REF-17",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "0ac2f3e3-ca85-41fd-8504-2fbbb4d3e054",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "dadc67c1-3641-43ca-a1ce-57886a4aa140",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "0b89672a-8b18-4e2c-981c-601901823f41",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "5acce4e7-d7b7-4bd4-9f31-1b53e122ca51",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "14251170-c240-4d54-bcb0-67348b708aac",
+	"lawName": "กฎกระทรวงกำหนดมาตรฐานสินค้าเกษตรสำหรับหลักปฏิบัติในการตรวจและรับผลทุเรียนสำหรับโรงรวบรวมและโรงคัดบรรจุเป็นมาตรฐานบังคับ พ.ศ. 2567",
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"lawId": "6e777c13-1cd4-467f-94b7-309088a58995",
+	"kind": "law",
+	"sourceCode": "REF-17",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "2248cd34-937f-46aa-ac35-bc36b51df4b3",
+	"lawName": "พระราชบัญญัติมาตรฐานสินค้าเกษตร พ.ศ. 2551 มาตรา 20 และมาตรา 27",
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"lawId": "4b232e49-b868-4457-bcf7-8abb054a6707",
+	"kind": "law",
+	"sourceCode": "REF-14",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "24af1143-55f9-499c-8270-8bde68156e73",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "244b0e8a-d584-4ef5-ac6d-adf2ddd58da5",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "2755d829-bf73-414f-923a-07bcc04d17ac",
+	"lawName": "พระราชบัญญัติกักพืช พ.ศ. 2507 มาตรา 15 มาตรา 15 ทวิ และมาตรา 15 ฉ",
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"kind": "law",
+	"sourceCode": "REF-7",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "285295d0-23b1-470e-af95-141b670a6df4",
+	"lawName": "พระราชบัญญัติมาตรฐานสินค้าเกษตร พ.ศ. 2551 มาตรา 20 และมาตรา 27",
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"lawId": "4b232e49-b868-4457-bcf7-8abb054a6707",
+	"kind": "law",
+	"sourceCode": "REF-14",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "288d3636-fee8-412c-957c-7be91400df03",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาต การออกใบอนุญาต การต่ออายุใบอนุญาต และการออกใบแทนใบอนุญาตเกี่ยวกับเมล็ดพันธุ์ควบคุม พ.ศ. 2549",
+	"ruleVersionId": "b70facc8-f689-426c-b2de-86bc995991fe",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"kind": "law",
+	"sourceCode": "REF-3",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "2a62f6c0-7ea1-4483-b289-adbbbb1b060f",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"ruleVersionId": "e5fc4824-586d-4f3e-a003-35bdd1554df8",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "2b85fe17-a88a-4a3b-8479-def3d22e0f6b",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการขอและออกใบรับรองสุขอนามัยพืช สำหรับสินค้าผักผลไม้สดส่งออกไปสหภาพยุโรป นอร์เวย์และสมาพันธรัฐสวิส พ.ศ. 2556 (ราชกิจจานุเบกษา เล่ม 130 ตอนพิเศษ 48 ง, 17 เม.ย. 2556)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/หลักเกณฑ์-วิธีการ-และเงื่อนไขการขอใบรับรองสุขอนามัยพืช-2556-EL.pdf",
+	"code": "REF-18",
+	"kind": "external",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "2c8b9248-5a54-4fa4-8062-984d3988aae3",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 3) พ.ศ. 2565 แก้ไขข้อ 2 สถานที่ยื่นคำขอ และเพิ่มข้อ 4 (4) ห้องปฏิบัติการที่กรมยอมรับ (ราชกิจจานุเบกษา เล่ม 139 ตอนพิเศษ 260 ง, 3 พ.ย. 2565)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-3-พ.ศ.2565.pdf",
+	"code": "REF-10",
+	"kind": "external",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "3489ac55-e8c7-4980-8d0f-22f211eab6c5",
+	"lawName": "พระราชบัญญัติกักพืช พ.ศ. 2507 มาตรา 15 มาตรา 15 ทวิ และมาตรา 15 ฉ",
+	"ruleVersionId": "44468740-3593-4d9b-8967-311d10f20697",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"kind": "law",
+	"sourceCode": "REF-7",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "3ae70f4e-8524-4556-a3dd-17ed908c945a",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "c8db73b7-e200-4140-91e1-a7218a95ef3b",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "3d62fd9d-6900-41bd-b5cc-0e2cb3f7eeb0",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 3) พ.ศ. 2565 แก้ไขข้อ 2 สถานที่ยื่นคำขอ และเพิ่มข้อ 4 (4) ห้องปฏิบัติการที่กรมยอมรับ (ราชกิจจานุเบกษา เล่ม 139 ตอนพิเศษ 260 ง, 3 พ.ย. 2565)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-3-พ.ศ.2565.pdf",
+	"ruleVersionId": "44468740-3593-4d9b-8967-311d10f20697",
+	"kind": "external",
+	"sourceCode": "REF-10",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "3ef388be-b4cc-4f0c-9659-7a1c6f77d976",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2567 แก้ไขข้อ 9 และมาตรการควบคุมพิเศษแนบท้าย (ราชกิจจานุเบกษา เล่ม 141 ตอนพิเศษ 146 ง, 27 พ.ค. 2567)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/03/ประกาศกรมวิชาการเกษตร-ผัก-ผลไม้-EU-NW-SW-2567.pdf",
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"kind": "external",
+	"sourceCode": "REF-19",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "4169bf1b-5ecd-4af7-a405-6c85f95d4564",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "d75eaaea-f168-4aa1-9842-ae18308ea65e",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "42b13568-734a-4dd9-9dc0-2c33900acd4d",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองสุขอนามัยพืช และใบรับรองสุขอนามัยพืชสำหรับการส่งต่อ พ.ศ. 2551 (ราชกิจจานุเบกษา เล่ม 125 ตอนพิเศษ 165 ง, 13 ต.ค. 2551)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-2551.pdf",
+	"code": "REF-8",
+	"kind": "external",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "4440cddd-a15b-43cb-b638-5a3d569add16",
+	"lawName": "กฎกระทรวงการขอรับการตรวจสอบและรับรอง และการตรวจสอบและรับรองมาตรฐานสินค้าเกษตร พ.ศ. 2563",
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"lawId": "db663bcc-4908-4e95-bfb0-a752d30b0be2",
+	"kind": "law",
+	"sourceCode": "REF-15",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "4634cac6-c999-43d1-b859-b6f2d376d3b1",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองปลอดศัตรูพืช พ.ศ. 2550",
+	"ruleVersionId": "012006a5-9c6b-4d6b-ade3-58fc4e2cb854",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"kind": "law",
+	"sourceCode": "REF-5",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "4883ef06-56b2-482f-9c4c-2266356cf23b",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"code": "REF-2",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "49b24b4a-bf46-49c6-93ac-f76f51edc325",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"code": "REF-1",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "4cbbc4b7-aebe-4e45-bf1f-8649e3b158fc",
+	"lawName": "พระราชบัญญัติกักพืช พ.ศ. 2507 มาตรา 15 มาตรา 15 ทวิ และมาตรา 15 ฉ",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"code": "REF-7",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "51986fe6-ce82-4b4a-9d75-e5b582c6fbad",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2567 แก้ไขข้อ 9 และมาตรการควบคุมพิเศษแนบท้าย (ราชกิจจานุเบกษา เล่ม 141 ตอนพิเศษ 146 ง, 27 พ.ค. 2567)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/03/ประกาศกรมวิชาการเกษตร-ผัก-ผลไม้-EU-NW-SW-2567.pdf",
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"kind": "external",
+	"sourceCode": "REF-19",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "5e10ebe3-fef5-40c4-bc78-d4872dd6b964",
+	"lawName": "พระราชบัญญัติกักพืช พ.ศ. 2507 มาตรา 15 ทวิ และมาตรา 15 ฉ",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"code": "REF-4",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "620fc333-bc88-4140-a382-40f1d1358af6",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองสุขอนามัยพืช และใบรับรองสุขอนามัยพืชสำหรับการส่งต่อ พ.ศ. 2551 (ราชกิจจานุเบกษา เล่ม 125 ตอนพิเศษ 165 ง, 13 ต.ค. 2551)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-2551.pdf",
+	"ruleVersionId": "44468740-3593-4d9b-8967-311d10f20697",
+	"kind": "external",
+	"sourceCode": "REF-8",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "6b798f53-8093-40bd-9f87-b56e73be688a",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการขอและออกใบรับรองสุขอนามัยพืช สำหรับสินค้าผักผลไม้สดส่งออกไปสหภาพยุโรป นอร์เวย์และสมาพันธรัฐสวิส พ.ศ. 2556 (ราชกิจจานุเบกษา เล่ม 130 ตอนพิเศษ 48 ง, 17 เม.ย. 2556)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/หลักเกณฑ์-วิธีการ-และเงื่อนไขการขอใบรับรองสุขอนามัยพืช-2556-EL.pdf",
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"kind": "external",
+	"sourceCode": "REF-18",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "70f77266-afac-4d2c-9350-c3985e0c3e31",
+	"lawName": "กฎกระทรวงการขอรับการตรวจสอบและรับรอง และการตรวจสอบและรับรองมาตรฐานสินค้าเกษตร พ.ศ. 2563",
+	"lawId": "db663bcc-4908-4e95-bfb0-a752d30b0be2",
+	"code": "REF-15",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "73af78b8-2f77-4686-a562-626d393efd5b",
+	"lawName": "พระราชบัญญัติมาตรฐานสินค้าเกษตร พ.ศ. 2551 มาตรา 20 และมาตรา 27",
+	"lawId": "4b232e49-b868-4457-bcf7-8abb054a6707",
+	"code": "REF-14",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "73ed26f3-af3e-48ca-ad60-358d0789de71",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองสุขอนามัยพืช และใบรับรองสุขอนามัยพืชสำหรับการส่งต่อ พ.ศ. 2551 (ราชกิจจานุเบกษา เล่ม 125 ตอนพิเศษ 165 ง, 13 ต.ค. 2551)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-2551.pdf",
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"kind": "external",
+	"sourceCode": "REF-8",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "7e7d5a6c-5c4e-45c1-9426-97bc90686410",
+	"lawName": "กฎกระทรวงกำหนดมาตรฐานสินค้าเกษตรสำหรับหลักปฏิบัติในการตรวจและรับผลทุเรียนสำหรับโรงรวบรวมและโรงคัดบรรจุเป็นมาตรฐานบังคับ พ.ศ. 2567",
+	"lawId": "6e777c13-1cd4-467f-94b7-309088a58995",
+	"code": "REF-17",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "7e7dd506-e661-4ec4-8bfa-6745fc24e140",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "a43d767a-c3a0-4903-a027-59dfc4f6dca0",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "810c7cad-ddf3-4afd-9cae-446e179ce80d",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองปลอดศัตรูพืช พ.ศ. 2550",
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"kind": "law",
+	"sourceCode": "REF-5",
+	"sortOrder": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "846fa8a7-902c-47a5-9c45-1a6af1d87872",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"ruleVersionId": "e971abd0-a921-4ab4-aa9d-0ece0bd8b4dd",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "87050976-f78d-4d9c-94f4-8e15c27921f1",
+	"lawName": "กฎกระทรวงการขออนุญาตและการอนุญาตเป็นผู้ผลิต ผู้ส่งออก หรือผู้นำเข้าสินค้าเกษตรตามมาตรฐานบังคับ พ.ศ. 2563",
+	"lawId": "65753224-2e04-4ed8-bc33-cb1b6db7c28c",
+	"code": "REF-16",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "88579c03-91e2-4220-842f-3ee562d305de",
+	"lawName": "รายชื่อเมล็ดพันธุ์ควบคุม ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 (กรมวิชาการเกษตร, 34 รายการ)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2024/04/PP-CrS-name-04.2024-ver4-add-in-Amended-table.pdf",
+	"ruleVersionId": "67c081ad-b532-4cd7-9597-00d76add9b16",
+	"kind": "external",
+	"sourceCode": "REF-6",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "889bba32-f60a-4e51-a025-7321abf2ad6f",
+	"lawName": "กฎกระทรวงการขออนุญาตและการอนุญาตเป็นผู้ผลิต ผู้ส่งออก หรือผู้นำเข้าสินค้าเกษตรตามมาตรฐานบังคับ พ.ศ. 2563",
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"lawId": "65753224-2e04-4ed8-bc33-cb1b6db7c28c",
+	"kind": "law",
+	"sourceCode": "REF-16",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "8c6fe63c-de4e-46ef-a1e7-5845bb3621b0",
+	"lawName": "รายชื่อเมล็ดพันธุ์ควบคุม ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 (กรมวิชาการเกษตร, 34 รายการ)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2024/04/PP-CrS-name-04.2024-ver4-add-in-Amended-table.pdf",
+	"ruleVersionId": "e5fc4824-586d-4f3e-a003-35bdd1554df8",
+	"kind": "external",
+	"sourceCode": "REF-6",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "8fa0e089-59a4-4296-b80b-e4efa7882d08",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2553 แก้ไขแบบคำขอและแบบใบรับรอง (ราชกิจจานุเบกษา เล่ม 127 ตอนพิเศษ 78 ง, 23 มิ.ย. 2553)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-2-พ.ศ.2553.pdf",
+	"code": "REF-9",
+	"kind": "external",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "911a213a-f3b9-4210-a5a8-f41bd1fdbe89",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"ruleVersionId": "b70facc8-f689-426c-b2de-86bc995991fe",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "9141a3d9-a380-439a-b53f-5c4b997586c0",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2567 แก้ไขข้อ 9 และมาตรการควบคุมพิเศษแนบท้าย (ราชกิจจานุเบกษา เล่ม 141 ตอนพิเศษ 146 ง, 27 พ.ค. 2567)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/03/ประกาศกรมวิชาการเกษตร-ผัก-ผลไม้-EU-NW-SW-2567.pdf",
+	"code": "REF-19",
+	"kind": "external",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "93103a66-2d33-40d6-af56-60ba3f812081",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2553 แก้ไขแบบคำขอและแบบใบรับรอง (ราชกิจจานุเบกษา เล่ม 127 ตอนพิเศษ 78 ง, 23 มิ.ย. 2553)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-2-พ.ศ.2553.pdf",
+	"ruleVersionId": "44468740-3593-4d9b-8967-311d10f20697",
+	"kind": "external",
+	"sourceCode": "REF-9",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "a364b0e6-2ab7-45a2-9a91-1a7391cac775",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2553 แก้ไขแบบคำขอและแบบใบรับรอง (ราชกิจจานุเบกษา เล่ม 127 ตอนพิเศษ 78 ง, 23 มิ.ย. 2553)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-2-พ.ศ.2553.pdf",
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"kind": "external",
+	"sourceCode": "REF-9",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "a4e4dc1e-0a3a-4b59-b4dc-16db576f2cd1",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาต การออกใบอนุญาต การต่ออายุใบอนุญาต และการออกใบแทนใบอนุญาตเกี่ยวกับเมล็ดพันธุ์ควบคุม พ.ศ. 2549",
+	"ruleVersionId": "67c081ad-b532-4cd7-9597-00d76add9b16",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"kind": "law",
+	"sourceCode": "REF-3",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "aa471c28-93f7-4f27-bd65-12de968bd39d",
+	"lawName": "กฎกระทรวงการขอรับการตรวจสอบและรับรอง และการตรวจสอบและรับรองมาตรฐานสินค้าเกษตร พ.ศ. 2563",
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"lawId": "db663bcc-4908-4e95-bfb0-a752d30b0be2",
+	"kind": "law",
+	"sourceCode": "REF-15",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "b330d770-2dda-4710-a141-9130a365a160",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาต การออกใบอนุญาต การต่ออายุใบอนุญาต และการออกใบแทนใบอนุญาตเกี่ยวกับเมล็ดพันธุ์ควบคุม พ.ศ. 2549",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"code": "REF-3",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "b60f5c67-9801-4937-8c0d-65cd69e5f8e6",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาต การออกใบอนุญาต การต่ออายุใบอนุญาต และการออกใบแทนใบอนุญาตเกี่ยวกับเมล็ดพันธุ์ควบคุม พ.ศ. 2549",
+	"ruleVersionId": "e971abd0-a921-4ab4-aa9d-0ece0bd8b4dd",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"kind": "law",
+	"sourceCode": "REF-3",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "bc102c52-2527-47b3-97ec-5148123c4bd0",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองปลอดศัตรูพืช พ.ศ. 2550",
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"kind": "law",
+	"sourceCode": "REF-5",
+	"sortOrder": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "c2a4bf0b-a472-4fe0-8167-e3b90bedc472",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 3) พ.ศ. 2565 แก้ไขข้อ 2 สถานที่ยื่นคำขอ และเพิ่มข้อ 4 (4) ห้องปฏิบัติการที่กรมยอมรับ (ราชกิจจานุเบกษา เล่ม 139 ตอนพิเศษ 260 ง, 3 พ.ย. 2565)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-3-พ.ศ.2565.pdf",
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"kind": "external",
+	"sourceCode": "REF-10",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "c60d9184-22ce-48c2-8e80-4cc49be176d5",
+	"lawName": "พระราชบัญญัติกักพืช พ.ศ. 2507 มาตรา 15 ทวิ และมาตรา 15 ฉ",
+	"ruleVersionId": "012006a5-9c6b-4d6b-ade3-58fc4e2cb854",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"kind": "law",
+	"sourceCode": "REF-4",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "cd1398d8-e38d-4600-8f36-45eb1b3820cf",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2553 แก้ไขแบบคำขอและแบบใบรับรอง (ราชกิจจานุเบกษา เล่ม 127 ตอนพิเศษ 78 ง, 23 มิ.ย. 2553)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-2-พ.ศ.2553.pdf",
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"kind": "external",
+	"sourceCode": "REF-9",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "ce3eb7d9-86a3-4159-9cc1-ab197d9ccc20",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "61159b62-a0a5-46fd-9de1-1994ede0bd06",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "d583ab4f-bf5c-4ecc-9772-cb0d4290480e",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 3) พ.ศ. 2565 แก้ไขข้อ 2 สถานที่ยื่นคำขอ และเพิ่มข้อ 4 (4) ห้องปฏิบัติการที่กรมยอมรับ (ราชกิจจานุเบกษา เล่ม 139 ตอนพิเศษ 260 ง, 3 พ.ย. 2565)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-3-พ.ศ.2565.pdf",
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"kind": "external",
+	"sourceCode": "REF-10",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "dce6d68b-6417-494b-9ca0-c958d5432360",
+	"lawName": "กฎกระทรวงการขออนุญาตและการอนุญาตเป็นผู้ผลิต ผู้ส่งออก หรือผู้นำเข้าสินค้าเกษตรตามมาตรฐานบังคับ พ.ศ. 2563",
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"lawId": "65753224-2e04-4ed8-bc33-cb1b6db7c28c",
+	"kind": "law",
+	"sourceCode": "REF-16",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "dfe5934f-5be8-4d94-8078-8c124d52e3c2",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองปลอดศัตรูพืช พ.ศ. 2550",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"code": "REF-5",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "e06f5f54-52be-4783-834a-928c559faaea",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองสุขอนามัยพืช และใบรับรองสุขอนามัยพืชสำหรับการส่งต่อ พ.ศ. 2551 (ราชกิจจานุเบกษา เล่ม 125 ตอนพิเศษ 165 ง, 13 ต.ค. 2551)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-2551.pdf",
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"kind": "external",
+	"sourceCode": "REF-8",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "e96047a7-7bcc-4f94-b42e-eb0f4b123533",
+	"lawName": "รายชื่อเมล็ดพันธุ์ควบคุม ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 (กรมวิชาการเกษตร, 34 รายการ)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2024/04/PP-CrS-name-04.2024-ver4-add-in-Amended-table.pdf",
+	"code": "REF-6",
+	"kind": "external",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "eb75a5b0-487e-4f8e-abbb-d35d7daa483a",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"ruleVersionId": "67c081ad-b532-4cd7-9597-00d76add9b16",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "ed8b03fb-d9a9-497b-9b90-18e1c8293f77",
+	"lawName": "พระราชบัญญัติกักพืช พ.ศ. 2507 มาตรา 15 มาตรา 15 ทวิ และมาตรา 15 ฉ",
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"kind": "law",
+	"sourceCode": "REF-7",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "f30343b8-8177-475b-835c-33b2ad115213",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาต การออกใบอนุญาต การต่ออายุใบอนุญาต และการออกใบแทนใบอนุญาตเกี่ยวกับเมล็ดพันธุ์ควบคุม พ.ศ. 2549",
+	"ruleVersionId": "e5fc4824-586d-4f3e-a003-35bdd1554df8",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"kind": "law",
+	"sourceCode": "REF-3",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "f84acc15-2873-4b31-9c00-749cf9f351e0",
+	"lawName": "พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542 มาตรา 33 และมาตรา 34",
+	"ruleVersionId": "d2969a87-5076-4854-b430-5199af643013",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"kind": "law",
+	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "f99c1c2b-3e1d-45f0-a6a8-09b67c0c2902",
+	"lawName": "ประกาศกรมวิชาการเกษตร เรื่อง หลักเกณฑ์ วิธีการ และเงื่อนไขการขอและออกใบรับรองสุขอนามัยพืช สำหรับสินค้าผักผลไม้สดส่งออกไปสหภาพยุโรป นอร์เวย์และสมาพันธรัฐสวิส พ.ศ. 2556 (ราชกิจจานุเบกษา เล่ม 130 ตอนพิเศษ 48 ง, 17 เม.ย. 2556)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/หลักเกณฑ์-วิธีการ-และเงื่อนไขการขอใบรับรองสุขอนามัยพืช-2556-EL.pdf",
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"kind": "external",
+	"sourceCode": "REF-18",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "fec2160c-501f-4c41-98cc-50c5ff9e1afa",
+	"lawName": "รายชื่อเมล็ดพันธุ์ควบคุม ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 (กรมวิชาการเกษตร, 34 รายการ)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2024/04/PP-CrS-name-04.2024-ver4-add-in-Amended-table.pdf",
+	"ruleVersionId": "b70facc8-f689-426c-b2de-86bc995991fe",
+	"kind": "external",
+	"sourceCode": "REF-6",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+}]
+

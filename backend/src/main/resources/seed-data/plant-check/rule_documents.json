@@ -1,0 +1,388 @@
+[{
+	"_id": "07d9bb43-40a2-44d0-9357-632ae29463e2",
+	"conditionNote": "ข้อ 3 (1)",
+	"isMandatory": true,
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"documentId": "e827bd91-47c4-4cfa-953b-01a1a92dc412",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "09edcd9a-4250-4fe4-9af9-7808eaabd57b",
+	"conditionNote": "ประกอบคำขอใบอนุญาต (ข้อ 3 (1) (ข))",
+	"isMandatory": true,
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"documentId": "35e869c6-eff3-4c06-91be-19af120dd2f3",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "0a7ea0b6-2d75-4a87-a573-872c761c7ba5",
+	"conditionNote": "เฉพาะพันธุ์พืชใหม่ที่ได้รับความคุ้มครอง",
+	"isMandatory": true,
+	"ruleVersionId": "61159b62-a0a5-46fd-9de1-1994ede0bd06",
+	"documentId": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "0ae3ee7a-05d5-4865-8f19-bc364f24da07",
+	"conditionNote": "เฉพาะการแลกเปลี่ยนเพื่อการค้า",
+	"isMandatory": true,
+	"ruleVersionId": "244b0e8a-d584-4ef5-ac6d-adf2ddd58da5",
+	"documentId": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "0d4698a9-878d-45a1-a7f0-3ad4178320fb",
+	"conditionNote": "ข้อ 3 (3)",
+	"isMandatory": true,
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"documentId": "e7f98525-719a-41ea-a0c0-8180e8dc0b4a",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "1ab14138-a599-4753-8d04-f0462af4db7f",
+	"conditionNote": "",
+	"isMandatory": true,
+	"ruleVersionId": "b70facc8-f689-426c-b2de-86bc995991fe",
+	"documentId": "485f4b63-8aed-415f-9794-bfa839073832",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "23877a8b-306d-4b93-8d05-bb5e317193b9",
+	"conditionNote": "แบบตามประกาศกรมวิชาการเกษตร (ฉบับที่ 2) พ.ศ. 2553",
+	"isMandatory": true,
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"documentId": "e827bd91-47c4-4cfa-953b-01a1a92dc412",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "2525c525-e95b-4766-a2d0-f104ba4f63b9",
+	"conditionNote": "ประกอบคำขอใบอนุญาต (ข้อ 3 (1) (ก))",
+	"isMandatory": true,
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"documentId": "a0521a7b-0682-4ed5-b59c-196fb5cac874",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "25d4322a-f9f1-423c-ac4e-b61fbeb1d687",
+	"conditionNote": "ข้อ 3 (5)",
+	"isMandatory": true,
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"documentId": "7c30f399-3157-4bb2-81a4-2a75820649bd",
+	"sortOrder": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "2972c4bf-dbb1-45b7-83ab-cf0e7734bc3b",
+	"conditionNote": "แบบตามประกาศกรมวิชาการเกษตร (ฉบับที่ 2) พ.ศ. 2553",
+	"isMandatory": true,
+	"ruleVersionId": "44468740-3593-4d9b-8967-311d10f20697",
+	"documentId": "e827bd91-47c4-4cfa-953b-01a1a92dc412",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "44eb7240-d184-4ca3-980e-620499807a56",
+	"conditionNote": "เฉพาะสินค้าที่อธิบดีกำหนดให้ใช้มาตรการควบคุมพิเศษ",
+	"isMandatory": true,
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"documentId": "d43e5864-0ef7-440e-8856-8b5794ae386d",
+	"sortOrder": 5,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "4648b5b3-5cde-4774-91ef-b4b36b1927b4",
+	"conditionNote": "เฉพาะสินค้าที่อธิบดีกำหนดให้ใช้มาตรการควบคุมพิเศษ",
+	"isMandatory": true,
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"documentId": "d43e5864-0ef7-440e-8856-8b5794ae386d",
+	"sortOrder": 5,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "4d4bd839-bdbe-417a-9a70-e9e897412a33",
+	"conditionNote": "จากผู้ประกอบการตรวจสอบมาตรฐาน (มาตรา 27)",
+	"isMandatory": true,
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"documentId": "6eca3668-0bde-4742-a0ab-ebd744423c14",
+	"sortOrder": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "583928c4-5c56-405b-aaf7-c691e55cf405",
+	"conditionNote": "เฉพาะการแลกเปลี่ยนเพื่อการค้า",
+	"isMandatory": true,
+	"ruleVersionId": "a43d767a-c3a0-4903-a027-59dfc4f6dca0",
+	"documentId": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "60ea65b9-db0c-4a30-8b82-b6ab2ec17fac",
+	"conditionNote": "แบบตามประกาศกรมวิชาการเกษตร (ฉบับที่ 2) พ.ศ. 2553",
+	"isMandatory": true,
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"documentId": "e827bd91-47c4-4cfa-953b-01a1a92dc412",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "6acfe5d8-429f-4136-ab8f-71b65636eef7",
+	"conditionNote": "ข้อ 3 (4)",
+	"isMandatory": true,
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"documentId": "f46ec9bf-06e0-4038-b41a-7a20c9b6b1cc",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "6fce3c2f-3777-4b05-a696-62a7d6509a5b",
+	"conditionNote": "ข้อ 3 (3)",
+	"isMandatory": true,
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"documentId": "e7f98525-719a-41ea-a0c0-8180e8dc0b4a",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "70f164a9-a642-4151-8e28-bde86ae88ee0",
+	"conditionNote": "ข้อ 3 (5)",
+	"isMandatory": true,
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"documentId": "7c30f399-3157-4bb2-81a4-2a75820649bd",
+	"sortOrder": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "722bbab7-f330-4356-a56f-7a4eddf1bea8",
+	"conditionNote": "ประกอบคำขอใบอนุญาต (ข้อ 3 (1) (ค))",
+	"isMandatory": true,
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"documentId": "dee0bb21-2f64-4ab8-8f66-24160f161782",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "74590f4b-7f85-4805-9d18-50da4b8187c5",
+	"conditionNote": "ออกโดยสำนักงานมาตรฐานสินค้าเกษตรและอาหารแห่งชาติหรือหน่วยงานที่มอบหมาย (มาตรา 20)",
+	"isMandatory": true,
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"documentId": "0ec53550-4f18-44df-8dba-5cc0709e0ea3",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "75646165-b0ad-485f-9233-bee388cca023",
+	"conditionNote": "ข้อ 3 (2)",
+	"isMandatory": true,
+	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
+	"documentId": "de2da559-fc1b-4b38-a6a0-f2146fa2ba90",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "77b7de16-3fed-44c5-9b08-f80094f77f3d",
+	"conditionNote": "เฉพาะการแลกเปลี่ยนเพื่อการค้า",
+	"isMandatory": true,
+	"ruleVersionId": "d2969a87-5076-4854-b430-5199af643013",
+	"documentId": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "8423eb70-e22c-4522-b97d-e397901954b7",
+	"conditionNote": "ไม่ต้องใช้ถ้าเข้าข้อยกเว้นตามมาตรา 14 วรรคสาม",
+	"isMandatory": true,
+	"ruleVersionId": "e971abd0-a921-4ab4-aa9d-0ece0bd8b4dd",
+	"documentId": "e01f4a44-f584-48f2-8ee6-be65a9c8e341",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "85da4f47-0a9b-46c8-991b-33b19c69d47a",
+	"conditionNote": "ต้องตรงกับที่แจ้งในคำขอ (ข้อ 3 (2))",
+	"isMandatory": true,
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"documentId": "1454f1c2-4fb5-4dc1-8c93-619d136527af",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "916d8925-fd6a-42c4-adec-fe653bd944e6",
+	"conditionNote": "ต้องตรงกับที่แจ้งในคำขอ (ข้อ 3 (2))",
+	"isMandatory": true,
+	"ruleVersionId": "44468740-3593-4d9b-8967-311d10f20697",
+	"documentId": "1454f1c2-4fb5-4dc1-8c93-619d136527af",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "96f5de39-b4ba-4205-b264-741e1b9f4c7b",
+	"conditionNote": "เฉพาะการส่งออกครั้งแรก",
+	"isMandatory": true,
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"documentId": "0ff19041-8639-46b7-9181-3f0261e8bc52",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "9d9f55b3-7743-4061-9a9f-a4b112cd61de",
+	"conditionNote": "เฉพาะพันธุ์พืชใหม่ที่ได้รับความคุ้มครอง",
+	"isMandatory": true,
+	"ruleVersionId": "dadc67c1-3641-43ca-a1ce-57886a4aa140",
+	"documentId": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "9f139277-d5d8-4595-a21c-667cf459f66a",
+	"conditionNote": "ประกอบคำขอใบอนุญาต (ข้อ 3 (1) (ค))",
+	"isMandatory": true,
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"documentId": "dee0bb21-2f64-4ab8-8f66-24160f161782",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "9fed1256-39ff-4dbc-bee2-548bdbcd9b5f",
+	"conditionNote": "ประกอบคำขอใบอนุญาต (ข้อ 3 (1) (ก))",
+	"isMandatory": true,
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"documentId": "a0521a7b-0682-4ed5-b59c-196fb5cac874",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "a8964573-a4f5-4d62-86db-3a61ce9254b2",
+	"conditionNote": "",
+	"isMandatory": true,
+	"ruleVersionId": "e5fc4824-586d-4f3e-a003-35bdd1554df8",
+	"documentId": "485f4b63-8aed-415f-9794-bfa839073832",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "b5aa9cb3-5948-47fa-a187-601768927bef",
+	"conditionNote": "ตามแบบที่อธิบดีกรมวิชาการเกษตรกำหนด",
+	"isMandatory": true,
+	"ruleVersionId": "012006a5-9c6b-4d6b-ade3-58fc4e2cb854",
+	"documentId": "e107df3b-553a-4b2b-beb0-f4b105c1a8de",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "c17a3bec-52fe-473c-84cb-4089b3296337",
+	"conditionNote": "ข้อ 3 (4)",
+	"isMandatory": true,
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"documentId": "f46ec9bf-06e0-4038-b41a-7a20c9b6b1cc",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "c5ae41fd-1458-4715-8ccd-ab629887a5bd",
+	"conditionNote": "เฉพาะการส่งออกครั้งแรก",
+	"isMandatory": true,
+	"ruleVersionId": "44468740-3593-4d9b-8967-311d10f20697",
+	"documentId": "0ff19041-8639-46b7-9181-3f0261e8bc52",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "ca86b4a6-8a81-4829-907e-726279e66825",
+	"conditionNote": "เฉพาะการส่งออกครั้งแรก",
+	"isMandatory": true,
+	"ruleVersionId": "0daf419a-6253-41f7-9f23-b0efabc253a4",
+	"documentId": "0ff19041-8639-46b7-9181-3f0261e8bc52",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "cbc936bc-b654-48a9-8c00-10957ba404f9",
+	"conditionNote": "ประกอบคำขอใบอนุญาต (ข้อ 3 (1) (ข))",
+	"isMandatory": true,
+	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
+	"documentId": "35e869c6-eff3-4c06-91be-19af120dd2f3",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "cca07755-f06e-44ac-a597-864ac54a134d",
+	"conditionNote": "ไม่ต้องใช้ถ้าเข้าข้อยกเว้นตามมาตรา 14 วรรคสาม",
+	"isMandatory": true,
+	"ruleVersionId": "67c081ad-b532-4cd7-9597-00d76add9b16",
+	"documentId": "e01f4a44-f584-48f2-8ee6-be65a9c8e341",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "ce1ba9c3-0141-432b-98d3-375a6bc3bc4d",
+	"conditionNote": "ข้อ 3 (2)",
+	"isMandatory": true,
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"documentId": "de2da559-fc1b-4b38-a6a0-f2146fa2ba90",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "d1240469-24b9-41c4-a37a-70c733e9decc",
+	"conditionNote": "ต้องตรงกับที่แจ้งในคำขอ (ข้อ 3 (2))",
+	"isMandatory": true,
+	"ruleVersionId": "4cd3a264-bf6e-4c03-bf96-82b9aad75310",
+	"documentId": "1454f1c2-4fb5-4dc1-8c93-619d136527af",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "d997ebfd-4917-4cbc-8ce6-80278fdf78b3",
+	"conditionNote": "ข้อ 3 (1)",
+	"isMandatory": true,
+	"ruleVersionId": "089587fd-454c-46e5-b763-dbef5260db56",
+	"documentId": "e827bd91-47c4-4cfa-953b-01a1a92dc412",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "db031856-21e5-43cf-8bbc-aca71fb6294a",
+	"conditionNote": "ออกโดยสำนักงานมาตรฐานสินค้าเกษตรและอาหารแห่งชาติหรือหน่วยงานที่มอบหมาย (มาตรา 20)",
+	"isMandatory": true,
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"documentId": "0ec53550-4f18-44df-8dba-5cc0709e0ea3",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "ef37ce34-a970-425c-b854-7e56efe87699",
+	"conditionNote": "ยื่นคำขอต่อพนักงานเจ้าหน้าที่ก่อนส่งออก",
+	"isMandatory": true,
+	"ruleVersionId": "012006a5-9c6b-4d6b-ade3-58fc4e2cb854",
+	"documentId": "cb4a7310-e9ea-4d34-8213-f3d4f89fd988",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "f4d44c09-39e5-42c7-8026-a016da4ac900",
+	"conditionNote": "เฉพาะพันธุ์พืชใหม่ที่ได้รับความคุ้มครอง",
+	"isMandatory": true,
+	"ruleVersionId": "d75eaaea-f168-4aa1-9842-ae18308ea65e",
+	"documentId": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "f9865edc-e836-443d-8d11-8f61ee493ff0",
+	"conditionNote": "จากผู้ประกอบการตรวจสอบมาตรฐาน (มาตรา 27)",
+	"isMandatory": true,
+	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
+	"documentId": "6eca3668-0bde-4742-a0ab-ebd744423c14",
+	"sortOrder": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+}]
+
