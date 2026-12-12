@@ -4,67 +4,85 @@ import { RouterLink } from 'vue-router'
 import PageHeader from '@/shared/ui/PageHeader.vue'
 import FormField from '@/shared/ui/FormField.vue'
 import StateBlock from '@/shared/ui/StateBlock.vue'
+import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
+import { toast } from '@/shared/composables/useFeedback'
 import { FILTER_OPTIONS } from '../mocks/analyticsMock'
-import { fetchDashboard, fetchPriorityQueue } from '../services/analyticsApi'
+import {
+  fetchDashboard,
+  fetchPriorityQueue,
+  fetchPoolTasks,
+  claimPoolTask as apiClaimPoolTask,
+  createHelpRequest as apiCreateHelpRequest,
+  respondHelpRequest as apiRespondHelpRequest
+} from '../services/analyticsApi'
 import { useSession } from '@/shared/auth/session'
 
 const { user, can } = useSession()
 const isAdmin = computed(() => can('analytics.template'))
 
-const filters = ref({ period: '30d', area: 'all', certType: 'all' })
-const chartGranularity = ref('weekly') // 'daily' | 'weekly'
+const filters = ref({ period: '30d', area: 'all', certType: 'all', granularity: 'weekly' })
 const loading = ref(false)
+const loadError = ref('')
 const data = ref(null)
 const priorityQueue = ref([])
 
-// กองงานส่วนกลาง (Unassigned Pool) และคำขอช่วยงาน (Delegation)
-const poolTasks = ref([
-  { id: 'REQ-2569-0198', crop: 'ข้าวหอมมะลิ 105', area: 'เชียงใหม่', submittedAt: '28 มี.ค. 2569', assignedTo: null },
-  { id: 'REQ-2569-0201', crop: 'ทุเรียนหมอนทอง', area: 'จันทบุรี', submittedAt: '29 มี.ค. 2569', assignedTo: null },
-  { id: 'REQ-2569-0204', crop: 'มันสำปะหลังเกษตรศาสตร์ 50', area: 'นครราชสีมา', submittedAt: '30 มี.ค. 2569', assignedTo: null }
-])
-
-const helpRequests = ref([
-  { id: 'HLP-01', reqId: 'REQ-2569-0182', crop: 'ลำไยอีดอ', fromOfficer: 'สมชาย ใจดี', toOfficer: 'วิภาดา รักงาน', note: 'รบกวนช่วยตรวจเอกสารพื้นที่ปลูก', status: 'รอตอบรับ' },
-  { id: 'HLP-02', reqId: 'REQ-2569-0175', crop: 'ข้าว กข43', fromOfficer: 'วิภาดา รักงาน', toOfficer: 'สมชาย ใจดี', note: 'ช่วยตรวจซ้ำแปลงที่ 2', status: 'ยินยอม' }
-])
+const poolTasks = ref([])
+const helpRequests = ref([])
 
 const delegateTarget = ref({})
 const officerOptions = ['สมชาย ใจดี', 'วิภาดา รักงาน', 'กิตติพงษ์ สุขใจ', 'นภาวรรณ ศรีสุข']
 
-function claimPoolTask (task) {
-  task.assignedTo = user.value?.name || 'เจ้าหน้าที่ปัจจุบัน'
+async function claimPoolTask (task) {
+  const res = await apiClaimPoolTask(task.id, user.value?.name || 'เจ้าหน้าที่ปัจจุบัน')
+  if (res.ok) {
+    toast('ok', `รับงาน ${task.id} เรียบร้อยแล้ว`)
+    const pool = await fetchPoolTasks()
+    poolTasks.value = pool.poolTasks
+  }
 }
 
-function sendHelpRequest (task) {
+async function sendHelpRequest (task) {
   const target = delegateTarget.value[task.id]
   if (!target) return
-  helpRequests.value.unshift({
-    id: `HLP-${Date.now().toString().slice(-3)}`,
+  const res = await apiCreateHelpRequest({
     reqId: task.id,
     crop: task.crop,
     fromOfficer: user.value?.name || 'เจ้าหน้าที่ปัจจุบัน',
-    toOfficer: target,
-    note: 'ขอความอนุเคราะห์ช่วยตรวจคำขอ',
-    status: 'รอตอบรับ'
+    toOfficer: target
   })
-  delegateTarget.value[task.id] = ''
+  if (res.ok) {
+    delegateTarget.value[task.id] = ''
+    toast('ok', `ส่งคำขอช่วยงานไปยัง ${target} แล้ว`)
+    const pool = await fetchPoolTasks()
+    helpRequests.value = pool.helpRequests
+  }
 }
 
-function respondHelp (req, decision) {
-  req.status = decision
+async function respondHelp (req, decision) {
+  const res = await apiRespondHelpRequest(req.id, decision)
+  if (res.ok) {
+    toast(decision === 'ยินยอม' ? 'ok' : 'warn', `บันทึกการตอบรับ: ${decision}`)
+    const pool = await fetchPoolTasks()
+    helpRequests.value = pool.helpRequests
+  }
 }
 
 async function load () {
   loading.value = true
+  loadError.value = ''
   try {
-    const [dash, queue] = await Promise.all([
+    const [dash, queue, pool] = await Promise.all([
       fetchDashboard(filters.value),
-      fetchPriorityQueue()
+      fetchPriorityQueue({ area: filters.value.area }),
+      fetchPoolTasks()
     ])
     data.value = dash
     priorityQueue.value = queue || []
+    poolTasks.value = pool.poolTasks || []
+    helpRequests.value = pool.helpRequests || []
+  } catch (e) {
+    loadError.value = e?.message || 'ไม่สามารถโหลดข้อมูล Dashboard ได้'
   } finally {
     loading.value = false
   }
@@ -103,17 +121,7 @@ function formatDiff (cur, prev, lowerIsBetter = false) {
   }
 }
 
-const dailyRequests = computed(() => [
-  { label: 'จ. 24 มี.ค.', incoming: 18, approved: 14 },
-  { label: 'อ. 25 มี.ค.', incoming: 22, approved: 19 },
-  { label: 'พ. 26 มี.ค.', incoming: 15, approved: 13 },
-  { label: 'พฤ. 27 มี.ค.', incoming: 25, approved: 20 },
-  { label: 'ศ. 28 มี.ค.', incoming: 19, approved: 16 }
-])
-
-const activeChartSeries = computed(() =>
-  chartGranularity.value === 'daily' ? dailyRequests.value : (data.value?.weeklyRequests || [])
-)
+const activeChartSeries = computed(() => data.value?.weeklyRequests || [])
 
 const maxWeekly = computed(() => {
   const list = activeChartSeries.value
@@ -179,6 +187,12 @@ const topPriorityQueue = computed(() => {
 
   <StateBlock v-if="loading" kind="loading" title="กำลังโหลดข้อมูลภาระงาน..." />
 
+  <StateBlock v-else-if="loadError" kind="error" title="โหลดข้อมูลไม่สำเร็จ" :sub="loadError">
+    <template #actions>
+      <BaseButton size="sm" @click="load">ลองใหม่</BaseButton>
+    </template>
+  </StateBlock>
+
   <StateBlock
     v-else-if="!data"
     kind="empty"
@@ -227,8 +241,16 @@ const topPriorityQueue = computed(() => {
           <h3>คำขอเข้าเทียบกับที่ตัดสิน</h3>
           <div class="toolbar">
             <div class="tabs">
-              <button type="button" class="tab" :class="{ active: chartGranularity === 'daily' }" @click="chartGranularity = 'daily'">รายวัน</button>
-              <button type="button" class="tab" :class="{ active: chartGranularity === 'weekly' }" @click="chartGranularity = 'weekly'">รายสัปดาห์</button>
+              <button
+                v-for="g in FILTER_OPTIONS.granularities"
+                :key="g.value"
+                type="button"
+                class="tab"
+                :class="{ active: filters.granularity === g.value }"
+                @click="filters.granularity = g.value"
+              >
+                {{ g.label }}
+              </button>
             </div>
           </div>
         </div>
@@ -289,28 +311,31 @@ const topPriorityQueue = computed(() => {
     <div class="card">
       <div class="card-h">
         <h3>คิวเร่งด่วนที่ควรตรวจสอบก่อน · เรียงตามคะแนน ↓</h3>
-        <RouterLink to="/analytics/priority-queue" class="btn btn-outline btn-sm">ดูทั้งหมด →</RouterLink>
+        <RouterLink :to="{ name: 'analytics.priority' }" class="btn btn-outline btn-sm">ดูทั้งหมด →</RouterLink>
       </div>
       <div class="tbl-wrap">
         <table class="tbl">
           <thead>
             <tr>
               <th>รหัสคำขอ</th>
-              <th>พันธุ์พืช / คำขอ</th>
+              <th>ผู้ยื่น / พันธุ์พืช</th>
               <th>พื้นที่</th>
               <th>ค้าง (วัน)</th>
               <th>คะแนนเร่งด่วน</th>
-              <th>สถานะ</th>
+              <th>ประเภท</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="q in topPriorityQueue" :key="q.id">
               <td><strong>{{ q.id }}</strong></td>
-              <td>{{ q.crop }}</td>
+              <td>
+                <div>{{ q.plant }}</div>
+                <div class="small muted">{{ q.applicant }}</div>
+              </td>
               <td>{{ q.area }}</td>
-              <td>{{ q.daysPending }} วัน</td>
-              <td><span class="badge badge-warn">{{ q.score }}</span></td>
-              <td>{{ q.status }}</td>
+              <td>{{ q.submittedDaysAgo }} วัน</td>
+              <td><span class="badge" :class="q.score >= 85 ? 'err' : 'warn'">{{ q.score }}</span></td>
+              <td>{{ q.certType }}</td>
             </tr>
           </tbody>
         </table>

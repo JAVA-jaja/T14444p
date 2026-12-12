@@ -35,15 +35,27 @@ function openEditor (item) {
 async function saveDraftAndAdvance (nextStatus) {
   if (!editingItem.value) return
   if (!editDraft.value.newText.trim()) {
-    toast('กรุณาระบุเนื้อหาที่ปรับปรุงใหม่ก่อนบันทึก', 'error')
+    toast('err', 'กรุณาระบุเนื้อหาที่ปรับปรุงใหม่ก่อนบันทึก')
     return
   }
-  editingItem.value.targetCategory = editDraft.value.targetCategory
-  editingItem.value.oldText = editDraft.value.oldText
-  editingItem.value.newText = editDraft.value.newText
-  editingItem.value.reviewer = editDraft.value.reviewer
-  await onChangeStatus(editingItem.value, nextStatus)
+  if (nextStatus === 'เสร็จ' && editingItem.value.status !== 'รอตรวจสอบ') {
+    toast('warn', 'กรุณาส่งตรวจสอบก่อนอนุมัติเผยแพร่')
+    return
+  }
+  await updateImprovementStatus(
+    editingItem.value.id,
+    nextStatus,
+    user.value?.name || 'ผู้ดูแลระบบ',
+    {
+      targetCategory: editDraft.value.targetCategory,
+      oldText: editDraft.value.oldText,
+      newText: editDraft.value.newText,
+      reviewer: editDraft.value.reviewer
+    }
+  )
+  toast('ok', `บันทึกและอัปเดตสถานะ ${editingItem.value.id} เป็น "${nextStatus}" แล้ว`)
   editingItem.value = null
+  await load()
 }
 
 const statusCounts = computed(() => ({
@@ -76,16 +88,16 @@ async function createFromSource (sourceType, sourceKey, title) {
     by: user.value?.name || 'ผู้ดูแลระบบ'
   })
   if (!res.ok && res.reason === 'DUPLICATE') {
-    toast('มีรายการปรับปรุงสำหรับหัวข้อนี้อยู่แล้ว (ป้องกันรายการซ้ำ)', 'error')
+    toast('err', 'มีรายการปรับปรุงสำหรับหัวข้อนี้อยู่แล้ว (ป้องกันรายการซ้ำ)')
     return
   }
-  toast('สร้างรายการปรับปรุงเนื้อหาเรียบร้อยแล้ว', 'success')
+  toast('ok', 'สร้างรายการปรับปรุงเนื้อหาเรียบร้อยแล้ว')
   await load()
 }
 
 async function onChangeStatus (item, nextStatus) {
   await updateImprovementStatus(item.id, nextStatus, user.value?.name || 'ผู้ดูแลระบบ')
-  toast(`อัปเดตสถานะ ${item.id} เป็น "${nextStatus}"`, 'success')
+  toast('ok', `อัปเดตสถานะ ${item.id} เป็น "${nextStatus}" แล้ว`)
   await load()
 }
 
@@ -122,8 +134,8 @@ function statusClass (st) {
 
   <InfoBanner
     tone="info"
-    title="ขั้นตอนการปรับปรุงเนื้อหา (Enterprise Workflow)"
-    text="1) เลือกประเด็นจากปัญหาที่พบบ่อยหรือคำค้นที่ไม่พบ → 2) เปิดร่างเพื่อแก้ไขเนื้อหาจริง → 3) ส่งให้ผู้ตรวจสอบ (Review) → 4) อนุมัติเผยแพร่ลงระบบ"
+    title="ขั้นตอนการปรับปรุงเนื้อหา"
+    text="1) เลือกประเด็นจากปัญหาที่พบบ่อยหรือคำค้นที่ไม่พบ → 2) เปิดร่างเพื่อแก้ไขเนื้อหาจริง → 3) ส่งให้ผู้ตรวจสอบ → 4) อนุมัติเผยแพร่ลงระบบ"
   />
 
   <div class="kpi-grid5">
@@ -276,12 +288,12 @@ function statusClass (st) {
         <textarea v-model="editDraft.newText" rows="3" class="input" placeholder="ระบุข้อความใหม่ที่จะเผยแพร่..." />
       </div>
       <div>
-        <label class="small"><strong>ผู้ตรวจสอบ (Reviewer)</strong></label>
+        <label class="small"><strong>ผู้ตรวจสอบ</strong></label>
         <input v-model="editDraft.reviewer" type="text" class="input">
       </div>
       <div class="form-foot toolbar">
-        <BaseButton size="sm" variant="secondary" @click="saveDraftAndAdvance('กำลังทำ')">บันทึกร่าง (Draft)</BaseButton>
-        <BaseButton size="sm" @click="saveDraftAndAdvance('รอตรวจสอบ')">ส่งตรวจสอบ (Review)</BaseButton>
+        <BaseButton size="sm" variant="secondary" @click="saveDraftAndAdvance('กำลังทำ')">บันทึกร่าง</BaseButton>
+        <BaseButton size="sm" @click="saveDraftAndAdvance('รอตรวจสอบ')">ส่งตรวจสอบ</BaseButton>
         <BaseButton size="sm" variant="primary" @click="saveDraftAndAdvance('เสร็จ')">อนุมัติเผยแพร่</BaseButton>
       </div>
     </div>

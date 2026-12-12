@@ -17,6 +17,12 @@ export const FILTER_OPTIONS = {
     { value: 'gap', label: 'มาตรฐาน GAP' },
     { value: 'pvp', label: 'คุ้มครองพันธุ์พืชใหม่ (PVP)' },
     { value: 'organic', label: 'เกษตรอินทรีย์' }
+  ],
+  granularities: [
+    { value: 'daily', label: 'รายวัน' },
+    { value: 'weekly', label: 'รายสัปดาห์' },
+    { value: 'monthly', label: 'รายเดือน' },
+    { value: 'yearly', label: 'รายปี' }
   ]
 }
 
@@ -187,6 +193,15 @@ export const SLA_DATA_MOCK = {
       { step: 'พิจารณาอนุมัติและออกใบรับรอง', targetDays: 3, medianDays: 1.8, overTargetPct: 5 }
     ]
   },
+  '90d': {
+    sufficient: true,
+    steps: [
+      { step: 'รับคำขอและตรวจเอกสารเบื้องต้น', targetDays: 2, medianDays: 1.7, overTargetPct: 15 },
+      { step: 'ตรวจสอบข้อกำหนดตามพืชและพื้นที่', targetDays: 5, medianDays: 4.8, overTargetPct: 31 },
+      { step: 'ตรวจประเมินภาคสนาม', targetDays: 7, medianDays: 8.6, overTargetPct: 47 },
+      { step: 'พิจารณาอนุมัติและออกใบรับรอง', targetDays: 3, medianDays: 2.3, overTargetPct: 11 }
+    ]
+  },
   'empty': {
     sufficient: false,
     steps: []
@@ -221,6 +236,50 @@ export const SEARCH_ANALYTICS_MOCK = {
       { id: 'zq-2', query: 'ต่ออายุ PVP ออนไลน์', count: 35, lastSearched: '05/12/2569' },
       { id: 'zq-3', query: 'ทุเรียนนอกฤดู ใบรับรอง', count: 27, lastSearched: '03/12/2569' },
       { id: 'zq-4', query: 'ค่าธรรมเนียมตรวจแปลงอินทรีย์', count: 19, lastSearched: '02/12/2569' }
+    ]
+  },
+  '7d': {
+    sufficient: true,
+    topPlants: [
+      { name: 'ข้าวหอมมะลิ 105', count: 118 },
+      { name: 'ทุเรียนหมอนทอง', count: 94 },
+      { name: 'ลำไยอีดอ', count: 68 }
+    ],
+    topLaws: [
+      { name: 'พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542', count: 140 },
+      { name: 'มาตรฐาน GAP สำหรับข้าว (มกษ. 4400)', count: 102 }
+    ],
+    trend: [
+      { label: 'สัปดาห์นี้', searches: 522 }
+    ],
+    zeroResultQueries: [
+      { id: 'zq-1', query: 'กัญชงอุตสาหกรรม GAP', count: 14, lastSearched: '04/12/2569' },
+      { id: 'zq-2', query: 'ต่ออายุ PVP ออนไลน์', count: 9, lastSearched: '05/12/2569' }
+    ]
+  },
+  '90d': {
+    sufficient: true,
+    topPlants: [
+      { name: 'ข้าวหอมมะลิ 105', count: 1210 },
+      { name: 'ทุเรียนหมอนทอง', count: 945 },
+      { name: 'ลำไยอีดอ', count: 720 },
+      { name: 'มันสำปะหลัง', count: 510 },
+      { name: 'อ้อยโรงงาน', count: 390 }
+    ],
+    topLaws: [
+      { name: 'พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542', count: 1480 },
+      { name: 'มาตรฐาน GAP สำหรับข้าว (มกษ. 4400)', count: 1090 },
+      { name: 'กฎกระทรวงว่าด้วยการจดทะเบียนพันธุ์พืชใหม่', count: 810 }
+    ],
+    trend: [
+      { label: 'เดือน 1', searches: 1750 },
+      { label: 'เดือน 2', searches: 1920 },
+      { label: 'เดือน 3', searches: 2037 }
+    ],
+    zeroResultQueries: [
+      { id: 'zq-1', query: 'กัญชงอุตสาหกรรม GAP', count: 124, lastSearched: '04/12/2569' },
+      { id: 'zq-2', query: 'ต่ออายุ PVP ออนไลน์', count: 96, lastSearched: '05/12/2569' },
+      { id: 'zq-3', query: 'ทุเรียนนอกฤดู ใบรับรอง', count: 71, lastSearched: '03/12/2569' }
     ]
   },
   'empty': {
@@ -314,5 +373,91 @@ export const CONTENT_IMPROVEMENTS_MOCK = [
     history: [
       { status: 'ใหม่', at: '05/12/2569 09:30', by: 'สมชาย ใจดี' }
     ]
+  }
+]
+
+// ค่าคงที่ขั้นต่ำของตัวอย่างสำหรับสถิติปัญหาที่พบบ่อย (U10-09 / Export)
+export const MIN_SAMPLE_SIZE = 10
+
+// กำหนดสิทธิ์ต่อส่วนข้อมูลในรายงาน (รวมศูนย์ที่เดียว แก้ไขภายหลังได้ง่าย)
+export const SECTION_ROLES = {
+  dashboard: ['Admin', 'Verifier'],
+  sla: ['Admin', 'Verifier'],
+  search: ['Admin', 'Verifier'],
+  issues: ['Admin', 'Verifier']
+}
+
+// ข้อมูลพันธุ์พืชและกฎหมายที่เกี่ยวข้องของเกษตรกร (แยกตาม userId)
+export const FARMER_PLANT_LAWS_MOCK = {
+  farmer_1: [
+    {
+      plantId: 'plant-jasmine-105',
+      plantName: 'ข้าวหอมมะลิ 105',
+      variety: 'ขาวดอกมะลิ 105',
+      certType: 'มาตรฐาน GAP',
+      laws: [
+        {
+          lawCode: 'พ.ร.บ. คุ้มครองพันธุ์พืช พ.ศ. 2542',
+          lawName: 'พระราชบัญญัติคุ้มครองพันธุ์พืช พ.ศ. 2542',
+          versions: [
+            { version: 1, date: '01/01/2542', summary: 'ฉบับเดิม', isCurrent: false },
+            { version: 2, date: '15/03/2568', summary: 'ปรับปรุงหลักเกณฑ์การขึ้นทะเบียนพันธุ์พืชพื้นเมือง', isCurrent: false },
+            { version: 3, date: '20/09/2569', summary: 'เพิ่มข้อกำหนดการรับรองเมล็ดพันธุ์ออนไลน์', isCurrent: true }
+          ]
+        },
+        {
+          lawCode: 'มกษ. 4400-2561',
+          lawName: 'มาตรฐานสินค้าเกษตร เรื่อง ข้าวหอมมะลิไทย',
+          versions: [
+            { version: 1, date: '10/06/2561', summary: 'ข้อกำหนดคุณภาพข้าวเปลือกและข้าวสารหอมมะลิ', isCurrent: true }
+          ]
+        }
+      ]
+    },
+    {
+      plantId: 'plant-longan-edor',
+      plantName: 'ลำไยอีดอ',
+      variety: 'อีดอ',
+      certType: 'เกษตรอินทรีย์',
+      laws: [
+        {
+          lawCode: 'มกษ. 9000-2564',
+          lawName: 'เกษตรอินทรีย์ เล่ม 1: การผลิต แปรรูป แสดงฉลาก และจำหน่ายผลิตผลและผลิตภัณฑ์เกษตรอินทรีย์',
+          versions: [
+            { version: 1, date: '05/04/2564', summary: 'ฉบับเดิม', isCurrent: false },
+            { version: 2, date: '12/08/2569', summary: 'ปรับระยะเวลาการปรับเปลี่ยนพื้นที่ปลูกไม้ผลยืนต้น', isCurrent: true }
+          ]
+        }
+      ]
+    },
+    {
+      plantId: 'plant-durian-monthong',
+      plantName: 'ทุเรียนหมอนทอง',
+      variety: 'หมอนทอง',
+      certType: 'คุ้มครองพันธุ์พืชใหม่ (PVP)',
+      laws: []
+    }
+  ]
+}
+
+export const POOL_TASKS_MOCK = [
+  { id: 'REQ-2569-0198', crop: 'ข้าวหอมมะลิ 105', area: 'ภาคเหนือ', submittedAt: '28/11/2569', assignedTo: null },
+  { id: 'REQ-2569-0201', crop: 'ทุเรียนหมอนทอง', area: 'ภาคกลาง', submittedAt: '29/11/2569', assignedTo: null },
+  { id: 'REQ-2569-0204', crop: 'มันสำปะหลังเกษตรศาสตร์ 50', area: 'ภาคตะวันออกเฉียงเหนือ', submittedAt: '30/11/2569', assignedTo: null }
+]
+
+export const HELP_REQUESTS_MOCK = [
+  { id: 'HLP-01', reqId: 'REQ-2569-0182', crop: 'ลำไยอีดอ', fromOfficer: 'สมชาย ใจดี', toOfficer: 'วิภาดา รักงาน', note: 'รบกวนช่วยตรวจเอกสารพื้นที่ปลูก', status: 'รอตอบรับ' },
+  { id: 'HLP-02', reqId: 'REQ-2569-0175', crop: 'ข้าว กข43', fromOfficer: 'วิภาดา รักงาน', toOfficer: 'สมชาย ใจดี', note: 'ช่วยตรวจซ้ำแปลงที่ 2', status: 'ยินยอม' }
+]
+
+export const FARMER_EVENTS_MOCK = [
+  {
+    uid: 'evt-gap-2569-014@ipm.local',
+    dtStart: '20261220T090000',
+    dtEnd: '20261220T110000',
+    summary: 'ตรวจประเมินแปลงข้าวหอมมะลิ 105 (REQ-2569-014)',
+    description: 'เตรียมแผนผังแปลงปลูก (พิกัด GPS) และบันทึกการใช้สารเคมี 6 เดือน',
+    location: 'แปลงปลูกเกษตรกร อ.เมือง จ.ร้อยเอ็ด'
   }
 ]

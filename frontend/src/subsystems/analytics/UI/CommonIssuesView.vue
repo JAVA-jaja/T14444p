@@ -1,24 +1,48 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import PageHeader from '@/shared/ui/PageHeader.vue'
 import FormField from '@/shared/ui/FormField.vue'
 import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import StateBlock from '@/shared/ui/StateBlock.vue'
+import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
+import { toast } from '@/shared/composables/useFeedback'
 import { FILTER_OPTIONS } from '../mocks/analyticsMock'
-import { fetchCommonIssues } from '../services/analyticsApi'
+import { fetchCommonIssues, createContentImprovement } from '../services/analyticsApi'
 
+const router = useRouter()
 const filters = ref({ plant: 'all', certType: 'all' })
 const loading = ref(false)
+const loadError = ref('')
 const data = ref({ sufficient: true, failedChecklistItems: [], rejectionReasons: [] })
 
 async function load () {
   loading.value = true
+  loadError.value = ''
   try {
     data.value = await fetchCommonIssues(filters.value)
+  } catch (e) {
+    loadError.value = e?.message || 'ไม่สามารถโหลดสถิติปัญหาที่พบบ่อยได้'
   } finally {
     loading.value = false
   }
+}
+
+async function sendIssueToImprovement (issue) {
+  const res = await createContentImprovement({
+    sourceType: 'U10-09',
+    sourceKey: issue.id,
+    title: `ปรับปรุงคำแนะนำ: ${issue.item}`,
+    targetLink: '/platform/7',
+    targetLabel: 'ระบบเช็กลิสต์และเอกสาร'
+  })
+  if (!res.ok && res.reason === 'DUPLICATE') {
+    toast('info', 'มีรายการปรับปรุงสำหรับประเด็นนี้อยู่แล้ว กำลังพาไปดูรายการ')
+  } else {
+    toast('ok', 'ส่งประเด็นไปยังรายการปรับปรุงเนื้อหาแล้ว')
+  }
+  router.push({ name: 'analytics.improvements' })
 }
 
 onMounted(load)
@@ -53,6 +77,12 @@ watch(filters, load, { deep: true })
 
   <StateBlock v-if="loading" kind="loading" title="กำลังวิเคราะห์ปัญหาที่พบบ่อย..." />
 
+  <StateBlock v-else-if="loadError" kind="error" title="โหลดข้อมูลไม่สำเร็จ" :sub="loadError">
+    <template #actions>
+      <BaseButton size="sm" @click="load">ลองใหม่</BaseButton>
+    </template>
+  </StateBlock>
+
   <InfoBanner
     v-else-if="!data.sufficient"
     tone="warn"
@@ -72,13 +102,18 @@ watch(filters, load, { deep: true })
         <div class="tbl-wrap">
           <table class="tbl compact-tbl">
             <thead>
-              <tr><th>รายการ</th><th>พืช</th><th class="col-count">จำนวนครั้ง</th></tr>
+              <tr><th>รายการ</th><th>พืช</th><th class="col-count">จำนวนครั้ง</th><th>จัดการ</th></tr>
             </thead>
             <tbody>
               <tr v-for="i in data.failedChecklistItems" :key="i.id">
                 <td class="wrap-cell">{{ i.item }}</td>
                 <td class="small muted wrap-cell">{{ i.plant }}</td>
                 <td class="col-count"><span class="badge err">{{ i.count }}</span></td>
+                <td>
+                  <BaseButton size="sm" variant="outline" icon="plus" @click="sendIssueToImprovement(i)">
+                    ส่งปรับปรุง
+                  </BaseButton>
+                </td>
               </tr>
             </tbody>
           </table>

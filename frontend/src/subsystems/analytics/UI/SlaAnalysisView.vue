@@ -4,17 +4,22 @@ import PageHeader from '@/shared/ui/PageHeader.vue'
 import FormField from '@/shared/ui/FormField.vue'
 import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import StateBlock from '@/shared/ui/StateBlock.vue'
+import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
 import { toast } from '@/shared/composables/useFeedback'
+import { useSession } from '@/shared/auth/session'
 import { FILTER_OPTIONS } from '../mocks/analyticsMock'
-import { fetchSlaAnalysis } from '../services/analyticsApi'
+import { fetchSlaAnalysis, updateSlaTarget } from '../services/analyticsApi'
 
+const { user } = useSession()
 const filters = ref({ period: '30d', area: 'all', certType: 'all' })
 const loading = ref(false)
-const sla = ref({ sufficient: true, steps: [] })
+const loadError = ref('')
+const sla = ref({ sufficient: true, steps: [], auditLogs: [] })
 
 async function load () {
   loading.value = true
+  loadError.value = ''
   try {
     const res = await fetchSlaAnalysis(filters.value)
     sla.value = {
@@ -22,15 +27,27 @@ async function load () {
       steps: (res.steps || []).map(s => ({
         ...s,
         initialTargetDays: s.initialTargetDays ?? s.targetDays
-      }))
+      })),
+      auditLogs: res.auditLogs || []
     }
+  } catch (e) {
+    loadError.value = e?.message || 'ไม่สามารถโหลดข้อมูล SLA ได้'
   } finally {
     loading.value = false
   }
 }
 
-function saveSlaTarget (step) {
-  toast(`บันทึกเป้าหมายปัจจุบันของ "${step.step}" เป็น ${step.targetDays} วันแล้ว (เป้าหมายตั้งต้น ${step.initialTargetDays} วันยังคงถูกล็อกไว้)`, 'success')
+async function saveSlaTarget (step) {
+  const res = await updateSlaTarget({
+    period: filters.value.period === 'empty' ? '30d' : filters.value.period,
+    stepName: step.step,
+    nextTargetDays: step.targetDays,
+    by: user.value?.name || 'เจ้าหน้าที่'
+  })
+  if (res.ok) {
+    toast('ok', `บันทึกเป้าหมายปัจจุบันของ "${step.step}" เป็น ${step.targetDays} วันแล้ว (เป้าหมายตั้งต้น ${step.initialTargetDays} วันยังคงถูกล็อกไว้)`)
+    await load()
+  }
 }
 
 onMounted(load)
@@ -94,6 +111,12 @@ const sortedStepsByOver = computed(() => {
   </div>
 
   <StateBlock v-if="loading" kind="loading" title="กำลังวิเคราะห์ข้อมูล SLA..." />
+
+  <StateBlock v-else-if="loadError" kind="error" title="โหลดข้อมูล SLA ไม่สำเร็จ" :sub="loadError">
+    <template #actions>
+      <BaseButton size="sm" @click="load">ลองใหม่</BaseButton>
+    </template>
+  </StateBlock>
 
   <InfoBanner
     v-else-if="!sla.sufficient"
@@ -197,6 +220,34 @@ const sortedStepsByOver = computed(() => {
       </div>
       <div class="small muted" style="margin-top: 8px;">
         เกณฑ์สถานะ: เกินเป้าหมาย = เวลามัธยฐาน มากกว่า เป้าหมาย · ตามเกณฑ์ = เวลามัธยฐาน น้อยกว่าหรือเท่ากับ เป้าหมาย
+      </div>
+    </div>
+
+    <div v-if="sla.auditLogs?.length > 0" class="card">
+      <div class="card-h">
+        <h3>ประวัติการปรับเป้าหมาย SLA</h3>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>ขั้นตอน</th>
+              <th>เดิม → ใหม่</th>
+              <th>เป้าหมายตั้งต้น (ล็อก)</th>
+              <th>ผู้แก้ไข</th>
+              <th>วันเวลา</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="log in sla.auditLogs" :key="log.id">
+              <td>{{ log.step }}</td>
+              <td>{{ log.fromDays }} → <strong>{{ log.toDays }} วัน</strong></td>
+              <td class="muted">{{ log.initialLockedDays }} วัน 🔒</td>
+              <td>{{ log.by }}</td>
+              <td class="small muted">{{ log.at }}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </template>

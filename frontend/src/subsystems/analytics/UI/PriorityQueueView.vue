@@ -27,7 +27,7 @@ onMounted(load)
 watch(area, load)
 
 function openReview (item) {
-  toast(`กำลังเปิดหน้าตรวจคำขอ ${item.id}`, 'info')
+  toast('info', `กำลังเปิดหน้าตรวจคำขอ ${item.id}`)
   router.push('/platform/6')
 }
 </script>

@@ -1,29 +1,54 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import PageHeader from '@/shared/ui/PageHeader.vue'
 import FormField from '@/shared/ui/FormField.vue'
 import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import StateBlock from '@/shared/ui/StateBlock.vue'
+import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
+import { toast } from '@/shared/composables/useFeedback'
 import { FILTER_OPTIONS } from '../mocks/analyticsMock'
-import { fetchSearchAnalytics } from '../services/analyticsApi'
+import { fetchSearchAnalytics, createContentImprovement } from '../services/analyticsApi'
 
+const router = useRouter()
 const period = ref('30d')
+const granularity = ref('weekly')
 const activeTab = ref('plants')
 const loading = ref(false)
+const loadError = ref('')
 const analytics = ref({ sufficient: true, topPlants: [], topLaws: [], trend: [], zeroResultQueries: [] })
 
 async function load () {
   loading.value = true
+  loadError.value = ''
   try {
-    analytics.value = await fetchSearchAnalytics({ period: period.value })
+    analytics.value = await fetchSearchAnalytics({ period: period.value, granularity: granularity.value })
+  } catch (e) {
+    loadError.value = e?.message || 'ไม่สามารถโหลดสถิติการค้นหาได้'
   } finally {
     loading.value = false
   }
 }
 
 onMounted(load)
-watch(period, load)
+watch([period, granularity], load)
+
+async function sendToImprovement (z) {
+  const res = await createContentImprovement({
+    sourceType: 'U10-04',
+    sourceKey: z.id || z.query,
+    title: `เพิ่มคำสำคัญและเนื้อหาสำหรับ "${z.query}"`,
+    targetLink: '/platform/9',
+    targetLabel: 'ระบบคลังกฎหมายและมาตรฐาน'
+  })
+  if (!res.ok && res.reason === 'DUPLICATE') {
+    toast('info', 'มีรายการปรับปรุงคำค้นนี้อยู่แล้ว กำลังพาไปดูรายการ')
+  } else {
+    toast('ok', `ส่งคำค้น "${z.query}" ไปยังรายการปรับปรุงเนื้อหาแล้ว`)
+  }
+  router.push({ name: 'analytics.improvements' })
+}
 
 const maxTrend = computed(() => Math.max(1, ...(analytics.value.trend || []).map(t => t.searches)))
 
@@ -49,16 +74,27 @@ const lawSearchTotal = computed(() => (analytics.value.topLaws || []).reduce((ac
   <DemoDataNotice />
 
   <div class="card">
-    <div class="toolbar">
+    <div class="grid2">
       <FormField label="ช่วงเวลา">
         <select v-model="period" class="input">
           <option v-for="o in FILTER_OPTIONS.periods" :key="o.value" :value="o.value">{{ o.label }}</option>
+        </select>
+      </FormField>
+      <FormField label="รอบเวลา (ระดับการสรุป)">
+        <select v-model="granularity" class="input">
+          <option v-for="o in FILTER_OPTIONS.granularities" :key="o.value" :value="o.value">{{ o.label }}</option>
         </select>
       </FormField>
     </div>
   </div>
 
   <StateBlock v-if="loading" kind="loading" title="กำลังโหลดสถิติการค้นหา..." />
+
+  <StateBlock v-else-if="loadError" kind="error" title="โหลดข้อมูลไม่สำเร็จ" :sub="loadError">
+    <template #actions>
+      <BaseButton size="sm" @click="load">ลองใหม่</BaseButton>
+    </template>
+  </StateBlock>
 
   <InfoBanner
     v-else-if="!analytics.sufficient"
@@ -93,7 +129,9 @@ const lawSearchTotal = computed(() => (analytics.value.topLaws || []).reduce((ac
 
     <div class="grid2">
       <div class="card">
-        <div class="card-h"><h3>แนวโน้มการค้นหา / สัปดาห์</h3></div>
+        <div class="card-h">
+          <h3>แนวโน้มการค้นหา ({{ FILTER_OPTIONS.granularities.find(g => g.value === granularity)?.label }})</h3>
+        </div>
         <div class="stack">
           <div v-for="t in analytics.trend" :key="t.label" class="trend-row">
             <div class="small trend-label">{{ t.label }}</div>
@@ -174,13 +212,18 @@ const lawSearchTotal = computed(() => (analytics.value.topLaws || []).reduce((ac
       <div v-else class="tbl-wrap">
         <table class="tbl">
           <thead>
-            <tr><th>คำค้น</th><th>จำนวนครั้ง</th><th>ล่าสุด</th></tr>
+            <tr><th>คำค้น</th><th>จำนวนครั้ง</th><th>ล่าสุด</th><th>จัดการ</th></tr>
           </thead>
           <tbody>
             <tr v-for="z in analytics.zeroResultQueries" :key="z.id || z.query">
               <td>{{ z.query }}</td>
               <td><span class="badge warn">{{ z.count }}</span></td>
               <td class="small muted">{{ z.lastSearched || z.lastSeen }}</td>
+              <td>
+                <BaseButton size="sm" variant="outline" icon="plus" @click="sendToImprovement(z)">
+                  ส่งไปปรับปรุงเนื้อหา
+                </BaseButton>
+              </td>
             </tr>
           </tbody>
         </table>

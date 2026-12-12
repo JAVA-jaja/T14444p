@@ -5,7 +5,7 @@ import FormField from '@/shared/ui/FormField.vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
 import { toast } from '@/shared/composables/useFeedback'
-import { fetchTemplateSettings, saveTemplateSettings } from '../services/analyticsApi'
+import { fetchTemplateSettings, saveTemplateSettings, resetTemplateSettings } from '../services/analyticsApi'
 
 const form = ref({
   agencyName: '',
@@ -49,20 +49,26 @@ function onFileChange (e) {
 
 async function onSave () {
   if (!form.value.agencyName.trim()) {
-    toast('กรุณาระบุชื่อหน่วยงาน', 'error')
+    toast('err', 'กรุณาระบุชื่อหน่วยงาน')
     return
   }
   if (logoError.value) {
-    toast('กรุณาแก้ไขไฟล์โลโก้ให้ถูกต้องก่อนบันทึก', 'error')
+    toast('err', 'กรุณาแก้ไขไฟล์โลโก้ให้ถูกต้องก่อนบันทึก')
     return
   }
   saving.value = true
   try {
     await saveTemplateSettings(form.value)
-    toast('บันทึกแล้ว มีผลกับรายงานที่สร้างหลังจากนี้', 'success')
+    toast('ok', 'บันทึกแล้ว มีผลกับรายงานที่สร้างหลังจากนี้')
   } finally {
     saving.value = false
   }
+}
+
+async function onReset () {
+  logoError.value = ''
+  form.value = await resetTemplateSettings()
+  toast('info', 'คืนค่าแม่แบบเริ่มต้นเรียบร้อยแล้ว')
 }
 </script>
 
@@ -120,9 +126,12 @@ async function onSave () {
         <textarea v-model="form.footerText" class="textarea" rows="3" placeholder="ระบุข้อความท้ายรายงาน" />
       </FormField>
 
-      <div class="form-foot">
+      <div class="form-foot toolbar">
         <BaseButton icon="save" :disabled="saving" @click="onSave">
           {{ saving ? 'กำลังบันทึก...' : 'บันทึก' }}
+        </BaseButton>
+        <BaseButton variant="outline" :disabled="saving" @click="onReset">
+          คืนค่าเริ่มต้น
         </BaseButton>
       </div>
     </div>
