@@ -1,37 +1,59 @@
 package th.ac.ipm.auth.certificate.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+import th.ac.ipm.auth.platform.jpa.StringListJsonConverter;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-@Document(collection = "renewal_requests")
+@Entity
+@Table(
+        name = "renewal_requests",
+        indexes = {
+                @Index(name = "idx_renewal_prev_cert", columnList = "previousCertificateId"),
+                @Index(name = "idx_renewal_farmer", columnList = "farmerId")
+        }
+)
 public class RenewalRequest {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Indexed
     private String previousCertificateId;
 
     private String previousCertificateNumber;
 
-    @Indexed
     private String farmerId;
 
     private String farmerName;
     private String varietyId;
     private String varietyName;
+
+    @Column(columnDefinition = "TEXT")
     private String plantingArea;
+
+    @Column(columnDefinition = "TEXT")
     private String notes;
+
+    @Convert(converter = StringListJsonConverter.class)
+    @Column(columnDefinition = "TEXT")
     private List<String> attachmentFileIds = new ArrayList<>();
+
     private String status; // PENDING_REVIEW | APPROVED | REJECTED
     private Instant submittedAt;
     private String reviewedBy;
     private Instant reviewedAt;
+
+    @Column(columnDefinition = "TEXT")
     private String reviewReason;
     private String newCertificateId;
 

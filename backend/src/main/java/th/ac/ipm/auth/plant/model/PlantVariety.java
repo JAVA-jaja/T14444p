@@ -1,23 +1,39 @@
 package th.ac.ipm.auth.plant.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.Version;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import th.ac.ipm.auth.platform.jpa.StringListJsonConverter;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-@Document(collection = "plant_varieties")
+@Entity
+@Table(
+        name = "plant_varieties",
+        indexes = {
+                @Index(name = "idx_plant_varieties_status", columnList = "status"),
+                @Index(name = "idx_plant_varieties_type", columnList = "plantType")
+        }
+)
 public class PlantVariety {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Indexed(unique = true)
+    @Column(unique = true, nullable = false)
     @NotBlank(message = "ต้องระบุรหัสพันธุ์พืช")
     private String code;
 
@@ -27,19 +43,30 @@ public class PlantVariety {
     @NotBlank(message = "ต้องระบุชนิดพืช")
     private String plantType;
 
+    @Column(columnDefinition = "TEXT", nullable = false)
     @NotBlank(message = "ต้องระบุลักษณะประจำพันธุ์")
     private String traits;
 
+    @Column(columnDefinition = "TEXT")
     private String origin;
+
     private String harvestPeriod;
+
+    @Column(columnDefinition = "TEXT")
     private String diseaseResistance;
+
+    @Column(columnDefinition = "TEXT")
     private String legalRestrictions;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     @NotNull(message = "ต้องระบุสถานะพันธุ์พืช")
     private PlantStatus status;
 
     private String plantId;
 
+    @Convert(converter = StringListJsonConverter.class)
+    @Column(columnDefinition = "TEXT")
     private List<String> photoUrls = new ArrayList<>();
 
     private Instant createdAt;

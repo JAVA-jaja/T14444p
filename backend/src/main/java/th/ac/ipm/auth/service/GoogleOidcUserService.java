@@ -8,10 +8,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.regex.Pattern;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
@@ -22,17 +18,22 @@ import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.OidcUserInfo;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import th.ac.ipm.auth.platform.CurrentUser;
 import th.ac.ipm.auth.platform.master.UserAccount;
+import th.ac.ipm.auth.platform.master.UserAccountRepository;
 
 /** Verifies Google's OIDC result through Spring Security and maps it to an application account and role. */
 @Service
 public class GoogleOidcUserService extends OidcUserService {
-    private final MongoTemplate mongo;
+    private final UserAccountRepository userRepository;
 
-    public GoogleOidcUserService(MongoTemplate mongo) { this.mongo = mongo; }
+    public GoogleOidcUserService(UserAccountRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
+    @Transactional
     public OidcUser loadUser(OidcUserRequest request) throws OAuth2AuthenticationException {
         OidcUser google = super.loadUser(request);
         String subject = google.getSubject();
@@ -43,9 +44,9 @@ public class GoogleOidcUserService extends OidcUserService {
         }
 
         String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
-        UserAccount account = mongo.findOne(Query.query(Criteria.where("googleSubject").is(subject)), UserAccount.class, "user_accounts");
+        UserAccount account = userRepository.findByGoogleSubject(subject).orElse(null);
         if (account == null) {
-            account = mongo.findOne(Query.query(Criteria.where("email").regex("^" + Pattern.quote(normalizedEmail) + "$", "i")), UserAccount.class, "user_accounts");
+            account = userRepository.findByEmailIgnoreCase(normalizedEmail).orElse(null);
             if (account != null && account.googleSubject != null && !account.googleSubject.isBlank() && !subject.equals(account.googleSubject)) {
                 throw denied("This application account is already linked to another Google account");
             }
@@ -67,7 +68,7 @@ public class GoogleOidcUserService extends OidcUserService {
         account.email = normalizedEmail;
         if (account.name == null || account.name.isBlank()) account.name = google.getFullName();
         account.updatedAt = Instant.now();
-        mongo.save(account);
+        userRepository.save(account);
 
         Set<GrantedAuthority> authorities = new LinkedHashSet<>(google.getAuthorities());
         authorities.add(new SimpleGrantedAuthority("APP_ROLE_" + account.role));

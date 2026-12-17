@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
@@ -24,6 +23,7 @@ import th.ac.ipm.auth.plant.security.DefaultPlantAuthResolver;
 import th.ac.ipm.auth.plant.security.PlantAuthResolver;
 import th.ac.ipm.auth.plant.security.PlantOfficerPrincipal;
 import th.ac.ipm.auth.plant.service.PlantVarietyService;
+import th.ac.ipm.auth.service.TokenSessionRepository;
 import th.ac.ipm.auth.service.TokenSessionStore;
 
 import java.nio.charset.StandardCharsets;
@@ -209,8 +209,9 @@ class PlantVarietyControllerTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
     void defaultAuthResolver_validatesSessionAndRole() {
-        ObjectProvider<MongoTemplate> emptyProvider = org.mockito.Mockito.mock(ObjectProvider.class);
+        ObjectProvider<TokenSessionRepository> emptyProvider = org.mockito.Mockito.mock(ObjectProvider.class);
         TokenSessionStore store = new TokenSessionStore(emptyProvider);
         store.create("verifier-tok", "U-0002", "วิภา ตรวจดี", "Verifier", false);
         store.create("farmer-tok", "U-0003", "ประยูร ทำนาดี", "Farmer", false);

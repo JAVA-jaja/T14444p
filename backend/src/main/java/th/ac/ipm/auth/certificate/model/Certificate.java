@@ -1,48 +1,64 @@
 package th.ac.ipm.auth.certificate.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.Version;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 import java.time.Instant;
 import java.time.LocalDate;
 
-@Document(collection = "certificates")
+@Entity
+@Table(
+        name = "certificates",
+        indexes = {
+                @Index(name = "idx_cert_farmer", columnList = "farmerId"),
+                @Index(name = "idx_cert_previous", columnList = "previousCertificateId")
+        }
+)
 public class Certificate {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Indexed(unique = true)
+    @Column(unique = true, nullable = false)
     private String certificateNumber;
 
     private String certificateType;
 
-    @Indexed(unique = true, sparse = true)
+    @Column(unique = true)
     private String applicationId;
 
-    @Indexed
     private String farmerId;
 
     private String farmerName;
     private String varietyId;
     private String varietyName;
+
+    @Column(columnDefinition = "TEXT")
     private String plantingArea;
 
     /**
      * ค่าที่เก็บในฐานข้อมูล: เฉพาะ ACTIVE, SUSPENDED, REVOCATION_PENDING, REVOKED
      * ส่วน EXPIRED, EXPIRING_SOON, NOT_YET_VALID คำนวณตอนอ่าน
      */
+    @Enumerated(EnumType.STRING)
     private CertificateStatus status;
 
     private LocalDate issueDate;
     private LocalDate validFrom;
     private LocalDate expiryDate;
 
-    @Indexed
     private String previousCertificateId;
 
+    @Column(columnDefinition = "TEXT")
     private String revokeReason;
     private String evidenceFileId;
     private String pdfUrl;

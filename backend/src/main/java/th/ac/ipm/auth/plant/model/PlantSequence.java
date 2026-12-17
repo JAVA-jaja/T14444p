@@ -1,9 +1,11 @@
 package th.ac.ipm.auth.plant.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
-@Document(collection = "counters")
+@Entity
+@Table(name = "counters")
 public class PlantSequence {
 
     @Id

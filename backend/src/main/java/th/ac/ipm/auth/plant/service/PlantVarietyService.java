@@ -1,12 +1,13 @@
 package th.ac.ipm.auth.plant.service;
 
+import jakarta.persistence.criteria.Predicate;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 import th.ac.ipm.auth.plant.dto.PlantVarietyPageResponse;
@@ -24,9 +25,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import java.util.regex.Pattern;
 
 @Service
 public class PlantVarietyService {
@@ -35,58 +36,52 @@ public class PlantVarietyService {
     private final PlantVarietyHistoryRepository historyRepository;
     private final PlantPhotoStorageService photoStorageService;
     private final PlantCodeGenerator codeGenerator;
-    private final MongoTemplate mongoTemplate;
 
     public PlantVarietyService(
             PlantVarietyRepository plantRepository,
             PlantVarietyHistoryRepository historyRepository,
             PlantPhotoStorageService photoStorageService,
-            PlantCodeGenerator codeGenerator,
-            MongoTemplate mongoTemplate
+            PlantCodeGenerator codeGenerator
     ) {
         this.plantRepository = plantRepository;
         this.historyRepository = historyRepository;
         this.photoStorageService = photoStorageService;
         this.codeGenerator = codeGenerator;
-        this.mongoTemplate = mongoTemplate;
     }
 
     public PlantVarietyPageResponse search(String search, PlantStatus status, String plantType, int page, int size) {
         int safePage = Math.max(1, page);
         int safeSize = Math.min(100, Math.max(1, size));
 
-        Query query = new Query();
-        List<Criteria> criteria = new ArrayList<>();
+        Specification<PlantVariety> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (StringUtils.hasText(search)) {
+                String pattern = "%" + escapeLike(search.trim().toLowerCase(Locale.ROOT)) + "%";
+                predicates.add(cb.or(
+                        cb.like(cb.lower(root.get("name")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("code")), pattern, '\\')
+                ));
+            }
+            if (status != null) {
+                predicates.add(cb.equal(root.get("status"), status));
+            }
+            if (StringUtils.hasText(plantType)) {
+                predicates.add(cb.equal(root.get("plantType"), plantType.trim()));
+            }
+            return predicates.isEmpty() ? cb.conjunction() : cb.and(predicates.toArray(new Predicate[0]));
+        };
 
-        if (StringUtils.hasText(search)) {
-            Pattern escaped = Pattern.compile(Pattern.quote(search.trim()), Pattern.CASE_INSENSITIVE);
-            criteria.add(new Criteria().orOperator(
-                    Criteria.where("name").regex(escaped),
-                    Criteria.where("code").regex(escaped)
-            ));
-        }
-
-        if (status != null) {
-            criteria.add(Criteria.where("status").is(status));
-        }
-
-        if (StringUtils.hasText(plantType)) {
-            criteria.add(Criteria.where("plantType").is(plantType.trim()));
-        }
-
-        if (!criteria.isEmpty()) {
-            query.addCriteria(new Criteria().andOperator(criteria.toArray(new Criteria[0])));
-        }
-
-        long total = mongoTemplate.count(query, PlantVariety.class);
-        query.with(PageRequest.of(
+        PageRequest pageable = PageRequest.of(
                 safePage - 1,
                 safeSize,
                 Sort.by(Sort.Order.desc("updatedAt"), Sort.Order.asc("code"))
-        ));
-        List<PlantVariety> items = mongoTemplate.find(query, PlantVariety.class);
+        );
+        Page<PlantVariety> result = plantRepository.findAll(spec, pageable);
+        return new PlantVarietyPageResponse(result.getContent(), safePage, safeSize, result.getTotalElements());
+    }
 
-        return new PlantVarietyPageResponse(items, safePage, safeSize, total);
+    private static String escapeLike(String value) {
+        return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     public PlantVariety findById(String id) {
@@ -94,6 +89,7 @@ public class PlantVarietyService {
                 .orElseThrow(() -> new PlantException(HttpStatus.NOT_FOUND, "ไม่พบข้อมูลพันธุ์พืช"));
     }
 
+    @Transactional
     public PlantVariety create(PlantVarietyRequest req, MultipartFile[] photos, PlantOfficerPrincipal officer) {
         String code = codeGenerator.nextCode();
         if (plantRepository.existsByCode(code)) {
@@ -141,6 +137,7 @@ public class PlantVarietyService {
         return saved;
     }
 
+    @Transactional
     public PlantVariety update(String id, PlantVarietyRequest req, MultipartFile[] photos, PlantOfficerPrincipal officer) {
         PlantVariety existing = findById(id);
 

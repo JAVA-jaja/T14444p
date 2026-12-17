@@ -1,22 +1,22 @@
 services:
-  mongodb:
-    image: mongo:8.0
-    container_name: plant-rights-mongodb
+  postgres:
+    image: postgres:16
+    container_name: plant-rights-postgres
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-T14DB}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-T14MongoDB}
-      MONGO_INITDB_DATABASE: plant_rights
+      POSTGRES_DB: ${POSTGRES_DB:-plant_rights_v2}
+      POSTGRES_USER: ${POSTGRES_USER:-T14DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-T14Postgres}
     ports:
-      - "27017:27017"
+      - "5432:5432"
     volumes:
-      - mongodb_data:/data/db
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-T14DB} -d ${POSTGRES_DB:-plant_rights_v2}"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 15s
 
 volumes:
-  mongodb_data:
+  postgres_data:

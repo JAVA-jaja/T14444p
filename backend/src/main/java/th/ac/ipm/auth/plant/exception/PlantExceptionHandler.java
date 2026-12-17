@@ -2,7 +2,7 @@ package th.ac.ipm.auth.plant.exception;
 
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
-import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,8 +30,8 @@ public class PlantExceptionHandler {
                 .body(PlantApiError.of(409, "ข้อมูลถูกแก้ไขโดยผู้อื่น กรุณาโหลดใหม่", null));
     }
 
-    @ExceptionHandler(DuplicateKeyException.class)
-    public ResponseEntity<PlantApiError> handleDuplicateKey(DuplicateKeyException ex) {
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<PlantApiError> handleDuplicateKey(DataIntegrityViolationException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(PlantApiError.of(409, "รหัสพันธุ์พืชนี้มีอยู่แล้ว", null));
     }

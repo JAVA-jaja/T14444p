@@ -1,26 +1,40 @@
 package th.ac.ipm.auth.plant.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-@Document(collection = "plant_variety_histories")
+@Entity
+@Table(
+        name = "plant_variety_histories",
+        indexes = @Index(name = "idx_pv_history_variety", columnList = "varietyId")
+)
 public class PlantVarietyHistory {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Indexed
+    @Column(nullable = false)
     private String varietyId;
 
     private String officerId;
     private String officerName;
     private String action; // CREATE | UPDATE | STATUS_CHANGE
+
+    @Convert(converter = FieldChangeMapJsonConverter.class)
+    @Column(columnDefinition = "TEXT")
     private Map<String, FieldChange> changedData = new LinkedHashMap<>();
+
     private Instant updatedAt;
 
     public PlantVarietyHistory() {

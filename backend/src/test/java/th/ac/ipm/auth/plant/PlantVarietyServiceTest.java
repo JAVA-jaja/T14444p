@@ -7,8 +7,9 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import th.ac.ipm.auth.plant.dto.PlantVarietyPageResponse;
 import th.ac.ipm.auth.plant.dto.PlantVarietyRequest;
@@ -43,8 +44,6 @@ class PlantVarietyServiceTest {
     private PlantPhotoStorageService photoStorageService;
     @Mock
     private PlantCodeGenerator codeGenerator;
-    @Mock
-    private MongoTemplate mongoTemplate;
 
     @InjectMocks
     private PlantVarietyService service;
@@ -71,11 +70,12 @@ class PlantVarietyServiceTest {
     }
 
     @Test
-    void search_escapesRegexCharactersSafely() {
-        when(mongoTemplate.count(any(Query.class), eq(PlantVariety.class))).thenReturn(1L);
-        when(mongoTemplate.find(any(Query.class), eq(PlantVariety.class))).thenReturn(List.of(existingPlant));
+    @SuppressWarnings("unchecked")
+    void search_escapesWildcardsAndFiltersViaSpecification() {
+        when(plantRepository.findAll(any(Specification.class), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(existingPlant)));
 
-        PlantVarietyPageResponse res = service.search("ข้าว[105].*?", PlantStatus.NATIVE, "ข้าว", 1, 10);
+        PlantVarietyPageResponse res = service.search("ข้าว[105]_%?", PlantStatus.NATIVE, "ข้าว", 1, 10);
 
         assertEquals(1L, res.total());
         assertEquals(1, res.items().size());

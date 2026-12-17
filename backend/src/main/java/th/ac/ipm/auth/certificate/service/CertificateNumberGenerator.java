@@ -1,49 +1,60 @@
 package th.ac.ipm.auth.certificate.service;
 
-import org.springframework.data.mongodb.core.FindAndModifyOptions;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
-import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import th.ac.ipm.auth.plant.model.PlantSequence;
+import th.ac.ipm.auth.plant.repository.PlantSequenceRepository;
 
 import java.time.LocalDate;
 
 @Service
 public class CertificateNumberGenerator {
 
-    private final MongoTemplate mongoTemplate;
+    private final PlantSequenceRepository sequenceRepository;
     private final CertificateStatusCalculator statusCalculator;
 
-    public CertificateNumberGenerator(MongoTemplate mongoTemplate, CertificateStatusCalculator statusCalculator) {
-        this.mongoTemplate = mongoTemplate;
+    public CertificateNumberGenerator(
+            PlantSequenceRepository sequenceRepository,
+            CertificateStatusCalculator statusCalculator
+    ) {
+        this.sequenceRepository = sequenceRepository;
         this.statusCalculator = statusCalculator;
     }
 
+    @Transactional
     public String nextNumber() {
         int buddhistYear = statusCalculator.today().getYear() + 543;
         String key = "certificate_" + buddhistYear;
-
-        Query query = Query.query(Criteria.where("_id").is(key));
-        Update update = new Update().inc("seq", 1L);
-        FindAndModifyOptions options = FindAndModifyOptions.options().returnNew(true).upsert(true);
-
-        PlantSequence counter = mongoTemplate.findAndModify(query, update, options, PlantSequence.class);
-        long nextSeq = counter != null ? counter.getSeq() : 1L;
+        PlantSequence counter = lockOrCreate(key);
+        long nextSeq = counter.getSeq() + 1L;
+        counter.setSeq(nextSeq);
+        sequenceRepository.save(counter);
         return String.format("CERT-%d-%05d", buddhistYear, nextSeq);
     }
 
+    @Transactional
     public void ensureAtLeast(int buddhistYear, long minSeq) {
         String key = "certificate_" + buddhistYear;
-        Query query = Query.query(Criteria.where("_id").is(key));
-        Update update = new Update().max("seq", minSeq);
-        FindAndModifyOptions options = FindAndModifyOptions.options().returnNew(true).upsert(true);
-        mongoTemplate.findAndModify(query, update, options, PlantSequence.class);
+        PlantSequence counter = lockOrCreate(key);
+        if (counter.getSeq() < minSeq) {
+            counter.setSeq(minSeq);
+            sequenceRepository.save(counter);
+        }
     }
 
     public int currentBuddhistYear() {
         LocalDate today = statusCalculator.today();
         return today.getYear() + 543;
+    }
+
+    private PlantSequence lockOrCreate(String key) {
+        return sequenceRepository.findWithLockById(key).orElseGet(() -> {
+            try {
+                return sequenceRepository.saveAndFlush(new PlantSequence(key, 0L));
+            } catch (DataIntegrityViolationException e) {
+                return sequenceRepository.findWithLockById(key).orElseThrow(() -> e);
+            }
+        });
     }
 }

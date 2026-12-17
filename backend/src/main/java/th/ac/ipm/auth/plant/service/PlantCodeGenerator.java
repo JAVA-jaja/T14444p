@@ -1,38 +1,47 @@
 package th.ac.ipm.auth.plant.service;
 
-import org.springframework.data.mongodb.core.FindAndModifyOptions;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
-import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import th.ac.ipm.auth.plant.model.PlantSequence;
+import th.ac.ipm.auth.plant.repository.PlantSequenceRepository;
 
 @Service
 public class PlantCodeGenerator {
 
     public static final String SEQUENCE_KEY = "plant_variety_code";
 
-    private final MongoTemplate mongoTemplate;
+    private final PlantSequenceRepository sequenceRepository;
 
-    public PlantCodeGenerator(MongoTemplate mongoTemplate) {
-        this.mongoTemplate = mongoTemplate;
+    public PlantCodeGenerator(PlantSequenceRepository sequenceRepository) {
+        this.sequenceRepository = sequenceRepository;
     }
 
+    @Transactional
     public String nextCode() {
-        Query query = Query.query(Criteria.where("_id").is(SEQUENCE_KEY));
-        Update update = new Update().inc("seq", 1L);
-        FindAndModifyOptions options = FindAndModifyOptions.options().returnNew(true).upsert(true);
-
-        PlantSequence counter = mongoTemplate.findAndModify(query, update, options, PlantSequence.class);
-        long nextSeq = counter != null ? counter.getSeq() : 1L;
+        PlantSequence counter = lockOrCreate(SEQUENCE_KEY);
+        long nextSeq = counter.getSeq() + 1L;
+        counter.setSeq(nextSeq);
+        sequenceRepository.save(counter);
         return String.format("PV-%03d", nextSeq);
     }
 
+    @Transactional
     public void ensureAtLeast(long minSeq) {
-        Query query = Query.query(Criteria.where("_id").is(SEQUENCE_KEY));
-        Update update = new Update().max("seq", minSeq);
-        FindAndModifyOptions options = FindAndModifyOptions.options().returnNew(true).upsert(true);
-        mongoTemplate.findAndModify(query, update, options, PlantSequence.class);
+        PlantSequence counter = lockOrCreate(SEQUENCE_KEY);
+        if (counter.getSeq() < minSeq) {
+            counter.setSeq(minSeq);
+            sequenceRepository.save(counter);
+        }
+    }
+
+    private PlantSequence lockOrCreate(String key) {
+        return sequenceRepository.findWithLockById(key).orElseGet(() -> {
+            try {
+                return sequenceRepository.saveAndFlush(new PlantSequence(key, 0L));
+            } catch (DataIntegrityViolationException e) {
+                return sequenceRepository.findWithLockById(key).orElseThrow(() -> e);
+            }
+        });
     }
 }

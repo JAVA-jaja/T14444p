@@ -1,23 +1,33 @@
 package th.ac.ipm.auth.certificate.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 
 import java.time.Instant;
 
-@Document(collection = "certificate_audit_logs")
+@Entity
+@Table(
+        name = "certificate_audit_logs",
+        indexes = @Index(name = "idx_cert_audit_cert_id", columnList = "certificateId")
+)
 public class CertificateAuditLog {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Indexed
     private String certificateId;
 
     private String officerId;
     private String officerName;
     private String action; // ISSUE | SUSPEND | PROPOSE_REVOKE | REVOKE | RENEW
+
+    @Column(columnDefinition = "TEXT")
     private String reason;
     private String evidenceFileId;
     private Instant timestamp;

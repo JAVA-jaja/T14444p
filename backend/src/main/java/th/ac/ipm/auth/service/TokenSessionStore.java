@@ -1,9 +1,6 @@
 package th.ac.ipm.auth.service;
 
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -18,10 +15,10 @@ public class TokenSessionStore {
     private static final Duration REMEMBER_TTL = Duration.ofDays(7);
 
     private final ConcurrentHashMap<String, TokenSession> cache = new ConcurrentHashMap<>();
-    private final MongoTemplate mongoTemplate;
+    private final TokenSessionRepository sessionRepository;
 
-    public TokenSessionStore(ObjectProvider<MongoTemplate> mongoProvider) {
-        this.mongoTemplate = mongoProvider.getIfAvailable();
+    public TokenSessionStore(ObjectProvider<TokenSessionRepository> repositoryProvider) {
+        this.sessionRepository = repositoryProvider.getIfAvailable();
     }
 
     public TokenSession create(String token, String userId, String name, String role, boolean remember) {
@@ -29,11 +26,11 @@ public class TokenSessionStore {
         Instant expiresAt = now.plus(remember ? REMEMBER_TTL : DEFAULT_TTL);
         TokenSession session = new TokenSession(token, userId, name, role, now, expiresAt);
         cache.put(token, session);
-        if (mongoTemplate != null) {
+        if (sessionRepository != null) {
             try {
-                mongoTemplate.save(session);
+                sessionRepository.save(session);
             } catch (Exception ignored) {
-                // Keep in-memory session usable even if MongoDB is unavailable during lightweight tests
+                // Keep in-memory session usable even if DB is unavailable during lightweight unit tests
             }
         }
         return session;
@@ -53,16 +50,17 @@ public class TokenSessionStore {
             return Optional.of(cached);
         }
 
-        if (mongoTemplate != null) {
+        if (sessionRepository != null) {
             try {
-                TokenSession fromDb = mongoTemplate.findById(trimmed, TokenSession.class);
-                if (fromDb != null) {
-                    if (fromDb.isExpired()) {
+                Optional<TokenSession> fromDb = sessionRepository.findById(trimmed);
+                if (fromDb.isPresent()) {
+                    TokenSession session = fromDb.get();
+                    if (session.isExpired()) {
                         revoke(trimmed);
                         return Optional.empty();
                     }
-                    cache.put(trimmed, fromDb);
-                    return Optional.of(fromDb);
+                    cache.put(trimmed, session);
+                    return Optional.of(session);
                 }
             } catch (Exception ignored) {
                 return Optional.empty();
@@ -77,9 +75,9 @@ public class TokenSessionStore {
         }
         String trimmed = token.trim();
         cache.remove(trimmed);
-        if (mongoTemplate != null) {
+        if (sessionRepository != null) {
             try {
-                mongoTemplate.remove(Query.query(Criteria.where("_id").is(trimmed)), TokenSession.class);
+                sessionRepository.deleteById(trimmed);
             } catch (Exception ignored) {
             }
         }

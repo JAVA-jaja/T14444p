@@ -8,9 +8,6 @@ import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.List;
 import java.util.Set;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -23,14 +20,17 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import th.ac.ipm.auth.platform.CurrentUser;
 import th.ac.ipm.auth.platform.master.SupportRequest;
+import th.ac.ipm.auth.platform.master.SupportRequestRepository;
 
 @RestController
 @RequestMapping("/api/support-requests")
 public class SupportRequestController {
     private static final Set<String> CATEGORIES = Set.of("login", "access", "plant-data", "system", "other");
-    private final MongoTemplate mongo;
+    private final SupportRequestRepository supportRepository;
 
-    public SupportRequestController(MongoTemplate mongo) { this.mongo = mongo; }
+    public SupportRequestController(SupportRequestRepository supportRepository) {
+        this.supportRepository = supportRepository;
+    }
 
     /** Public so users can contact support before signing in. */
     @PostMapping
@@ -44,13 +44,13 @@ public class SupportRequestController {
         request.email = input.email().trim().toLowerCase(java.util.Locale.ROOT);
         request.category = input.category();
         request.details = input.details().trim();
-        return mongo.insert(request, "support_requests");
+        return supportRepository.save(request);
     }
 
     @GetMapping
     public List<SupportRequest> list(HttpServletRequest servletRequest) {
         requireAdmin(servletRequest);
-        return mongo.find(new Query().with(Sort.by(Sort.Direction.DESC, "createdAt")), SupportRequest.class, "support_requests");
+        return supportRepository.findAllByOrderByCreatedAtDesc();
     }
 
     @PatchMapping("/{id}")
@@ -59,13 +59,13 @@ public class SupportRequestController {
         if (!"pending".equals(input.status()) && !"reviewed".equals(input.status())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "สถานะรายการไม่ถูกต้อง");
         }
-        SupportRequest request = mongo.findById(id, SupportRequest.class, "support_requests");
-        if (request == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "ไม่พบรายการแจ้งปัญหา");
+        SupportRequest request = supportRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "ไม่พบรายการแจ้งปัญหา"));
         request.status = input.status();
         request.adminNote = input.adminNote() == null ? "" : input.adminNote().trim();
         request.reviewedAt = "reviewed".equals(input.status()) ? Instant.now() : null;
         request.reviewedBy = "reviewed".equals(input.status()) ? admin.name() : null;
-        return mongo.save(request, "support_requests");
+        return supportRepository.save(request);
     }
 
     private static CurrentUser requireAdmin(HttpServletRequest request) {

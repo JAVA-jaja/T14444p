@@ -1,18 +1,25 @@
 package th.ac.ipm.auth.certificate.model;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 
 import java.time.Instant;
 
-@Document(collection = "stored_files")
+@Entity
+@Table(
+        name = "stored_files",
+        indexes = @Index(name = "idx_stored_files_owner", columnList = "ownerId")
+)
 public class StoredFile {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Indexed
     private String ownerId;
 
     private String category; // RENEWAL_ATTACHMENT | REVOKE_EVIDENCE

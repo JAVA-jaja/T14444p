@@ -1,6 +1,12 @@
 package th.ac.ipm.auth.plantcheck.service;
 
-import static org.springframework.data.mongodb.core.query.Criteria.where;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import th.ac.ipm.auth.plantcheck.db.CheckRecord;
+import th.ac.ipm.auth.plantcheck.db.CheckResult;
+import th.ac.ipm.auth.plantcheck.db.RequirementResult;
 
 import java.util.Comparator;
 import java.util.List;
@@ -8,57 +14,79 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Query;
-import org.springframework.stereotype.Component;
-import th.ac.ipm.auth.plantcheck.db.CheckRecord;
-import th.ac.ipm.auth.plantcheck.db.CheckResult;
-import th.ac.ipm.auth.plantcheck.db.RequirementResult;
 
-/** Saved checks in the tables of the database diagram: CheckRecord (what the farmer chose) 1–1 CheckResult (overall result)
- *  1–1..* RequirementResult (one per rule version that matched). */
+/** Saved checks in PostgreSQL: CheckRecord 1–1 CheckResult 1–0..* RequirementResult. */
 @Component
 public class CheckStore {
     /** One saved check as stored. */
     public record Stored(CheckRecord record, CheckResult result, List<RequirementResult> items) { }
 
-    private final MongoTemplate mongo;
+    @PersistenceContext
+    private EntityManager em;
 
-    public CheckStore(MongoTemplate mongo) { this.mongo = mongo; }
+    public CheckStore() {
+    }
 
-    /** Writes the result first, then the record that points to it (a record is never left without its result). */
+    /** Writes the result first, then the record that points to it inside one transaction. */
+    @Transactional
     public Stored save(Stored s) {
         s.result().id = RuleStore.uuid();
-        mongo.insert(s.result());
+        em.persist(s.result());
         for (int i = 0; i < s.items().size(); i++) {
             RequirementResult it = s.items().get(i);
-            it.id = RuleStore.uuid(); it.resultId = s.result().id; it.sortOrder = i;
+            it.id = RuleStore.uuid();
+            it.resultId = s.result().id;
+            it.sortOrder = i;
+            em.persist(it);
         }
-        if (!s.items().isEmpty()) mongo.insertAll(s.items());
         s.record().id = RuleStore.uuid();
         s.record().resultId = s.result().id;
-        mongo.insert(s.record());
+        em.persist(s.record());
         return s;
     }
 
     /** The user's checks, newest first. */
     public List<Stored> findByUser(String userId) {
-        List<CheckRecord> records = mongo.find(Query.query(where("userId").is(userId)).with(Sort.by(Sort.Direction.DESC, "savedAt")), CheckRecord.class);
+        List<CheckRecord> records = em.createQuery(
+                        "SELECT r FROM CheckRecord r WHERE r.userId = :userId ORDER BY r.savedAt DESC",
+                        CheckRecord.class)
+                .setParameter("userId", userId)
+                .getResultList();
         return withResults(records);
     }
 
     public Optional<Stored> find(String id, String userId) {
-        CheckRecord r = mongo.findOne(Query.query(where("_id").is(id).and("userId").is(userId)), CheckRecord.class);
-        return r == null ? Optional.empty() : Optional.of(withResults(List.of(r)).get(0));
+        List<CheckRecord> found = em.createQuery(
+                        "SELECT r FROM CheckRecord r WHERE r.id = :id AND r.userId = :userId",
+                        CheckRecord.class)
+                .setParameter("id", id)
+                .setParameter("userId", userId)
+                .getResultList();
+        return found.isEmpty() ? Optional.empty() : Optional.of(withResults(found).get(0));
     }
 
     private List<Stored> withResults(List<CheckRecord> records) {
+        if (records.isEmpty()) {
+            return List.of();
+        }
         List<String> ids = records.stream().map(r -> r.resultId).toList();
-        Map<String, CheckResult> results = mongo.find(Query.query(where("_id").in(ids)), CheckResult.class).stream()
+        Map<String, CheckResult> results = em.createQuery(
+                        "SELECT r FROM CheckResult r WHERE r.id IN :ids",
+                        CheckResult.class)
+                .setParameter("ids", ids)
+                .getResultList()
+                .stream()
                 .collect(Collectors.toMap(r -> r.id, Function.identity()));
-        Map<String, List<RequirementResult>> items = mongo.find(Query.query(where("resultId").in(ids)), RequirementResult.class).stream()
-                .sorted(Comparator.comparingInt(i -> i.sortOrder)).collect(Collectors.groupingBy(i -> i.resultId));
-        return records.stream().map(r -> new Stored(r, results.get(r.resultId), items.getOrDefault(r.resultId, List.of()))).toList();
+        Map<String, List<RequirementResult>> items = em.createQuery(
+                        "SELECT i FROM RequirementResult i WHERE i.resultId IN :ids",
+                        RequirementResult.class)
+                .setParameter("ids", ids)
+                .getResultList()
+                .stream()
+                .sorted(Comparator.comparingInt(i -> i.sortOrder))
+                .collect(Collectors.groupingBy(i -> i.resultId));
+        return records.stream()
+                .map(r -> new Stored(r, results.get(r.resultId), items.getOrDefault(r.resultId, List.of())))
+                .toList();
     }
 }

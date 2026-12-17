@@ -1,11 +1,19 @@
 package th.ac.ipm.auth.platform.master;
 
-import java.util.List;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import th.ac.ipm.auth.platform.jpa.StringListJsonConverter;
 
-@Document("role_access")
+import java.util.List;
+
+@Entity
+@Table(name = "role_access")
 public class RoleAccess {
     @Id public String role;
+    @Convert(converter = StringListJsonConverter.class)
+    @Column(columnDefinition = "TEXT")
     public List<String> systems = List.of();
 }

@@ -1,11 +1,13 @@
 package th.ac.ipm.auth.service;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.time.Instant;
 
-@Document(collection = "auth_sessions")
+@Entity
+@Table(name = "auth_sessions")
 public class TokenSession {
 
     @Id

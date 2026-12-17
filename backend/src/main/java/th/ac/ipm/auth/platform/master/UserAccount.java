@@ -1,23 +1,30 @@
 package th.ac.ipm.auth.platform.master;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+
 import java.time.Instant;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 /** Persistent account profile used by the user administration API. */
-@Document("user_accounts")
+@Entity
+@Table(
+        name = "user_accounts",
+        indexes = @Index(name = "idx_user_accounts_google_subject", columnList = "googleSubject")
+)
 public class UserAccount {
     @Id public String id;
     public String name;
-    @Indexed(unique = true) public String email;
+    @Column(unique = true) public String email;
     public String phone = "";
-    public String address = "";
+    @Column(columnDefinition = "TEXT") public String address = "";
     public String role;
     public String status = "active";
-    public String reason = "";
+    @Column(columnDefinition = "TEXT") public String reason = "";
     /** Stable Google OpenID Connect subject, used to link logins without relying on a mutable email. */
-    @Indexed public String googleSubject;
+    public String googleSubject;
     public Instant createdAt = Instant.now();
     public Instant updatedAt = Instant.now();
 }

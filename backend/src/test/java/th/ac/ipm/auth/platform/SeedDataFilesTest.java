@@ -2,11 +2,10 @@ package th.ac.ipm.auth.platform;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import org.bson.BsonArray;
-import org.bson.BsonValue;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
@@ -20,10 +19,10 @@ class SeedDataFilesTest {
         Resource[] files = resolver.getResources("classpath*:seed-data/*/*.json");
         assertTrue(files.length > 0, "seed-data files found");
         for (Resource f : files) {
-            BsonArray records = SeedDataLoader.read(f);
-            assertFalse(records.isEmpty(), "records in " + f.getFilename());
-            Set<BsonValue> ids = new HashSet<>();
-            for (BsonValue r : records) assertTrue(ids.add(r.asDocument().get("_id")), "_id once in " + f.getFilename());
+            JsonNode records = SeedDataLoader.read(f);
+            assertTrue(records.isArray() && !records.isEmpty(), "records in " + f.getFilename());
+            Set<String> ids = new HashSet<>();
+            for (JsonNode r : records) assertTrue(ids.add(r.get("_id").asText()), "_id once in " + f.getFilename());
         }
     }
 

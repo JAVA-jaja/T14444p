@@ -1,20 +1,15 @@
 package th.ac.ipm.auth.certificate.config;
 
-import org.bson.Document;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.index.Index;
-import org.springframework.data.mongodb.core.index.PartialIndexFilter;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
-import th.ac.ipm.auth.certificate.model.RenewalRequest;
 
 import java.util.List;
 
@@ -45,18 +40,17 @@ public class CertWebConfig {
     }
 
     @Bean
-    public ApplicationRunner renewalPartialUniqueIndexInitializer(MongoTemplate mongoTemplate) {
+    public ApplicationRunner renewalPartialUniqueIndexInitializer(JdbcTemplate jdbcTemplate) {
         return args -> {
             try {
                 // หนึ่งใบมีคำร้อง PENDING_REVIEW ได้ครั้งละ 1 รายการ (หัวข้อ 4.4)
-                Index idx = new Index()
-                        .on("previousCertificateId", Sort.Direction.ASC)
-                        .unique()
-                        .named("uniq_pending_renewal_per_cert")
-                        .partial(PartialIndexFilter.of(new Document("status", "PENDING_REVIEW")));
-                mongoTemplate.indexOps(RenewalRequest.class).ensureIndex(idx);
+                jdbcTemplate.execute(
+                        "CREATE UNIQUE INDEX IF NOT EXISTS uniq_pending_renewal_per_cert "
+                                + "ON renewal_requests (previous_certificate_id) "
+                                + "WHERE status = 'PENDING_REVIEW'"
+                );
             } catch (Exception ignored) {
-                // Keep startup resilient in non-Mongo test slices
+                // Non-PostgreSQL test databases (e.g. H2) may not support partial WHERE indexes
             }
         };
     }

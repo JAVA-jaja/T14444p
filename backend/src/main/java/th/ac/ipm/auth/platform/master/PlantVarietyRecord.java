@@ -1,17 +1,22 @@
 package th.ac.ipm.auth.platform.master;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 
-/** Table "PlantVariety" of the combined database diagram: id (PK), Name, Traits, Photo_url, UpdateAt, Plant_Id (FK).
- *  Owner: ระบบทะเบียนพันธุ์พืช — demo copy (ข้อมูลสาธิต) until that system has an API. */
-@Document("plant_varieties")
+/** Demo reference copy of PlantVariety for PlantDirectory (distinct table so it never collides with plant_varieties). */
+@Entity
+@Table(
+        name = "master_plant_varieties",
+        indexes = @Index(name = "idx_master_pv_plant_id", columnList = "plantId")
+)
 public class PlantVarietyRecord {
     @Id public String id; // Variety id (the registry's id, e.g. VAR-123-01)
     public String name;
-    public String traits;
+    @Column(columnDefinition = "TEXT") public String traits;
     public String photoUrl;
     public String updateAt;
-    @Indexed public String plantId;
+    public String plantId;
 }

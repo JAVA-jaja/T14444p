@@ -1,31 +1,36 @@
 package th.ac.ipm.auth.platform;
 
-import java.util.function.IntSupplier;
-import org.springframework.data.mongodb.core.FindAndModifyOptions;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
-import org.springframework.data.mongodb.core.query.Update;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
-/** Running numbers for ids such as R11, PR-011, L8, T7 (collection "app_sequences").
- *  Each call is one atomic MongoDB update, so two people saving at the same time never get the same id. */
+import java.util.function.IntSupplier;
+
+/** Running numbers for ids such as R11, PR-011, L8, T7 (table "app_sequences"). */
 @Component
 public class Sequences {
-    private static final String COLLECTION = "app_sequences";
-    private final MongoTemplate mongo;
 
-    public Sequences(MongoTemplate mongo) { this.mongo = mongo; }
+    @PersistenceContext
+    private EntityManager em;
+
+    public Sequences() {
+    }
 
     /** Next number of {@code name}. The first time, the counter starts after {@code currentMax} (ids already stored). */
+    @Transactional
     public int next(String name, IntSupplier currentMax) {
-        Query byName = Query.query(Criteria.where("_id").is(name));
-        if (!mongo.exists(byName, COLLECTION)) {
-            mongo.upsert(byName, new Update().max("value", currentMax.getAsInt()), COLLECTION);
+        AppSequence seq = em.find(AppSequence.class, name, LockModeType.PESSIMISTIC_WRITE);
+        if (seq == null) {
+            seq = new AppSequence(name, currentMax.getAsInt() + 1);
+            em.persist(seq);
+            em.flush();
+            return seq.value;
         }
-        Counter c = mongo.findAndModify(byName, new Update().inc("value", 1),
-                FindAndModifyOptions.options().returnNew(true).upsert(true), Counter.class, COLLECTION);
-        return c.value;
+        seq.value = seq.value + 1;
+        em.flush();
+        return seq.value;
     }
 
     /** Digits of an id such as R12, PR-012 or REF-3 (0 when none). */
@@ -33,6 +38,4 @@ public class Sequences {
         String digits = id == null ? "" : id.replaceAll("\\D", "");
         return digits.isEmpty() ? 0 : Integer.parseInt(digits);
     }
-
-    static class Counter { public String id; public int value; }
 }

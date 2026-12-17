@@ -2,20 +2,18 @@ package th.ac.ipm.auth.service;
 
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
-import java.util.regex.Pattern;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import th.ac.ipm.auth.dto.LoginRequest;
 import th.ac.ipm.auth.dto.LoginResponse;
 import th.ac.ipm.auth.platform.master.UserAccount;
+import th.ac.ipm.auth.platform.master.UserAccountRepository;
 
 @Service
 public class AuthService {
@@ -24,7 +22,7 @@ public class AuthService {
     @Value("${app.auth.test-accounts-enabled:true}") private boolean testAccountsEnabled;
 
     private final TokenSessionStore sessionStore;
-    private final MongoTemplate mongoTemplate;
+    private final UserAccountRepository userRepository;
 
     /* Fixed local test accounts for the four roles. Never use these credentials in production. */
     private static final Map<String, TestAccount> TEST_ACCOUNTS = Map.of(
@@ -35,14 +33,14 @@ public class AuthService {
     );
 
     @Autowired
-    public AuthService(TokenSessionStore sessionStore, ObjectProvider<MongoTemplate> mongoProvider) {
+    public AuthService(TokenSessionStore sessionStore, ObjectProvider<UserAccountRepository> userRepoProvider) {
         this.sessionStore = sessionStore;
-        this.mongoTemplate = mongoProvider.getIfAvailable();
+        this.userRepository = userRepoProvider.getIfAvailable();
     }
 
     public AuthService(TokenSessionStore sessionStore) {
         this.sessionStore = sessionStore;
-        this.mongoTemplate = null;
+        this.userRepository = null;
     }
 
     public LoginResponse login(LoginRequest request) {
@@ -60,21 +58,17 @@ public class AuthService {
         if (!configuredUsername.equals(username) || !configuredPassword.equals(request.password())) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");
         }
-        // Keep the configured local administrator login working while returning its actual role to the frontend.
         return success("U-0001", "Admin", "สมชาย ใจดี", request.remember());
     }
 
     private ResolvedAccount resolveFromDirectory(String email, TestAccount fallback) {
-        if (mongoTemplate == null) {
+        if (userRepository == null) {
             return new ResolvedAccount(fallback.userId(), fallback.role(), fallback.name());
         }
         try {
-            UserAccount acc = mongoTemplate.findOne(
-                    Query.query(Criteria.where("email").regex("^" + Pattern.quote(email) + "$", "i")),
-                    UserAccount.class,
-                    "user_accounts"
-            );
-            if (acc != null) {
+            Optional<UserAccount> opt = userRepository.findByEmailIgnoreCase(email);
+            if (opt.isPresent()) {
+                UserAccount acc = opt.get();
                 if (!"active".equalsIgnoreCase(acc.status)) {
                     throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ");
                 }

@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -28,6 +27,7 @@ import th.ac.ipm.auth.certificate.security.DefaultCertAuthResolver;
 import th.ac.ipm.auth.certificate.security.VerifyRateLimiter;
 import th.ac.ipm.auth.certificate.service.CertificateService;
 import th.ac.ipm.auth.certificate.service.PrivateFileStorageService;
+import th.ac.ipm.auth.service.TokenSessionRepository;
 import th.ac.ipm.auth.service.TokenSessionStore;
 
 import java.time.LocalDate;
@@ -176,8 +176,9 @@ class CertificateControllerTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
     void defaultCertAuthResolver_validatesSessionAndRole() {
-        ObjectProvider<MongoTemplate> emptyProvider = org.mockito.Mockito.mock(ObjectProvider.class);
+        ObjectProvider<TokenSessionRepository> emptyProvider = org.mockito.Mockito.mock(ObjectProvider.class);
         TokenSessionStore store = new TokenSessionStore(emptyProvider);
         store.create("farmer-tok", "U-0003", "ประยูร ทำนาดี", "Farmer", false);
         store.create("verifier-tok", "U-0002", "วิภา ตรวจดี", "Verifier", false);

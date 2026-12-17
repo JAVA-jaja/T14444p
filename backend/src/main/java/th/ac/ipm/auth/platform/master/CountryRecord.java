@@ -1,15 +1,15 @@
 package th.ac.ipm.auth.platform.master;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
-/** Table "Country" of the combined database diagram: CountryId (PK), CountryName, CountryCode.
- *  RuleScope.CountryId and CheckRecord.destinationCountry_Id point to CountryId. Web pages use CountryCode (CN, JP …).
- *  Central platform data — demo list (ข้อมูลสาธิต) until the platform has one. */
-@Document("countries")
+/** Table "Country" of the combined database diagram: CountryId (PK), CountryName, CountryCode. */
+@Entity
+@Table(name = "countries")
 public class CountryRecord {
     @Id public String id; // CountryId (UUID)
     public String countryName;
-    @Indexed(unique = true) public String countryCode;
+    @Column(unique = true) public String countryCode;
 }

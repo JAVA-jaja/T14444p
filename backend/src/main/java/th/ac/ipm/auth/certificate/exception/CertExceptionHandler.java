@@ -2,7 +2,7 @@ package th.ac.ipm.auth.certificate.exception;
 
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
-import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,8 +46,8 @@ public class CertExceptionHandler {
                 .body(CertApiError.of(409, "ข้อมูลถูกแก้ไขโดยผู้อื่น กรุณาโหลดใหม่", null));
     }
 
-    @ExceptionHandler(DuplicateKeyException.class)
-    public ResponseEntity<CertApiError> handleDuplicateKey(DuplicateKeyException ex) {
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<CertApiError> handleDuplicateKey(DataIntegrityViolationException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(CertApiError.of(409, "ใบรับรองนี้มีคำร้องต่ออายุที่รอพิจารณาแล้ว", null));
     }
