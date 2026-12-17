@@ -9,6 +9,25 @@
 | `backend/` | Java 17 + Spring Boot 3.4 REST API | `http://localhost:8080/api/auth/login` |
 | ฐานข้อมูล | MongoDB 8 (Docker) | `localhost:27017` |
 
+## งานที่ส่งใน branch นี้ (Sprint 1)
+
+**ระบบตรวจสอบข้อกำหนดตามพืชและกิจกรรม** (ระบบที่ 5) · เกษตรกรเลือกชนิดพืชและกิจกรรม แล้วระบบแสดงว่าต้องขออนุญาตหรือไม่
+พร้อมเงื่อนไข เอกสารที่ต้องเตรียม และกฎหมายที่อ้างอิง · ผู้ดูแลระบบจัดการข้อกำหนด เวอร์ชัน และเผยแพร่ (Use Case U1–U13)
+
+| ส่วน | ที่อยู่ |
+|---|---|
+| หน้าเว็บของระบบ | `frontend/src/subsystems/plant-activity/` — **README ของระบบ: วิธีรัน, Use Case ↔ หน้าเว็บ, API, การทดสอบ** |
+| backend ของระบบ | `backend/src/main/java/th/ac/ipm/auth/plantcheck/` (มี README) |
+| ตารางกลางและการใส่ข้อมูลเริ่มต้น | `backend/src/main/java/th/ac/ipm/auth/platform/` · ข้อมูลจริงสำหรับฐานข้อมูลใหม่ `backend/src/main/resources/seed-data/plant-check/` |
+| ทดสอบ | `backend/src/test/java/` (`mvn test`) · `frontend/tests/` (`npm run test:unit`) |
+
+**รันเร็ว (PowerShell, จากโฟลเดอร์บนสุด):** `docker compose -f backend/compose.yaml up -d` →
+ใน `backend`: `$env:MONGODB_URI = "mongodb://T14DB:T14MongoDB@localhost:27017/plant_rights_v2?authSource=admin"; mvn spring-boot:run` →
+ใน `frontend`: `Copy-Item .env.plant-check.example .env.local; npm install; npm run dev` → เปิด `http://localhost:5173/plant`
+เข้าสู่ระบบด้วย `farmer` หรือ `admin` (รหัสผ่านใดก็ได้) · รายละเอียดอยู่ใน README ของระบบ
+
+ส่วนที่เหลือของไฟล์นี้อธิบายแพลตฟอร์มกลางของทีม (โครงหน้า, การเข้าสู่ระบบ, ดีไซน์กลาง)
+
 ## โครงสร้าง
 
 ```
@@ -89,6 +108,7 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 | `VITE_DEMO_LOGIN` | `false` | `false` เข้าสู่ระบบผ่าน backend จริง · `true` ผู้ใช้สาธิต ไม่ต้องมี backend |
 | `VITE_API_URL` | `http://localhost:8080` | ที่อยู่ backend (ระบบเติม `/api` ให้) |
 | `VITE_USE_MOCK` | `true` | ข้อมูลของระบบย่อย: `true` ใช้ข้อมูลสาธิต · `false` เรียก API จริง |
+| `VITE_USERS_USE_MOCK` | ตาม `VITE_USE_MOCK` | `false` เรียก backend ของหน้าจัดการผู้ใช้/สิทธิ์/ประวัติ · ต้องตั้ง `VITE_API_BASE_URL=/api` เพื่อผ่าน Vite proxy |
 
 ## การเข้าสู่ระบบ
 
@@ -98,9 +118,14 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 4. ทุก API หลังจากนั้นส่ง `Authorization: Bearer <token>` · ถ้า backend ตอบ 401 จะออกจากระบบอัตโนมัติ
 
 **Role:** Admin (ผู้ดูแลระบบ) · Verifier (ผู้ตรวจสอบข้อมูล) · Farmer (เกษตรกร) · Public (บุคคลทั่วไป)
-ตอนนี้ backend ยังไม่ส่ง role → ทุกคนที่ login จริงเป็น `Public`
-เมื่อพร้อม ให้ backend ส่ง `role` (และ `name`) มาในผล login เช่น `{ token, tokenType, message, role: "Farmer", name: "…" }`
-frontend จะใช้ทันทีโดยไม่ต้องแก้
+การเข้าสู่ระบบด้วยรหัสผ่านเดิมยังใช้ role เริ่มต้น `Public`; Google OAuth จะใช้ role จากบัญชีที่ผูกกับอีเมลนั้น หรือ `Public` สำหรับบัญชีใหม่
+
+### Google OAuth (Spring Boot)
+
+- ตั้ง environment ของ process ที่รัน backend: `GOOGLE_OAUTH_ENABLED=true`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FRONTEND_ORIGIN=http://localhost:5174`.
+- ใน Google Cloud เพิ่ม Authorized redirect URI `http://localhost:8080/login/oauth2/code/google`.
+- ปุ่ม Google เริ่มที่ `http://localhost:8080/oauth2/authorization/google`; หลังยืนยัน backend จะกลับมาที่หน้า callback ของ frontend และสร้าง/เชื่อมบัญชีด้วยอีเมลที่ Google ยืนยันแล้ว
+- เก็บ client secret ใน environment เท่านั้น ห้ามใส่ใน `application.properties` หรือ commit ลง Git
 
 ## ดีไซน์กลาง
 
