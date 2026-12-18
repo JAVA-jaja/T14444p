@@ -27,9 +27,13 @@ public class MasterDataSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         boolean added = false;
         if (mongo.count(new Query(), PlantRecord.class) == 0) { mongo.insertAll(MasterDemoData.plants()); added = true; }
-        if (mongo.count(new Query(), PlantVarietyRecord.class) == 0) { mongo.insertAll(MasterDemoData.varieties()); added = true; }
         if (mongo.count(new Query(), ProtectionTypeRecord.class) == 0) { mongo.insertAll(MasterDemoData.types()); added = true; }
-        if (mongo.count(new Query(), ProtectionRecordRow.class) == 0) { mongo.insertAll(MasterDemoData.records()); added = true; }
+        // Varieties belong to ระบบทะเบียนพันธุ์พืช, which is not in this branch. Demo varieties go in only when the table is empty.
+        if (mongo.count(new Query(), PlantVarietyRecord.class) == 0) {
+            mongo.insertAll(MasterDemoData.varieties());
+            if (mongo.count(new Query(), ProtectionRecordRow.class) == 0) mongo.insertAll(MasterDemoData.records());
+            added = true;
+        }
         // Country: real reference data. Adds the countries that are missing (by CountryCode); rows already there are not changed.
         java.util.Set<String> have = new java.util.HashSet<>();
         mongo.findAll(CountryRecord.class).forEach(c -> have.add(c.countryCode));
@@ -38,4 +42,5 @@ public class MasterDataSeeder implements ApplicationRunner {
         directory.reload();
         if (added) log.info("shared tables: demo plants, varieties and protection records (ข้อมูลสาธิต) added");
     }
+
 }

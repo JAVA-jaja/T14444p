@@ -12,9 +12,11 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**").allowedOrigins(allowedOrigin)
+        registry.addMapping("/api/**")
+                .allowedOrigins(java.util.stream.Stream.of(allowedOrigin, "http://localhost:5173", "http://localhost:5174")
+                        .distinct().toArray(String[]::new))
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
-                .allowedHeaders("Content-Type", "Authorization", "X-User-Name", "X-User-Role")
+                .allowedHeaders("Content-Type", "Authorization")
                 .allowCredentials(true);
     }
 }

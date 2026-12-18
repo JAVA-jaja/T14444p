@@ -58,12 +58,12 @@ public class PlantCheckController {
 
     @PostMapping("/checks")
     public Map<String, Object> save(@RequestBody Map<String, Object> result, HttpServletRequest request) {
-        return Map.of("id", service.save(farmer(request).name(), result).id);
+        return Map.of("id", service.save(farmer(request).id(), result).id);
     }
 
     @GetMapping("/checks/me")
-    public List<SavedCheck> mine(HttpServletRequest request) { return service.mine(farmer(request).name()); }
+    public List<SavedCheck> mine(HttpServletRequest request) { return service.mine(farmer(request).id()); }
 
     @GetMapping("/checks/{id}")
-    public SavedCheck one(@PathVariable String id, HttpServletRequest request) { return service.mine(farmer(request).name(), id); }
+    public SavedCheck one(@PathVariable String id, HttpServletRequest request) { return service.mine(farmer(request).id(), id); }
 }

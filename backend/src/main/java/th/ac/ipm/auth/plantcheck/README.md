@@ -32,7 +32,7 @@ Spring Boot + MongoDB · package `th.ac.ipm.auth.plantcheck` (อยู่ใต
 | Farmer | `POST /checks` (server ตรวจซ้ำจาก input แล้วเก็บผลของ server) · `GET /checks/me` · `GET /checks/{id}` | U5–U7 |
 | Admin | `GET /admin/summary` | หน้าหลัก |
 | Admin | `GET/POST /requirements` · `GET /requirements/{id}` | U8 |
-| Admin | `POST /requirements/{id}/versions` · `PUT/DELETE /requirements/{id}/versions/draft` | U12 |
+| Admin | `POST /requirements/{id}/versions` · `PUT/DELETE /requirements/{id}/versions/draft` · `PUT /requirements/{id}/end` (วันสิ้นสุด) | U12 |
 | Admin | `PUT /requirements/{id}/versions/draft/applicability` · `/documents` · `/references` | U9–U11 |
 | Admin | `GET /requirements/drafts` · `POST /requirements/{id}/versions/draft/review` (draft → reviewed) · `POST /requirements/{id}/versions/draft/publish` (reviewed → published, ไม่งั้น 409) | U13 |
 | Admin | แจ้งเตือนกฎหมายเปลี่ยน: `lawAlerts` ในรายการ/รายละเอียด และ `lawChanged` ใน `GET /admin/summary` — กฎหมายที่ฉบับที่ใช้อยู่อ้างอิงมีฉบับใหม่ ถูกแก้ข้อมูล หรือถูกยกเลิกในคลังกฎหมายหลังเผยแพร่ (`LawChangeAlerts`) · `POST /requirements/{id}/law-alerts/reviewed` = ยืนยันว่าไม่กระทบ (409 ถ้าไม่มีอะไรต้องตรวจ) ถ้ากระทบให้สร้างร่างฉบับใหม่ | – |
@@ -55,14 +55,13 @@ Backend มี API รองรับหน้าจอ `frontend/src/subsystems
 | ผู้ใช้ที่เข้าสู่ระบบ | `GET /api/plant-registry/plants`, `GET /api/plant-registry/plants/{id}` | อ่านทะเบียนพืช |
 | ผู้ใช้ที่เข้าสู่ระบบ | `GET /api/plant-registry/plants/{id}/varieties`, `GET /api/plant-registry/varieties/{id}/status` | อ่านพันธุ์และสถานะขึ้นทะเบียน/คุ้มครอง |
 
-ข้อมูลบัญชีตัวอย่าง 5 รายการถูกเพิ่มเฉพาะเมื่อ collection `user_accounts` ว่าง และเก็บแยกจาก credential login; audit เก็บใน `user_audit`, ตารางสิทธิ์เก็บใน `role_access`.
-การยืนยันตัวตนของแอปยังใช้ header ชั่วคราว `X-User-Name`/`X-User-Role` ตามข้อจำกัดด้านล่าง; endpoint เหล่านี้จึงยังไม่ควรเปิดสู่ production จนกว่าจะเปลี่ยนเป็นการตรวจ token ฝั่ง server.
+ข้อมูลบัญชีตัวอย่าง 5 รายการถูกเพิ่มเฉพาะเมื่อ collection `user_accounts` ว่าง; รหัสผ่านของบัญชีที่สมัครหรือ Admin สร้างเก็บเป็น BCrypt hash; audit เก็บใน `user_audit`, ตารางสิทธิ์เก็บใน `role_access`.
+endpoint เหล่านี้ตรวจบทบาทจาก token ที่ออกตอนเข้าสู่ระบบ
 
-## ⚠️ ตัวตนผู้ใช้ (ชั่วคราว)
+## ตัวตนผู้ใช้
 
-Login ของทีมยังไม่บอกว่าใครเป็นใครและมีบทบาทอะไร หน้าเว็บจึงส่ง header `X-User-Name` (URL-encoded) และ
-`X-User-Role` (`Admin` / `Farmer`) มาด้วย — **ปลอมได้ ใช้ระหว่างพัฒนาเท่านั้น** เมื่อระบบจัดการผู้ใช้งานและสิทธิ์เข้าถึง
-ตรวจ token ได้แล้ว ให้แก้เฉพาะ `platform/CurrentUser.from()` และลบ `getIdentity` ใน `frontend/src/shared/auth/session.js`
+มาจาก Bearer token ที่ออกตอนเข้าสู่ระบบ (`TokenSessionStore`) หรือเซสชัน Google ผ่าน `platform/CurrentUser.from()`
+ชื่อและบทบาทที่หน้าเว็บส่งมาเองไม่มีผล
 
 ## วิธีรัน
 

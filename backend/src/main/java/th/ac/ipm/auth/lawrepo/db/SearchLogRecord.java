@@ -6,7 +6,7 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 /** Table "SearchLog" of the combined diagram (SearchHistory in the law-repository diagram). Diagram: log_id (PK), keyword,
- *  search_type, result_count, searched_at. Added: userName (who searched — the "my search history" page) and conditions
+ *  search_type, result_count, searched_at. Added: userId (account id of who searched — the "my search history" page) and conditions
  *  (every condition used, as shown to the user). */
 @Document("search_logs")
 public class SearchLogRecord {
@@ -15,6 +15,6 @@ public class SearchLogRecord {
     public String searchType;             // FullText, LawName, Plant, Topic, Type, Status (joined with " + ")
     public int resultCount;
     public String searchedAt;
-    @Indexed public String userName;      // added
+    @Indexed public String userId;        // added: UserAccount id (older rows had userName, see users/SearchLogOwnerMigration)
     public List<String> conditions;       // added
 }

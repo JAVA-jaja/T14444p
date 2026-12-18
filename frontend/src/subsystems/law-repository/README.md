@@ -6,7 +6,7 @@ URL ทั้งหมดอยู่ใต้ `/law` · ข้อมูลโ�
 
 ทำตามขั้นตอนเดียวกับระบบตรวจสอบข้อกำหนดตามพืชและกิจกรรม (`../plant-activity/README.md` → “วิธีรันระบบนี้ในเครื่อง”) ·
 ทั้งสองระบบใช้ backend และฐานข้อมูลเดียวกัน และไฟล์ `frontend/.env.plant-check.example` ตั้งค่าให้ทั้งสองระบบแล้ว (`VITE_LAW_USE_MOCK=false`) ·
-ฐานข้อมูลว่างจะได้ข้อมูลจริงชุดเดียวกับของทีมอัตโนมัติ (กฎหมายที่นำเข้าจากกฤษฎีกา เวอร์ชัน สรุปภาษาง่าย หัวข้อ ผลการตรวจสอบ จาก `backend/src/main/resources/seed-data/law-repository/`; ตั้ง `$env:SEED_DATA = "false"` ถ้าต้องการข้อมูลสาธิตแบบเดิม) · เปิด `http://localhost:5173/law` แล้วเข้าสู่ระบบด้วยชื่อผู้ใช้สาธิต `admin`, `verifier`, `farmer` หรือ `public` (รหัสผ่านใดก็ได้)
+ฐานข้อมูลว่างจะได้ข้อมูลจริงชุดเดียวกับของทีมอัตโนมัติ (กฎหมายที่นำเข้าจากกฤษฎีกา เวอร์ชัน สรุปภาษาง่าย หัวข้อ ผลการตรวจสอบ จาก `backend/src/main/resources/seed-data/law-repository/`; ตั้ง `$env:SEED_DATA = "false"` ถ้าต้องการข้อมูลสาธิตแบบเดิม) · เปิด `http://localhost:5173/law` แล้วเข้าสู่ระบบด้วยบัญชีทดสอบ `admin@t14.test`, `verifier@t14.test`, `farmer@t14.test` หรือ `public@t14.test` (รหัสผ่านแสดงในหน้าเข้าสู่ระบบ และใน README หลัก หัวข้อ “บัญชีทดสอบ”)
 
 ## ไฟล์ในโฟลเดอร์นี้
 
@@ -31,15 +31,15 @@ VITE_API_BASE_URL=/api                      # เรียกผ่าน proxy 
 VITE_API_PROXY_TARGET=http://localhost:8080 # พอร์ตของ backend
 ```
 
-ข้อมูลใน backend ยังเป็น **ข้อมูลสาธิต** ชุดเดียวกับ `mocks/seed.js` (ใส่ให้เมื่อฐานข้อมูลว่าง · ชื่อกฎหมายมี “(ตัวอย่าง)” ·
-ไม่ใช่ตัวบทกฎหมายทางการ) · ตัวตนผู้ใช้ส่งเป็น header ชั่วคราว (`X-User-Name`, `X-User-Role`) จาก `src/shared/services/http.js`
-จนกว่าระบบจัดการผู้ใช้งานจะตรวจ token ได้
+ฐานข้อมูลว่างจะได้ข้อมูลจริงของทีม (ตัวบทที่นำเข้าจากสำนักงานคณะกรรมการกฤษฎีกา) จาก `backend/src/main/resources/seed-data/law-repository/` ·
+ข้อมูลสาธิตชุดเดียวกับ `mocks/seed.js` (ชื่อกฎหมายมี “(ตัวอย่าง)”) ใช้เฉพาะเมื่อตั้ง `SEED_DATA=false` · backend รู้ชื่อและบทบาทผู้ใช้จาก token ที่ได้ตอนเข้าสู่ระบบเท่านั้น
+(ต้องใช้ `VITE_DEMO_LOGIN=false`)
 
 ## ยังไม่ได้เชื่อมต่อ
 
 | ส่วน | สถานะ |
 |---|---|
-| ทะเบียนพืช | backend อ่านจากตารางกลาง Plant/PlantVariety/ProtectionRecord (ข้อมูลสาธิต) · หน้าเว็บยังใช้ `src/shared/mocks/plantRegistry.js` ที่ข้อมูลตรงกัน |
+| ทะเบียนพืช | backend อ่านจากตารางกลาง Plant และพันธุ์ของระบบทะเบียนพันธุ์พืช · หน้าเว็บเรียก `/api/plant-registry` เมื่อ `VITE_PLANT_REGISTRY_USE_MOCK=false` ไม่เช่นนั้นใช้ `src/shared/mocks/plantRegistry.js` |
 
 **จัดการสรุปกฎหมาย** (Admin, `admin/summaries`): เพิ่ม/แก้/ลบ/เรียงหัวข้อของสรุปแต่ละเวอร์ชัน · `PUT /law-repository/laws/{id}/versions/{no}/summary`
 · บันทึกแล้วสรุปกลับเป็น “รอตรวจสอบ” และลงประวัติการแก้ไข (ประเภท “แก้ไขสรุป”) · ค้นหาโดยไม่มีเงื่อนไข backend ตอบ 400

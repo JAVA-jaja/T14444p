@@ -109,7 +109,7 @@ public class LawService {
         l.sourceUrl = blank(in.sourceUrl()) ? "" : in.sourceUrl().trim();
         l.description = in.description() == null ? "" : in.description().trim();
         LawVersion v = new LawVersion();
-        v.no = 1; v.publishedOn = LawRules.today(); v.effectiveOn = v.publishedOn; v.previousNo = null;
+        v.no = 1; v.publishedOn = ""; v.effectiveOn = ""; v.previousNo = null; // not known yet: entered with the full text
         v.changeNote = "ฉบับแรก (ยังไม่มีเนื้อหา)"; v.content = "(ยังไม่ได้บันทึกเนื้อหากฎหมายฉบับเต็ม)"; v.updatedAt = now();
         l.versions.add(v);
         EditRecord edit = logEdit(l, 1, "เพิ่มกฎหมาย", "เพิ่ม " + l.name, "–", "เพิ่มข้อมูลหลัก", user);

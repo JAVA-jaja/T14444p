@@ -54,6 +54,45 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "1225a7e5-83db-4f47-b6ab-6a2d979844f3",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:56:21+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000311",
+	"lawId": "d0638d69-6270-4c87-9005-2ca666fc12f6",
+	"revisionNo": 108,
+	"before": "–",
+	"after": "PLT-000311 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "134876f4-8a52-4fa4-b388-4ecc0889efb2",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000615",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"revisionNo": 92,
+	"before": "–",
+	"after": "PLT-000615 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "16c7fc4c-cd36-4c31-ab09-2f7d81ae0475",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000311",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"revisionNo": 94,
+	"before": "–",
+	"after": "PLT-000311 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "17eb5b3a-439e-413a-8784-268160237b9a",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -78,6 +117,19 @@
 	"revisionNo": 42,
 	"before": "–",
 	"after": "ข้อมูลหลักและเนื้อหาฉบับที่ 1 (1898 ตัวอักษร)",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "2221129c-8063-4742-be16-adcf21787cd4",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000123",
+	"lawId": "99785a85-7264-477c-8eae-4b6728fe3278",
+	"revisionNo": 87,
+	"before": "–",
+	"after": "PLT-000123 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -118,6 +170,19 @@
 	"revisionNo": 73,
 	"before": "–",
 	"after": "มาตรฐานสินค้าเกษตร",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "33f814fc-9907-4465-a554-5c16bcff0ebd",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000615",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"revisionNo": 85,
+	"before": "–",
+	"after": "PLT-000615 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -203,6 +268,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "490ac54d-6acd-4c05-8409-3660a4d34f30",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000720",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"revisionNo": 98,
+	"before": "–",
+	"after": "PLT-000720 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "49a23550-1681-41b5-a1a0-e5e6f6f9cf7e",
 	"targetType": "LawVersion",
 	"changeType": "เพิ่มกฎหมาย",
@@ -214,6 +292,19 @@
 	"revisionNo": 32,
 	"before": "–",
 	"after": "ข้อมูลหลักและเนื้อหาฉบับที่ 1 (1782 ตัวอักษร)",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "5058bd9d-0a0f-4cf7-914a-ee2130f185eb",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:56:21+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000502",
+	"lawId": "65753224-2e04-4ed8-bc33-cb1b6db7c28c",
+	"revisionNo": 110,
+	"before": "–",
+	"after": "PLT-000502 · มาตรฐานการผลิตพืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -256,6 +347,32 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "5c2c3754-0b2a-447e-9232-7a0ed1673b31",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000615",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"revisionNo": 97,
+	"before": "–",
+	"after": "PLT-000615 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "5fc196e2-3543-415a-9332-158912445d5b",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:24+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000502",
+	"lawId": "db663bcc-4908-4e95-bfb0-a752d30b0be2",
+	"revisionNo": 106,
+	"before": "–",
+	"after": "PLT-000502 · มาตรฐานการผลิตพืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "6545099a-6ab2-490b-9caa-1ce3b57ec3ba",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -282,6 +399,32 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "667774b1-6aaf-4041-8c2a-2c3e8cdebf71",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000450",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"revisionNo": 95,
+	"before": "–",
+	"after": "PLT-000450 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "66d587e3-ebcf-4733-b745-32b9e3ff7cdb",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000450",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"revisionNo": 83,
+	"before": "–",
+	"after": "PLT-000450 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "67ddc0b4-b844-42ee-8abd-3f2c1541b57d",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -292,6 +435,45 @@
 	"revisionNo": 48,
 	"before": "–",
 	"after": "เมล็ดพันธุ์ควบคุม",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "6b43dbec-06b5-4bcc-9a68-f7d2b69c1588",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000615",
+	"lawId": "99785a85-7264-477c-8eae-4b6728fe3278",
+	"revisionNo": 89,
+	"before": "–",
+	"after": "PLT-000615 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "6b4dc557-fe9c-4f5b-8ed9-6d92e2b6522b",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:56:21+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000615",
+	"lawId": "d0638d69-6270-4c87-9005-2ca666fc12f6",
+	"revisionNo": 109,
+	"before": "–",
+	"after": "PLT-000615 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "6eb660c0-e776-428b-9c0e-3fb373892aa3",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:24+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000502",
+	"lawId": "4b232e49-b868-4457-bcf7-8abb054a6707",
+	"revisionNo": 105,
+	"before": "–",
+	"after": "PLT-000502 · มาตรฐานการผลิตพืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -308,6 +490,72 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "79b44bcb-7457-4e46-b0e8-20e25aecb033",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000311",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"revisionNo": 91,
+	"before": "–",
+	"after": "PLT-000311 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "7a0f5454-4ea6-49e8-9f95-233de93de852",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000311",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"revisionNo": 100,
+	"before": "–",
+	"after": "PLT-000311 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "7a34f89b-cd22-4db7-b089-518ec9e0eb0d",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000450",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"revisionNo": 101,
+	"before": "–",
+	"after": "PLT-000450 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "7b575664-4234-4f49-b2b1-f7e6091c154e",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000502",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"revisionNo": 84,
+	"before": "–",
+	"after": "PLT-000502 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "7c96c04a-62fb-4399-8df3-93fbb5bf2591",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขสรุป",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:59:16+07:00",
+	"changeDetails": "แก้ไขสรุป 4 หัวข้อ",
+	"lawId": "65753224-2e04-4ed8-bc33-cb1b6db7c28c",
+	"versionId": "17e6ab79-e746-4b50-b902-aa4ec49b3e28",
+	"revisionNo": 112,
+	"before": "4 หัวข้อ",
+	"after": "4 หัวข้อ",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "7cfdbac0-2973-4a79-b835-1657785747d3",
 	"targetType": "LawVersion",
 	"changeType": "แก้ไขสรุป",
@@ -319,6 +567,46 @@
 	"revisionNo": 74,
 	"before": "–",
 	"after": "4 หัวข้อ",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "7e6a3a75-f6c0-4ebb-b52f-2e8f4e914508",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000502",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"revisionNo": 96,
+	"before": "–",
+	"after": "PLT-000502 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "7fdbb64e-ace7-436f-88f2-db3915e92462",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขสรุป",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:59:11+07:00",
+	"changeDetails": "แก้ไขสรุป 4 หัวข้อ",
+	"lawId": "65753224-2e04-4ed8-bc33-cb1b6db7c28c",
+	"versionId": "17e6ab79-e746-4b50-b902-aa4ec49b3e28",
+	"revisionNo": 111,
+	"before": "4 หัวข้อ",
+	"after": "4 หัวข้อ",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "80606a22-3576-4f47-8015-1afd7a4c30ed",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000311",
+	"lawId": "99785a85-7264-477c-8eae-4b6728fe3278",
+	"revisionNo": 88,
+	"before": "–",
+	"after": "PLT-000311 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -347,6 +635,19 @@
 	"revisionNo": 39,
 	"before": "–",
 	"after": "ข้อมูลหลักและเนื้อหาฉบับที่ 1 (50097 ตัวอักษร)",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "83d50341-4021-4950-bbe9-3bd5894c47ba",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000502",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"revisionNo": 102,
+	"before": "–",
+	"after": "PLT-000502 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -416,6 +717,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "941ff264-c23d-4111-a40e-2b9696718333",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:56:21+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000123",
+	"lawId": "d0638d69-6270-4c87-9005-2ca666fc12f6",
+	"revisionNo": 107,
+	"before": "–",
+	"after": "PLT-000123 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "966e024d-22ea-4a8a-b3c1-00cc57e7a18e",
 	"targetType": "LawVersion",
 	"changeType": "เพิ่มกฎหมาย",
@@ -471,6 +785,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "a0efa1bd-5fb2-4d5d-b097-bd8d5b93cf8e",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000720",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"revisionNo": 86,
+	"before": "–",
+	"after": "PLT-000720 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "a2acb671-82de-4c3b-a91f-93911063370b",
 	"targetType": "LawVersion",
 	"changeType": "แก้ไขสรุป",
@@ -485,6 +812,32 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "a539e2df-446e-4073-9f73-ca9d5528c0e3",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000123",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"revisionNo": 99,
+	"before": "–",
+	"after": "PLT-000123 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "ac6ff1aa-c924-4c74-a6c0-9fa6ff7a0a4a",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000123",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"revisionNo": 81,
+	"before": "–",
+	"after": "PLT-000123 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "adf365ad-8c5c-4414-ae53-aef9a6ac9171",
 	"targetType": "LawVersion",
 	"changeType": "เพิ่มกฎหมาย",
@@ -496,6 +849,32 @@
 	"revisionNo": 30,
 	"before": "–",
 	"after": "ข้อมูลหลักและเนื้อหาฉบับที่ 1 (40354 ตัวอักษร)",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "b07365af-5647-455f-a0ee-e5fe04663efb",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000720",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"revisionNo": 104,
+	"before": "–",
+	"after": "PLT-000720 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "b1dce677-e505-4170-b185-2f7afb6f4cb0",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000615",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"revisionNo": 103,
+	"before": "–",
+	"after": "PLT-000615 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -539,6 +918,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "b924eaf7-c395-4a21-97a6-4553a0158af9",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000123",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"revisionNo": 93,
+	"before": "–",
+	"after": "PLT-000123 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "b9c08415-2bb6-46e7-b0ec-07c707d8f9a2",
 	"targetType": "LawVersion",
 	"changeType": "เพิ่มกฎหมาย",
@@ -550,6 +942,19 @@
 	"revisionNo": 40,
 	"before": "–",
 	"after": "ข้อมูลหลักและเนื้อหาฉบับที่ 1 (3247 ตัวอักษร)",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "bc2a1784-f8d4-4334-87a9-91025be31bc0",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000311",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"revisionNo": 82,
+	"before": "–",
+	"after": "PLT-000311 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -686,6 +1091,19 @@
 	"revisionNo": 51,
 	"before": "–",
 	"after": "PLT-000311 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "f870931a-8184-41c7-b765-e64147673f0b",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-18T04:55:23+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000123",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"revisionNo": 90,
+	"before": "–",
+	"after": "PLT-000123 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {

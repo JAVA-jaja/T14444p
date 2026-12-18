@@ -63,10 +63,10 @@ class SearchServiceTest {
     }
 
     @Test void filtersCombineAndEverySearchIsLogged() {
-        var ids = service.search(new Criteria(null, null, null, "ข้าว", null, "มาตรฐาน GAP", "ใช้บังคับ", List.of("ชื่อพืช: ข้าว")), "ผู้ใช้ ก");
+        var ids = service.search(new Criteria(null, null, null, "ข้าว", null, "มาตรฐาน GAP", "ใช้บังคับ", List.of("ชื่อพืช: ข้าว")), "U-1");
         assertEquals(List.of("L10"), ids);
-        assertEquals(List.of(), service.search(new Criteria(null, null, null, null, "T1", null, "ใช้บังคับ", null), "ผู้ใช้ ก"));
-        verify(logs, times(2)).save(argThat((SearchLog l) -> "ผู้ใช้ ก".equals(l.userName) && l.conditions != null));
+        assertEquals(List.of(), service.search(new Criteria(null, null, null, null, "T1", null, "ใช้บังคับ", null), "U-1"));
+        verify(logs, times(2)).save(argThat((SearchLog l) -> "U-1".equals(l.userId) && l.conditions != null));
         verify(logs).save(argThat((SearchLog l) -> "plant + type + status".equals(l.searchType) && l.keyword == null));
         verify(logs).save(argThat((SearchLog l) -> "topic + status".equals(l.searchType)));
     }

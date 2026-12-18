@@ -4,13 +4,16 @@ import java.util.List;
 
 /** Demo rows (ข้อมูลสาธิต) for the shared tables Plant, PlantVariety, ProtectionType and ProtectionRecord — the
  *  same plants and varieties as the web page's demo registry (frontend/src/shared/mocks/plantRegistry.js,
- *  countries.js). Not real registry data. Ids of the demo rows are fixed so every start gives the same data. */
+ *  countries.js). Not real registry data. Put in the database only when its tables are empty.
+ *  Ids of the demo rows are fixed so every start gives the same data. */
 public final class MasterDemoData {
     private MasterDemoData() { }
+    /** Traits text of every demo variety; with the fixed ids it tells demo rows from the registry's own. */
+    static final String DEMO_TRAITS = "ข้อมูลสาธิต";
 
     private static PlantRecord plant(String id, String name) { PlantRecord p = new PlantRecord(); p.id = id; p.plantName = name; p.description = "ข้อมูลสาธิต"; return p; }
     private static PlantVarietyRecord variety(String id, String plantId, String name) {
-        PlantVarietyRecord v = new PlantVarietyRecord(); v.id = id; v.plantId = plantId; v.name = name; v.traits = "ข้อมูลสาธิต"; v.updateAt = "2026-10-01T09:00:00+07:00";
+        PlantVarietyRecord v = new PlantVarietyRecord(); v.id = id; v.plantId = plantId; v.name = name; v.traits = DEMO_TRAITS;
         return v;
     }
     private static ProtectionRecordRow record(String id, String no, String varietyId, String typeId, String from, String to) {

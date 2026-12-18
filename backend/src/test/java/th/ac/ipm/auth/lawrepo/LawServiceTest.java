@@ -62,6 +62,7 @@ class LawServiceTest {
         var id = service.createLaw(new LawInput("ใหม่", "พระราชบัญญัติ", "ใช้บังคับ", "src", "", null), "admin").get("id");
         assertEquals("L101", id);
         verify(laws).save(argThat((Law l) -> l.versions.size() == 1 && l.versions.get(0).no == 1 && "".equals(l.sourceUrl) && "admin".equals(l.createdBy)));
+        verify(laws).save(argThat((Law l) -> "".equals(l.versions.get(0).publishedOn) && "".equals(l.versions.get(0).effectiveOn))); // never today by default
         verify(edits).save(any(), any(), any());
     }
 

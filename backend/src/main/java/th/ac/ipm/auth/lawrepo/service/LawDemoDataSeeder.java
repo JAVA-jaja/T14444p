@@ -169,7 +169,7 @@ public class LawDemoDataSeeder implements ApplicationRunner {
         edits.saveAll(es);
 
         // demo search log of each demo user (the frontend demo shows the same two rows to everyone)
-        for (String user : List.of(A, W, "ประยูร ทำนาดี", "ผู้เยี่ยมชม")) {
+        for (String user : List.of("U-0001", "U-0002", "U-0003", "U-0005")) { // demo account ids, see UserAccountSeeder
             searchLogs.save(searchLog(user, "2026-11-09T16:40:00+07:00", null, "plant + topic", List.of("ชื่อพืช: ข้าว", "หัวข้อ: การขึ้นทะเบียนพันธุ์"), 3));
             searchLogs.save(searchLog(user, "2026-11-10T09:12:00+07:00", "GAP", "keyword", List.of("คำค้น: GAP"), 2));
         }
@@ -182,9 +182,9 @@ public class LawDemoDataSeeder implements ApplicationRunner {
         s.sections = IntStream.range(0, bodies.length).mapToObj(i -> new LawSummary.Section(T.get(i), bodies[i])).toList();
         return s;
     }
-    private static SearchLog searchLog(String user, String at, String keyword, String searchType, List<String> conditions, int resultCount) {
+    private static SearchLog searchLog(String userId, String at, String keyword, String searchType, List<String> conditions, int resultCount) {
         SearchLog s = new SearchLog();
-        s.userName = user; s.at = at; s.keyword = keyword; s.searchType = searchType; s.conditions = conditions; s.resultCount = resultCount;
+        s.userId = userId; s.at = at; s.keyword = keyword; s.searchType = searchType; s.conditions = conditions; s.resultCount = resultCount;
         return s;
     }
 }

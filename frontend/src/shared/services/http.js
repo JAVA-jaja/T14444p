@@ -10,9 +10,8 @@ export class ApiError extends Error {
 }
 
 /* Set by src/shared/auth/session.js (avoids an import cycle).
-   getIdentity: TEMPORARY headers that say who the user is (X-User-Name, X-User-Role), because the team's login
-   does not yet let the backend resolve the token. Remove when ระบบจัดการผู้ใช้งานและสิทธิ์เข้าถึง does. */
-let auth = { getToken: () => null, getIdentity: () => ({}), onUnauthorized: () => {} }
+   The backend finds the user and role from the token alone. */
+let auth = { getToken: () => null, onUnauthorized: () => {} }
 export const setAuthProvider = provider => { auth = { ...auth, ...provider } }
 
 export async function request (method, path, body, { skipAuth = false, headers: extraHeaders = {} } = {}) {
@@ -26,7 +25,6 @@ export async function request (method, path, body, { skipAuth = false, headers: 
         Accept: 'application/json',
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        ...(skipAuth ? {} : auth.getIdentity()),
         ...extraHeaders
       },
       body: body !== undefined ? JSON.stringify(body) : undefined

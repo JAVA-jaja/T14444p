@@ -37,7 +37,7 @@ public class SearchService {
     private static String lower(String s) { return s == null ? "" : s.trim().toLowerCase(); }
 
     /** Ids of the laws that match every condition given. */
-    public List<String> search(Criteria q, String user) {
+    public List<String> search(Criteria q, String userId) {
         Criteria c = q == null ? new Criteria(null, null, null, null, null, null, null, List.of()) : q;
         // U8 alternative flow 2: at least one condition (the web page checks this too)
         if (java.util.stream.Stream.of(c.keyword(), c.lawName(), c.plant(), c.topicId(), c.type(), c.status()).allMatch(LawRules::blank)) {
@@ -77,7 +77,7 @@ public class SearchService {
         }
 
         SearchLog log = new SearchLog();
-        log.userName = user; log.at = LawRules.now(); log.resultCount = ids.size();
+        log.userId = userId; log.at = LawRules.now(); log.resultCount = ids.size();
         log.keyword = kw.isEmpty() ? null : c.keyword().trim(); log.searchType = searchType(c);
         log.conditions = c.conditionLabels() == null ? List.of() : c.conditionLabels();
         logs.save(log);
@@ -96,7 +96,7 @@ public class SearchService {
         return kinds.isEmpty() ? "all" : String.join(" + ", kinds);
     }
 
-    /** The user's own search log, newest first. */
-    public List<SearchLog> mine(String user) { return logs.findTop20ByUserNameOrderByAtDesc(user); }
+    /** The user's own search log (by account id: two people may have the same name), newest first. */
+    public List<SearchLog> mine(String userId) { return logs.findTop20ByUserIdOrderByAtDesc(userId); }
 
 }

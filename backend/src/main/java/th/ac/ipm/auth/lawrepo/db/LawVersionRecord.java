@@ -12,8 +12,8 @@ public class LawVersionRecord {
     @Id public String id;                 // Version_Id (UUID)
     public String versionNumber;          // "1", "2", …
     public String fullText;
-    public String publishedDate;          // yyyy-MM-dd
-    public String effectiveDate;          // yyyy-MM-dd
+    public String publishedDate;          // yyyy-MM-dd ("" = not entered yet)
+    public String effectiveDate;          // yyyy-MM-dd ("" = not entered yet)
     public String versionStatus;          // Current | Superseded
     public String sourceUrl;
     public String sourceFilePath;         // not used yet (no PDF upload in the scope)

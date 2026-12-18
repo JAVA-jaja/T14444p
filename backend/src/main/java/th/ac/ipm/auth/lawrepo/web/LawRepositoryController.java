@@ -63,8 +63,8 @@ public class LawRepositoryController {
 
     /* ---- search (3.4) ---- */
     @PostMapping("/laws/search")
-    public List<String> search(@RequestBody SearchService.Criteria criteria, HttpServletRequest rq) { return search.search(criteria, user(rq).name()); }
-    @GetMapping("/search-logs/me") public List<SearchLog> mySearchLog(HttpServletRequest rq) { return search.mine(user(rq).name()); }
+    public List<String> search(@RequestBody SearchService.Criteria criteria, HttpServletRequest rq) { return search.search(criteria, user(rq).id()); }
+    @GetMapping("/search-logs/me") public List<SearchLog> mySearchLog(HttpServletRequest rq) { return search.mine(user(rq).id()); }
 
     /* ---- law main data (3.1) ---- */
     @PostMapping("/laws") @ResponseStatus(HttpStatus.CREATED)

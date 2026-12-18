@@ -29,7 +29,7 @@ async function load () {
   error.value = ''; rows.value = null
   try { rows.value = await plantAdminApi.listRequirements() } catch (e) { error.value = e.message || 'ไม่สามารถโหลดรายการข้อกำหนดได้' }
 }
-onMounted(load)
+onMounted(() => { load(); plantRegistryApi.listPlants().catch(() => {}) }) // names for nameOf(); on failure the plantId is shown
 
 const plantName = id => plantRegistryApi.nameOf(id)
 const shown = computed(() => (rows.value || []).filter(r =>

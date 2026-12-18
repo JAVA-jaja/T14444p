@@ -5,11 +5,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "สมชาย ใจดี",
 	"createdAt": "2026-12-06T04:24:28+07:00",
-	"updatedAt": "2026-12-06T12:39:57+07:00",
+	"updatedAt": "2026-12-18T04:55:23+07:00",
 	"lawNo": 9,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "",
-	"rev": 4,
+	"rev": 10,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -19,11 +19,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:14+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:55:23+07:00",
 	"lawNo": 15,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "ออกตามความในพระราชบัญญัติพันธุ์พืช พ.ศ. 2518",
-	"rev": 3,
+	"rev": 6,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -33,11 +33,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:14+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:55:23+07:00",
 	"lawNo": 18,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "ออกตามความในพระราชบัญญัติกักพืช พ.ศ. 2507",
-	"rev": 2,
+	"rev": 8,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -47,11 +47,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:15+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:55:24+07:00",
 	"lawNo": 19,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "",
-	"rev": 2,
+	"rev": 3,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -61,11 +61,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:14+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:55:23+07:00",
 	"lawNo": 16,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "",
-	"rev": 2,
+	"rev": 8,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -75,11 +75,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:15+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:59:16+07:00",
 	"lawNo": 21,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "ออกตามความในพระราชบัญญัติมาตรฐานสินค้าเกษตร พ.ศ. 2551",
-	"rev": 2,
+	"rev": 5,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -131,11 +131,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:13+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:55:23+07:00",
 	"lawNo": 13,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "ออกตามความในพระราชบัญญัติพันธุ์พืช พ.ศ. 2518",
-	"rev": 2,
+	"rev": 5,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -159,11 +159,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:13+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:56:21+07:00",
 	"lawNo": 12,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "ออกตามความในพระราชบัญญัติพันธุ์พืช พ.ศ. 2518",
-	"rev": 3,
+	"rev": 6,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {
@@ -173,11 +173,11 @@
 	"status": "ใช้บังคับ",
 	"createdBy": "admin",
 	"createdAt": "2026-12-06T05:13:15+07:00",
-	"updatedAt": "2026-12-06T12:39:58+07:00",
+	"updatedAt": "2026-12-18T04:55:24+07:00",
 	"lawNo": 20,
 	"source": "สำนักงานคณะกรรมการกฤษฎีกา (searchlaw.ocs.go.th)",
 	"description": "ออกตามความในพระราชบัญญัติมาตรฐานสินค้าเกษตร พ.ศ. 2551",
-	"rev": 2,
+	"rev": 3,
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawRecord"
 },
 {

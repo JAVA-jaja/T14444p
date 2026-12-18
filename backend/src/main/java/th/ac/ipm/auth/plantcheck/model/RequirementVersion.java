@@ -27,6 +27,10 @@ public class RequirementVersion {
     public String createdBy;
     public String publishedAt;
     public String publishedBy;
+    public String endsOn; // last day this version is used (null = no end date). Set on the published version in use; its content stays unchanged
+    public String endNote; // why it ends
+    public String endedAt; // when and by whom the end date was set
+    public String endedBy;
     public String lawsReviewedAt; // last time an Admin confirmed the cited laws' changes do not affect this version
     public String lawsReviewedBy;
 }

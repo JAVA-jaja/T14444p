@@ -19,6 +19,7 @@ import { toast, confirmDialog, saveFailed } from '@/shared/composables/useFeedba
 import { currentVersion, versionsDesc, summariesOf, verificationStatus, actions } from '@/subsystems/law-repository/store/repository'
 import { TARGET_LABEL } from '@/subsystems/law-repository/config/lookups'
 import { fmtD, fmtDL, fmtDT, nowISO } from '@/shared/utils/format'
+import { hostOf } from '@/subsystems/law-repository/lib/officialSource'
 
 const { lawId, law, setQuery, route } = useLawQuery()
 const { user } = useSession()
@@ -33,6 +34,8 @@ const verNo = computed(() => {
 })
 const version = computed(() => law.value.versions.find(v => v.no === verNo.value))
 const summary = computed(() => sums.value.find(s => s.versionNo === verNo.value))
+/* The original text to compare against. The source link is stored with the current version only. */
+const sourceFor = no => (law.value.sourceUrl ? { url: law.value.sourceUrl, host: hostOf(law.value.sourceUrl), current: no === cur.value.no } : null)
 const check = computed(() => (target.value === 'summary' && !verNo.value ? { status: 'none', records: [] } : verificationStatus(law.value.id, target.value, verNo.value)))
 
 const result = ref('')
@@ -104,11 +107,19 @@ const clearResultError = () => { const { result: _r, ...rest } = err.value; err.
       </dl>
       <template v-else-if="target === 'version' && version">
         <div class="row cap t2 num" style="gap:24px"><VersionBadge :law="law" :no="version.no" /><span>ประกาศ {{ fmtDL(version.publishedOn) }}</span><span>มีผลใช้บังคับ {{ fmtDL(version.effectiveOn) }}</span></div>
+        <p v-if="sourceFor(version.no)" class="src-link cap"><AppIcon name="external-link" :size="14" />
+          <a :href="sourceFor(version.no).url" target="_blank" rel="noopener">เปิดตัวบทต้นฉบับเพื่อเทียบ ({{ sourceFor(version.no).host }})</a>
+          <span v-if="!sourceFor(version.no).current" class="t2"> · ลิงก์นี้เป็นของฉบับปัจจุบัน</span>
+        </p>
         <div class="legal" style="max-height:440px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:20px">{{ version.content }}</div>
       </template>
       <template v-else-if="target === 'summary'">
         <template v-if="summary">
           <div class="row" style="gap:8px"><VersionBadge :law="law" :no="summary.versionNo" /><span class="cap t2">ปรับปรุงสรุป {{ fmtD(summary.updatedAt) }}</span></div>
+        <p v-if="sourceFor(summary.versionNo)" class="src-link cap"><AppIcon name="external-link" :size="14" />
+          <a :href="sourceFor(summary.versionNo).url" target="_blank" rel="noopener">เปิดตัวบทต้นฉบับเพื่อเทียบ ({{ sourceFor(summary.versionNo).host }})</a>
+          <span v-if="!sourceFor(summary.versionNo).current" class="t2"> · ลิงก์นี้เป็นของฉบับปัจจุบัน</span>
+        </p>
           <div v-for="s in summary.sections" :key="s.title" class="stack s8"><h3>{{ s.title }}</h3><p class="big" style="white-space:pre-line">{{ s.body }}</p></div>
         </template>
         <StateBlock v-else title="กฎหมายนี้ยังไม่มีสรุป" message="เลือกประเภทข้อมูลอื่นเพื่อตรวจสอบ" />
@@ -149,3 +160,7 @@ const clearResultError = () => { const { result: _r, ...rest } = err.value; err.
     </aside>
   </div>
 </template>
+
+<style scoped>
+.src-link { display: flex; align-items: center; gap: 6px; margin: 12px 0; }
+</style>

@@ -81,12 +81,11 @@ export function searchLaws (criteria, conditionLabels = []) {
 /* ---------------- law main data ---------------- */
 export function createLaw (data) {
   const id = uid('L')
-  const today = now().slice(0, 10)
   db.laws.push({
     id, name: data.name, type: data.type, status: data.status, source: data.source,
     sourceUrl: data.sourceUrl || 'https://example.org/demo-source/new', description: data.description,
     topicIds: [], plants: [], updatedAt: now(),
-    versions: [{ no: 1, publishedOn: today, effectiveOn: today, previousNo: null, changeNote: 'ฉบับแรก (ยังไม่มีเนื้อหา)', content: '(ยังไม่ได้บันทึกเนื้อหากฎหมายฉบับเต็ม)', updatedAt: now() }]
+    versions: [{ no: 1, publishedOn: '', effectiveOn: '', previousNo: null, changeNote: 'ฉบับแรก (ยังไม่มีเนื้อหา)', content: '(ยังไม่ได้บันทึกเนื้อหากฎหมายฉบับเต็ม)', updatedAt: now() }]
   })
   logEdit(id, 1, 'เพิ่มกฎหมาย', `เพิ่ม ${data.name}`, '–', 'เพิ่มข้อมูลหลัก')
   return respond({ id }, { kind: 'write' })
