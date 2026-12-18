@@ -15,8 +15,9 @@ export class ApiError extends Error {
 let auth = { getToken: () => null, getIdentity: () => ({}), onUnauthorized: () => {} }
 export const setAuthProvider = provider => { auth = { ...auth, ...provider } }
 
-export async function request (method, path, body, { skipAuth = false, headers: extraHeaders = {} } = {}) {
+export async function request (method, path, body, { skipAuth = false, headers: extraHeaders = {}, responseType = 'json' } = {}) {
   const token = skipAuth ? null : auth.getToken()
+  const multipart = typeof FormData !== 'undefined' && body instanceof FormData
   let res
   try {
     res = await fetch(BASE + path, {
@@ -24,16 +25,17 @@ export async function request (method, path, body, { skipAuth = false, headers: 
       credentials: 'include',
       headers: {
         Accept: 'application/json',
-        ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...(body !== undefined && !multipart ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(skipAuth ? {} : auth.getIdentity()),
         ...extraHeaders
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined
+      body: body === undefined ? undefined : multipart ? body : JSON.stringify(body)
     })
   } catch {
     throw new ApiError('ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง', 0, null)
   }
+  if (res.ok && responseType === 'blob') return res.blob()
   const text = await res.text()
   let data = null
   try { data = text ? JSON.parse(text) : null } catch { data = null } // e.g. an HTML error page: never show it as a message
