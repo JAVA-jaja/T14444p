@@ -11,6 +11,9 @@ import * as checklistPermissions from './checklist/permissions'
 import * as registryRoutes from './plant-registry/routes'
 import * as registryNav from './plant-registry/navigation'
 import * as registryPermissions from './plant-registry/permissions'
+import * as analyticsRoutes from './analytics/routes'
+import * as analyticsNav from './analytics/navigation'
+import * as analyticsPermissions from './analytics/permissions'
 
 const MODULES = [
   {
@@ -32,6 +35,11 @@ const MODULES = [
     index: registryRoutes.PLANT_SUBSYSTEM, home: 'plant.catalog',
     routes: registryRoutes.routes, nav: registryNav.NAV,
     parentRoute: registryNav.PARENT_ROUTE, permissions: registryPermissions
+  },
+  {
+    index: analyticsRoutes.ANALYTICS_SUBSYSTEM, home: 'analytics.home',
+    routes: analyticsRoutes.routes, nav: analyticsNav.NAV,
+    parentRoute: analyticsNav.PARENT_ROUTE, permissions: analyticsPermissions
   }
 ]
 
