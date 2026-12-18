@@ -1,4 +1,14 @@
 [{
+	"_id": "0030eaf9-9efc-416f-a824-261c550b2c68",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดและชื่อพันธุ์ของพืชให้เป็นพืชสงวน ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 ลงวันที่ 7 ตุลาคม 2546 (ราชกิจจานุเบกษา เล่ม 120 ตอนพิเศษ 121 ง, 17 ต.ค. 2546)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2019/11/%E0%B8%9E%E0%B8%B7%E0%B8%8A%E0%B8%AA%E0%B8%87%E0%B8%A7%E0%B8%99.pdf",
+	"ruleVersionId": "e085b98d-e58d-41cd-ae49-9ab586874199",
+	"kind": "external",
+	"sourceCode": "REF-21",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "01ade60f-b7c4-4b4c-b44a-3df1ffcf84a0",
 	"lawName": "รายชื่อเมล็ดพันธุ์ควบคุม ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 (กรมวิชาการเกษตร, 34 รายการ)",
 	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2024/04/PP-CrS-name-04.2024-ver4-add-in-Amended-table.pdf",
@@ -49,6 +59,15 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
+	"_id": "159865ff-a36a-4c04-a74e-f8dc580d30ec",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 29 มาตรา 30 และมาตรา 62",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"code": "REF-20",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "2248cd34-937f-46aa-ac35-bc36b51df4b3",
 	"lawName": "พระราชบัญญัติมาตรฐานสินค้าเกษตร พ.ศ. 2551 มาตรา 20 และมาตรา 27",
 	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
@@ -65,6 +84,16 @@
 	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
 	"kind": "law",
 	"sourceCode": "REF-1",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "2571ffa4-4199-4e36-8e0d-f7480547aeba",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 29 มาตรา 30 และมาตรา 62",
+	"ruleVersionId": "e085b98d-e58d-41cd-ae49-9ab586874199",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-20",
 	"sortOrder": 0,
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
@@ -569,6 +598,15 @@
 	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
 	"kind": "law",
 	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "ec2b9964-9f3b-4f70-ad32-2b4f5e1ae3e3",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดและชื่อพันธุ์ของพืชให้เป็นพืชสงวน ตามพระราชบัญญัติพันธุ์พืช พ.ศ. 2518 ลงวันที่ 7 ตุลาคม 2546 (ราชกิจจานุเบกษา เล่ม 120 ตอนพิเศษ 121 ง, 17 ต.ค. 2546)",
+	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2019/11/%E0%B8%9E%E0%B8%B7%E0%B8%8A%E0%B8%AA%E0%B8%87%E0%B8%A7%E0%B8%99.pdf",
+	"code": "REF-21",
+	"kind": "external",
 	"sortOrder": 0,
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },

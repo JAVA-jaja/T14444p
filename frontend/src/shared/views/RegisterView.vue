@@ -3,9 +3,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Eye, EyeOff, Leaf, LoaderCircle } from 'lucide-vue-next'
 import { PLATFORM_NAME, PLATFORM_SUB } from '@/shared/config/platform'
-import { registerLocalAccount, ROLE_OPTIONS } from '@/subsystems/users/service'
+import { registerAccount, ROLE_OPTIONS } from '@/subsystems/users/service'
 import { signIn } from '@/shared/auth/session'
-import { USE_MOCK } from '@/shared/services/http'
 
 const router = useRouter()
 const name = ref('')
@@ -40,15 +39,11 @@ async function submit () {
     error.value = 'รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน'
     return
   }
-  if (!USE_MOCK) {
-    error.value = 'ระบบสมัครบัญชียังไม่เชื่อมต่อบริการ backend กรุณาติดต่อผู้ดูแลระบบ'
-    return
-  }
 
   loading.value = true
   try {
-    const account = registerLocalAccount({ name: name.value, email: normalizedEmail, password: password.value, role: role.value })
-    await signIn({ username: account.email, password: account.password, remember: true })
+    await registerAccount({ name: name.value, email: normalizedEmail, password: password.value, role: role.value })
+    await signIn({ username: normalizedEmail, password: password.value, remember: true })
     success.value = 'สมัครบัญชีสำเร็จ กำลังเข้าสู่ระบบ'
     await new Promise(resolve => setTimeout(resolve, 700))
     router.replace({ name: 'users.profile' })

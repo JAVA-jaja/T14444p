@@ -3,7 +3,9 @@
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>3.4.1</version><relativePath/></parent>
   <groupId>th.ac.ipm</groupId><artifactId>plant-rights-auth</artifactId><version>1.0.0</version><name>plant-rights-auth</name>
-  <properties><java.version>17</java.version></properties>
+  <properties><!-- Thai test names in the mvn test output --><argLine>-Dfile.encoding=UTF-8</argLine>
+    <java.version>17</java.version>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>
