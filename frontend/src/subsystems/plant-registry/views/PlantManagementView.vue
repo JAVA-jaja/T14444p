@@ -154,7 +154,7 @@ onMounted(loadPlants)
     ]"
   >
     <template #actions>
-      <BaseButton v-if="can('plant.manage')" icon="plus" @click="openCreateModal">
+      <BaseButton v-if="can('plant-registry.manage')" icon="plus" @click="openCreateModal">
         เพิ่มพันธุ์พืชใหม่
       </BaseButton>
     </template>
@@ -268,7 +268,7 @@ onMounted(loadPlants)
                   ดู
                 </BaseButton>
                 <BaseButton
-                  v-if="can('plant.manage')"
+                  v-if="can('plant-registry.manage')"
                   variant="outline"
                   size="sm"
                   icon="pencil"
@@ -277,7 +277,7 @@ onMounted(loadPlants)
                   แก้ไข
                 </BaseButton>
                 <BaseButton
-                  v-if="can('plant.manage')"
+                  v-if="can('plant-registry.manage')"
                   variant="outline"
                   size="sm"
                   icon="history"

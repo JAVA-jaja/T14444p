@@ -12,24 +12,28 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import th.ac.ipm.auth.platform.CurrentUser;
 import th.ac.ipm.auth.platform.master.UserAccount;
+import th.ac.ipm.auth.service.AuthService;
+import th.ac.ipm.auth.service.TokenSessionStore;
 import th.ac.ipm.auth.users.UserAdminService.AccountInput;
 import th.ac.ipm.auth.users.UserAdminService.ProfileInput;
 
 class UserManagementTest {
+    private static final CurrentUser ADMIN = new CurrentUser("U-0100", "admin", CurrentUser.ADMIN);
     private MongoTemplate mongo;
     private UserAdminService service;
 
     @BeforeEach
     void setUp() {
         mongo = mock(MongoTemplate.class);
-        service = new UserAdminService(mongo);
+        service = new UserAdminService(mongo, mock(TokenSessionStore.class), mock(AuthService.class));
     }
 
     @Test
     @DisplayName("TC-01 สร้างบัญชีและปรับรูปแบบอีเมล")
     void createsAccountWithNormalizedEmail() {
-        UserAccount result = service.create(new AccountInput("  สมใจ  ", "USER@EXAMPLE.ORG", "0812345678", "เชียงใหม่", "Farmer"), "admin");
+        UserAccount result = service.create(new AccountInput("  สมใจ  ", "USER@EXAMPLE.ORG", "0812345678", "เชียงใหม่", "Farmer", null), "admin");
 
         assertEquals("สมใจ", result.name);
         assertEquals("user@example.org", result.email);
@@ -44,7 +48,7 @@ class UserManagementTest {
         when(mongo.exists(any(Query.class), eq(UserAccount.class))).thenReturn(true);
 
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
-                () -> service.create(new AccountInput("สมใจ", "user@example.org", "", "", "Farmer"), "admin"));
+                () -> service.create(new AccountInput("สมใจ", "user@example.org", "", "", "Farmer", null), "admin"));
 
         assertEquals(HttpStatus.CONFLICT, error.getStatusCode());
         verify(mongo, never()).insert(any(UserAccount.class));
@@ -57,7 +61,7 @@ class UserManagementTest {
         when(mongo.findById("U-0001", UserAccount.class, "user_accounts")).thenReturn(existing);
         when(mongo.find(any(Query.class), eq(UserAccount.class), eq("user_accounts"))).thenReturn(List.of());
 
-        UserAccount result = service.update("U-0001", new AccountInput("ชื่อใหม่", "new@example.org", "0899999999", "ลำพูน", "Farmer"), "admin");
+        UserAccount result = service.update("U-0001", new AccountInput("ชื่อใหม่", "new@example.org", "0899999999", "ลำพูน", "Farmer", null), ADMIN);
 
         assertSame(existing, result);
         assertEquals("ชื่อใหม่", result.name);
@@ -70,9 +74,9 @@ class UserManagementTest {
     @DisplayName("TC-04 แก้ไขข้อมูลติดต่อในโปรไฟล์")
     void updatesProfileContactDetails() {
         UserAccount existing = account();
-        when(mongo.findOne(any(Query.class), eq(UserAccount.class), eq("user_accounts"))).thenReturn(existing);
+        when(mongo.findById("U-0001", UserAccount.class, "user_accounts")).thenReturn(existing);
 
-        UserAccount result = service.updateProfile("สมใจ", new ProfileInput("สมใจ", "USER@EXAMPLE.ORG", "0899999999", "ลำพูน"));
+        UserAccount result = service.updateProfile("U-0001", new ProfileInput("สมใจ", "USER@EXAMPLE.ORG", "0899999999", "ลำพูน"));
 
         assertEquals("user@example.org", result.email);
         assertEquals("0899999999", result.phone);
@@ -83,10 +87,10 @@ class UserManagementTest {
     @Test
     @DisplayName("TC-05 ปฏิเสธการแก้โปรไฟล์เมื่ออีเมลไม่ถูกต้อง")
     void rejectsInvalidProfileEmail() {
-        when(mongo.findOne(any(Query.class), eq(UserAccount.class), eq("user_accounts"))).thenReturn(account());
+        when(mongo.findById("U-0001", UserAccount.class, "user_accounts")).thenReturn(account());
 
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
-                () -> service.updateProfile("สมใจ", new ProfileInput("สมใจ", "invalid", "", "")));
+                () -> service.updateProfile("U-0001", new ProfileInput("สมใจ", "invalid", "", "")));
 
         assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
         verify(mongo, never()).save(any(UserAccount.class));
@@ -117,7 +121,7 @@ class UserManagementTest {
     @DisplayName("TC-07 ไม่พบข้อมูลบัญชีที่ต้องการแก้ไข")
     void reportsMissingAccountOnUpdate() {
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
-                () -> service.update("U-9999", new AccountInput("สมใจ", "user@example.org", "", "", "Farmer"), "admin"));
+                () -> service.update("U-9999", new AccountInput("สมใจ", "user@example.org", "", "", "Farmer", null), ADMIN));
 
         assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
         verify(mongo, never()).save(any(UserAccount.class));
@@ -127,7 +131,7 @@ class UserManagementTest {
     @DisplayName("TC-08 ไม่พบโปรไฟล์ที่ต้องการแก้ไข")
     void reportsMissingProfile() {
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
-                () -> service.updateProfile("ไม่พบ", new ProfileInput("สมใจ", "user@example.org", "", "")));
+                () -> service.updateProfile("U-9999", new ProfileInput("สมใจ", "user@example.org", "", "")));
 
         assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
         verify(mongo, never()).save(any(UserAccount.class));

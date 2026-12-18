@@ -19,12 +19,12 @@
 | หน้าเว็บของระบบ | `frontend/src/subsystems/plant-activity/` — **README ของระบบ: วิธีรัน, Use Case ↔ หน้าเว็บ, API, การทดสอบ** |
 | backend ของระบบ | `backend/src/main/java/th/ac/ipm/auth/plantcheck/` (มี README) |
 | ตารางกลางและการใส่ข้อมูลเริ่มต้น | `backend/src/main/java/th/ac/ipm/auth/platform/` · ข้อมูลจริงสำหรับฐานข้อมูลใหม่ `backend/src/main/resources/seed-data/plant-check/` |
-| ทดสอบ | `backend/src/test/java/` (`mvn test`) · `frontend/tests/` (`npm run test:unit`) |
+| ทดสอบ | `backend/unit test/` (unit test ครบทุก use case ของ 2 ระบบ) · `backend/src/test/java/` (`mvn test`) · เทสของระบบยื่นคำขอและตรวจคำขอต้องมี MongoDB ถ้าตั้งรหัสไว้ ให้ตั้ง `TEST_MONGODB_URI` ก่อน · `frontend/tests/` (`npm run test:unit`) |
 
 **รันเร็ว (PowerShell, จากโฟลเดอร์บนสุด):** `docker compose -f backend/compose.yaml up -d` →
 ใน `backend`: `$env:MONGODB_URI = "mongodb://T14DB:T14MongoDB@localhost:27017/plant_rights_v2?authSource=admin"; mvn spring-boot:run` →
 ใน `frontend`: `Copy-Item .env.plant-check.example .env.local; npm install; npm run dev` → เปิด `http://localhost:5173/plant`
-เข้าสู่ระบบด้วย `farmer` หรือ `admin` (รหัสผ่านใดก็ได้) · รายละเอียดอยู่ใน README ของระบบ
+เข้าสู่ระบบด้วยบัญชีทดสอบในหัวข้อ “บัญชีทดสอบ” ด้านล่าง (แสดงในหน้าเข้าสู่ระบบด้วย) · รายละเอียดอยู่ใน README ของระบบ
 
 ส่วนที่เหลือของไฟล์นี้อธิบายแพลตฟอร์มกลางของทีม (โครงหน้า, การเข้าสู่ระบบ, ดีไซน์กลาง)
 
@@ -79,27 +79,29 @@ VITE_DEMO_LOGIN=true
 
 ### 2. Backend
 
-ตั้งค่า `AUTH_USERNAME` และ `AUTH_PASSWORD` (บัญชีสำหรับทดสอบ) จากนั้น `cd backend` แล้วรัน `mvn spring-boot:run`
+`cd backend` แล้วรัน `mvn spring-boot:run` ได้เลย ไม่ต้องตั้งบัญชีเอง: backend มีบัญชีทดสอบ 4 บทบาทให้ (ดู “บัญชีทดสอบ”)
 
-ตัวอย่างบน Windows PowerShell:
+ตัวอย่างบน Windows PowerShell (เปิดที่พอร์ต 8090 แทน 8080):
 
 ```powershell
 cd backend
-$env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทดสอบ>"; mvn spring-boot:run
+$env:PORT="8090"; mvn spring-boot:run
 ```
 
 | ตัวแปร | ค่าเริ่มต้น | ความหมาย |
 |---|---|---|
-| `AUTH_USERNAME`, `AUTH_PASSWORD` | – (ไม่ตั้ง = login ไม่ได้, ตอบ 503) | บัญชีสำหรับเข้าสู่ระบบ |
+| `AUTH_TEST_ACCOUNTS_ENABLED` | `true` | `false` ปิดบัญชีทดสอบ 4 บทบาท (ต้องปิดในระบบจริง) |
+| `AUTH_USERNAME`, `AUTH_PASSWORD` | `admin` / `adminT14` | บัญชีสำรองอีก 1 บัญชี เข้าสู่ระบบเป็น Admin |
 | `PORT` | `8080` | port ของ backend |
-| `FRONTEND_ORIGIN` | `http://localhost:5173` | ที่อยู่ frontend ที่อนุญาต (CORS) ต้องตรงกับ port ที่ Vite เปิดจริง |
+| `FRONTEND_ORIGIN` | `http://localhost:5173` | ที่อยู่ frontend ที่อนุญาต (CORS) ใช้เมื่อหน้าเว็บเรียก backend ตรง ๆ · ถ้าเรียกผ่าน proxy ของ Vite (`VITE_API_BASE_URL=/api`) ไม่ต้องตั้ง |
 | `MONGODB_URI` | ดู `application.properties` | ที่อยู่ MongoDB |
 
 ### 3. MongoDB
 
-ในโฟลเดอร์ `backend` คัดลอก `.env.example` เป็น `.env` แล้วเปลี่ยนรหัสผ่าน จากนั้นรัน `docker compose up -d`
+ในโฟลเดอร์ `backend` รัน `docker compose up -d` (ใช้บัญชีตั้งต้น `T14DB` ซึ่งตรงกับ `application.properties`) · ถ้าจะเปลี่ยนรหัสผ่าน ให้คัดลอก `.env.example` เป็น `.env` ก่อนเปิดครั้งแรก แล้วตั้ง `MONGODB_URI` ให้ตรงกัน
 ฐานข้อมูลจะเก็บข้อมูลไว้ใน Docker volume ชื่อ `mongodb_data` และ Spring Boot เชื่อมต่อผ่าน `MONGODB_URI`
-(ค่าเริ่มต้นสำหรับ local development ตั้งไว้ใน `application.properties`) · ตอนนี้การเข้าสู่ระบบยังไม่ได้ใช้ฐานข้อมูล
+(ค่าเริ่มต้นสำหรับ local development ตั้งไว้ใน `application.properties`) · บัญชีผู้ใช้เก็บใน `user_accounts` และการเข้าสู่ระบบเก็บใน `auth_sessions` ·
+ฐานข้อมูลที่ยังว่างจะได้ข้อมูลเริ่มต้นของทีมอัตโนมัติ (ดู `backend/src/main/resources/seed-data/README.md`)
 
 ## ตั้งค่า frontend (`frontend/.env.local`, ดู `frontend/.env.example`)
 
@@ -108,9 +110,26 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 | `VITE_DEMO_LOGIN` | `false` | `false` เข้าสู่ระบบผ่าน backend จริง · `true` ผู้ใช้สาธิต ไม่ต้องมี backend |
 | `VITE_API_URL` | `http://localhost:8080` | ที่อยู่ backend (ระบบเติม `/api` ให้) |
 | `VITE_USE_MOCK` | `true` | ข้อมูลของระบบย่อย: `true` ใช้ข้อมูลสาธิต · `false` เรียก API จริง |
+| `VITE_PLANT_REGISTRY_USE_MOCK` | ตาม `VITE_USE_MOCK` | `false` พืช/พันธุ์ที่ระบบต่าง ๆ ใช้ อ่านจาก backend |
 | `VITE_USERS_USE_MOCK` | ตาม `VITE_USE_MOCK` | `false` เรียก backend ของหน้าจัดการผู้ใช้/สิทธิ์/ประวัติ · ต้องตั้ง `VITE_API_BASE_URL=/api` เพื่อผ่าน Vite proxy |
 
 ## การเข้าสู่ระบบ
+
+### บัญชีทดสอบ
+
+ใช้ได้เมื่อรัน backend ในเครื่อง (`AUTH_TEST_ACCOUNTS_ENABLED=true` เป็นค่าตั้งต้น) และแสดงในหน้าเข้าสู่ระบบด้วย:
+
+| บทบาท | ชื่อผู้ใช้ | รหัสผ่าน |
+|---|---|---|
+| ผู้ดูแลระบบ (Admin) | `admin@t14.test` | `AdminT14!2026` |
+| ผู้ตรวจสอบข้อมูล (Verifier) | `verifier@t14.test` | `VerifierT14!2026` |
+| เกษตรกร (Farmer) | `farmer@t14.test` | `FarmerT14!2026` |
+| บุคคลทั่วไป (Public) | `public@t14.test` | `PublicT14!2026` |
+
+ถ้าผู้ใช้เปลี่ยนรหัสผ่านในหน้าโปรไฟล์ รหัสผ่านใหม่จะใช้แทนรหัสผ่านในตาราง · บัญชีที่ถูกระงับเข้าสู่ระบบไม่ได้ ·
+บัญชีและรหัสผ่านเหล่านี้ใช้ทดสอบในเครื่องเท่านั้น ห้ามใช้ในระบบจริง
+
+### ขั้นตอน
 
 1. หน้า `/login` ส่ง `POST /api/auth/login` พร้อม `{ username, password, remember }`
 2. backend ตอบ `{ token, tokenType, message }` · frontend เก็บ token ที่ `sessionStorage 'plant-rights-token'`
@@ -118,7 +137,7 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 4. ทุก API หลังจากนั้นส่ง `Authorization: Bearer <token>` · ถ้า backend ตอบ 401 จะออกจากระบบอัตโนมัติ
 
 **Role:** Admin (ผู้ดูแลระบบ) · Verifier (ผู้ตรวจสอบข้อมูล) · Farmer (เกษตรกร) · Public (บุคคลทั่วไป)
-การเข้าสู่ระบบด้วยรหัสผ่านเดิมยังใช้ role เริ่มต้น `Public`; Google OAuth จะใช้ role จากบัญชีที่ผูกกับอีเมลนั้น หรือ `Public` สำหรับบัญชีใหม่
+backend ตรวจบทบาทจาก token ที่ออกตอนเข้าสู่ระบบทุกครั้ง (เก็บใน `auth_sessions` อายุ 12 ชั่วโมง หรือ 7 วันเมื่อเลือกจดจำ) ไม่เชื่อบทบาทที่หน้าเว็บส่งมา; Google OAuth จะใช้ role จากบัญชีที่ผูกกับอีเมลนั้น หรือ `Public` สำหรับบัญชีใหม่
 
 ### Google OAuth (Spring Boot)
 
@@ -143,10 +162,11 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 |---|---|
 | `Failed to resolve import "vue-router"` | รัน `npm install` ในโฟลเดอร์ `frontend` |
 | "ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง" | backend ยังไม่เปิด, port ไม่ตรง หรือ CORS ไม่ตรง — ตรวจ `VITE_API_URL` และ `FRONTEND_ORIGIN` |
-| "ระบบยืนยันตัวตนยังไม่ได้ตั้งค่า…" | ยังไม่ได้ตั้ง `AUTH_USERNAME` / `AUTH_PASSWORD` ตอนรัน backend |
+| "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" | ใช้ชื่อผู้ใช้แบบอีเมล เช่น `farmer@t14.test` และรหัสผ่านจาก “บัญชีทดสอบ” · ถ้าเคยเปลี่ยนรหัสผ่านในหน้าโปรไฟล์ ให้ใช้รหัสผ่านใหม่ |
 | port 8080 ถูกโปรแกรมอื่นใช้ | รัน backend ด้วย `PORT=8081` และตั้ง `VITE_API_URL=http://localhost:8081` ใน `frontend/.env.local` |
 | Vite เปิดที่ 5174 แทน 5173 | มี frontend อื่นเปิดค้างอยู่ — ปิดตัวเดิม หรือแก้ `FRONTEND_ORIGIN` ให้ตรง |
-| login ได้แต่เข้าหน้าระบบย่อยไม่ได้ (403) | ยังเป็น `Public` เพราะ backend ยังไม่ส่ง role — ทดสอบด้วยผู้ใช้สาธิตไปก่อน |
+| login ได้แต่เข้าหน้าระบบย่อยไม่ได้ (403) | บัญชีนั้นไม่มีสิทธิ์ใช้หน้านี้ — เข้าด้วยบัญชีทดสอบของบทบาทที่ต้องการ |
+| เข้าสู่ระบบแล้วเด้งกลับหน้า login | ใช้ login สาธิตกับ backend จริง — ตั้ง `VITE_DEMO_LOGIN=false` และ `VITE_USE_MOCK=false` |
 
 ## ประวัติการเปลี่ยนแปลง
 
@@ -155,4 +175,4 @@ $env:AUTH_USERNAME="admin"; $env:AUTH_PASSWORD="<รหัสผ่านทด�
 
 > ค่าบัญชี MongoDB เริ่มต้นมีไว้เพื่อพัฒนาในเครื่องเท่านั้น ห้ามใช้ค่าเหล่านี้ในระบบจริง ควรกำหนด `MONGO_ROOT_USERNAME`, `MONGO_ROOT_PASSWORD` และ `MONGODB_URI` ให้ตรงกันผ่าน environment ที่ปลอดภัย
 >
-> จุดเชื่อมต่อยืนยันตัวตนใน backend เป็นโครงเริ่มต้นและออก token ชั่วคราวเมื่อกำหนดบัญชีผ่าน environment variables แล้ว ควรเปลี่ยนเป็น identity store และ signed session token ก่อนนำขึ้นใช้งานจริง
+> ก่อนนำขึ้นใช้งานจริง ต้องปิดบัญชีทดสอบ (`AUTH_TEST_ACCOUNTS_ENABLED=false`) และตั้ง `AUTH_USERNAME` / `AUTH_PASSWORD` ใหม่หรือเลิกใช้บัญชีสำรองนี้

@@ -44,6 +44,15 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
 },
 {
+	"_id": "0e07a7af-68e3-4ea6-b09d-7cc38c3b32bb",
+	"conditionNote": "ใช้เฉพาะการส่งออกส่วนอื่นที่ไม่ใช่ผล เพื่อทดลองหรือวิจัยทางวิชาการ (มาตรา 30) ส่งออกผลทุเรียนไม่ต้องใช้",
+	"isMandatory": true,
+	"ruleVersionId": "e085b98d-e58d-41cd-ae49-9ab586874199",
+	"documentId": "5040344b-35e2-4a6c-86d1-8e9dc2a68d06",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
 	"_id": "1ab14138-a599-4753-8d04-f0462af4db7f",
 	"conditionNote": "",
 	"isMandatory": true,

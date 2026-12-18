@@ -18,6 +18,15 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
 },
 {
+	"_id": "095deec1-cc2f-46d6-97ef-f8e38cd8b3a0",
+	"activityType": "export",
+	"jurisdictionType": "TH",
+	"ruleVersionId": "e085b98d-e58d-41cd-ae49-9ab586874199",
+	"plantId": "PLT-000502",
+	"rowNo": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
+},
+{
 	"_id": "0b92152e-92b1-4c32-b50d-9a0a7b39d345",
 	"activityType": "export",
 	"jurisdictionType": "DEST",

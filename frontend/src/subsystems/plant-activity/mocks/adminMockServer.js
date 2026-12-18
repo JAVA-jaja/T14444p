@@ -6,7 +6,7 @@
      references, effective date). A published version can never be changed.
    - To change a requirement, the Admin creates ONE draft (a copy of the latest version) and edits the draft.
    - Checking uses the latest published version whose effective date has arrived. Data resets on reload. */
-import { db, clone, today, MockError, respond, effectiveVersion } from './mockServer'
+import { db, clone, today, MockError, respond, effectiveVersion, currentVersion, hasEnded } from './mockServer'
 import { currentUserName } from '@/shared/auth/session'
 import { PLANT_REGISTRY, VARIETY_REGISTRY } from '@/shared/mocks/plantRegistry'
 import { COUNTRIES } from '@/shared/mocks/countries'
@@ -31,17 +31,19 @@ function mustDraft (r) {
   return d
 }
 
-/** State of one version: draft | reviewed | in_use | scheduled | superseded */
+/** State of one version: draft | reviewed | in_use | scheduled | ended | superseded */
 function versionState (r, v, on = today()) {
   if (v.status === 'draft') return 'draft'
   if (v.status === 'reviewed') return 'reviewed'
   if (v.effectiveFrom > on) return 'scheduled'
-  return effectiveVersion(r, on)?.no === v.no ? 'in_use' : 'superseded'
+  if (currentVersion(r, on)?.no !== v.no) return 'superseded'
+  return hasEnded(v, on) ? 'ended' : 'in_use'
 }
-/** State of a requirement: active (used for checking) | scheduled (published, not yet effective) | unpublished */
+/** State of a requirement: active (used for checking) | scheduled (published, not yet effective) | ended | unpublished */
 function requirementState (r) {
   if (effectiveVersion(r)) return 'active'
-  return published(r).length ? 'scheduled' : 'unpublished'
+  if (published(r).some(v => v.effectiveFrom > today())) return 'scheduled'
+  return published(r).length ? 'ended' : 'unpublished'
 }
 
 /** Row of the requirement list / dashboard. Shows the version an Admin works on (draft if any, else latest). */
@@ -73,7 +75,7 @@ export const summary = () => respond(() => {
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 5)
   return {
     total: rows.length,
-    counts: { active: count('active'), scheduled: count('scheduled'), unpublished: count('unpublished'), withDraft: rows.filter(x => x.draftNo).length },
+    counts: { active: count('active'), scheduled: count('scheduled'), ended: count('ended'), unpublished: count('unpublished'), withDraft: rows.filter(x => x.draftNo).length },
     missing: rows.filter(x => !x.documentCount || !x.referenceCount),
     latestPublished,
     lawChanged: []
@@ -113,7 +115,7 @@ export const createDraft = id => respond(() => {
   const r = mustGet(id)
   if (draftOf(r)) throw new MockError(`มีร่างฉบับที่ ${draftOf(r).no} อยู่แล้ว`, 409)
   const base = latestOf(r)
-  r.versions.push({ ...clone(base), no: base.no + 1, status: 'draft', createdAt: nowISO(), createdBy: currentUserName(), publishedAt: null, publishedBy: null, note: '' })
+  r.versions.push({ ...clone(base), no: base.no + 1, status: 'draft', createdAt: nowISO(), createdBy: currentUserName(), publishedAt: null, publishedBy: null, note: '', endsOn: null, endNote: null, endedAt: null, endedBy: null })
   return detail(r)
 }, W)
 
@@ -208,6 +210,21 @@ export const publishDraft = id => respond(() => {
   const { errors } = publishCheck(d)
   if (errors.length) throw new MockError(`ยังเผยแพร่ไม่ได้: ${errors.join(', ')}`, 400)
   Object.assign(d, { status: 'published', publishedAt: nowISO(), publishedBy: currentUserName() })
+  return detail(r)
+}, W)
+
+/** U12: last day of use of the current version (endsOn '' = take the end date away). Same rules as the backend. */
+export const setEnd = (id, { endsOn, note } = {}) => respond(() => {
+  const r = mustGet(id); const v = currentVersion(r)
+  if (!v) throw new MockError('ข้อกำหนดนี้ยังไม่มีฉบับที่ใช้ตรวจสอบ จึงกำหนดวันสิ้นสุดไม่ได้', 409)
+  if (!endsOn) {
+    if (!v.endsOn) throw new MockError('ฉบับนี้ไม่มีวันสิ้นสุดให้ยกเลิก', 409)
+    Object.assign(v, { endsOn: null, endNote: null, endedAt: null, endedBy: null })
+    return detail(r)
+  }
+  if (endsOn < v.effectiveFrom) throw new MockError('วันสิ้นสุดต้องไม่ก่อนวันที่มีผลบังคับใช้', 400)
+  if (!note?.trim()) throw new MockError('กรุณาระบุเหตุผลที่สิ้นสุดการใช้', 400)
+  Object.assign(v, { endsOn, endNote: note.trim(), endedAt: nowISO(), endedBy: currentUserName() })
   return detail(r)
 }, W)
 

@@ -8,7 +8,8 @@ import { fmtDT, nowISO } from '@/shared/utils/format'
 defineProps({
   system: { type: String, required: true },
   title: { type: String, required: true },
-  note: { type: String, default: '' }
+  note: { type: String, default: '' },
+  demo: { type: Boolean, default: USE_MOCK } // a subsystem with its own switch passes it here
 })
 </script>
 
@@ -17,7 +18,7 @@ defineProps({
     <header class="print-only print-head">
       <div><b>{{ PLATFORM_NAME }}</b> · {{ system }}</div>
       <h1>{{ title }}</h1>
-      <div class="cap">พิมพ์เมื่อ {{ fmtDT(nowISO()) }}<template v-if="USE_MOCK"> · ข้อมูลสาธิต ไม่ใช่ข้อมูลจริง</template></div>
+      <div class="cap">พิมพ์เมื่อ {{ fmtDT(nowISO()) }}<template v-if="demo"> · ข้อมูลสาธิต ไม่ใช่ข้อมูลจริง</template></div>
     </header>
     <slot />
     <footer v-if="note" class="print-only print-foot cap">{{ note }}</footer>

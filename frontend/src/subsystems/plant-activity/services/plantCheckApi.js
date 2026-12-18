@@ -12,7 +12,7 @@ import * as adminMock from '@/subsystems/plant-activity/mocks/adminMockServer'
 const flag = import.meta.env.VITE_PLANT_CHECK_USE_MOCK
 export const PLANT_CHECK_USE_MOCK = flag === undefined || flag === '' ? USE_MOCK : String(flag) !== 'false'
 
-/* Who the user is: the shared http client adds the TEMPORARY X-User-Name / X-User-Role headers (see http.js). */
+/* Who the user is: the backend reads it from the token the shared http client sends (see http.js). */
 
 const pick = (mockFn, realFn) => (...args) => (PLANT_CHECK_USE_MOCK ? mockFn(...args) : realFn(...args))
 const q = o => new URLSearchParams(o).toString()
@@ -52,6 +52,8 @@ export const plantAdminApi = {
   listDrafts: pick(adminMock.listDrafts, () => http.get('/plant-check/requirements/drafts')),
   reviewDraft: pick(adminMock.reviewDraft, id => http.post(`${R(id)}/versions/draft/review`)),
   publishDraft: pick(adminMock.publishDraft, id => http.post(`${R(id)}/versions/draft/publish`)),
+  /** U12: last day of use of the current version: { endsOn, note } (endsOn '' = take the end date away) */
+  setEnd: pick(adminMock.setEnd, (id, data) => http.put(`${R(id)}/end`, data)),
   /** A cited law changed after publishing (lawAlerts): the Admin confirms the version in use is not affected */
   confirmLawChangesReviewed: pick(adminMock.confirmLawChangesReviewed, id => http.post(`${R(id)}/law-alerts/reviewed`)),
   /** U11: legal reference list (law from ระบบคลังกฎหมายและมาตรฐาน by lawId, or external title + link) */

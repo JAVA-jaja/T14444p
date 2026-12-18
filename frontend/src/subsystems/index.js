@@ -1,3 +1,8 @@
+/* Registry of the subsystems built in this app — the ONLY file the shell reads to know them.
+   To add a subsystem: create src/subsystems/<name>/ (routes.js, navigation.js, permissions.js)
+   and add one entry below. See frontend/README.md → "เพิ่มระบบย่อยของทีม".
+   Key = index in src/shared/config/platform.js (SUBSYSTEMS). With no entry, the shell still runs
+   and shows the platform home page. */
 import { registerPermissions } from '@/shared/auth/permissions'
 import { APPLICATION_SUBSYSTEM } from './application/constants/applicationMeta'
 import * as applicationRoutes from './application/routes'
@@ -19,6 +24,10 @@ import * as registryPermissions from './plant-registry/permissions'
 import * as analyticsRoutes from './analytics/routes'
 import * as analyticsNav from './analytics/navigation'
 import * as analyticsPermissions from './analytics/permissions'
+
+import * as lawRoutes from './law-repository/routes'
+import * as lawNav from './law-repository/navigation'
+import * as lawPermissions from './law-repository/permissions'
 
 import * as inspectionRoutes from './inspection/routes'
 import * as inspectionNav from './inspection/navigation'
@@ -45,6 +54,11 @@ const MODULES = [
     index: activityRoutes.PLANT_SUBSYSTEM, home: 'plant.home', ui: 'roomy',
     routes: activityRoutes.plantRoutes, nav: activityNav.NAV,
     parentRoute: activityNav.PARENT_ROUTE, permissions: activityPermissions
+  },
+  {
+    index: lawRoutes.LAW_SUBSYSTEM, home: 'home', ui: 'roomy',
+    routes: [...lawRoutes.lawRoutes, ...lawRoutes.lawLegacyRedirects],
+    nav: lawNav.NAV, parentRoute: lawNav.PARENT_ROUTE, permissions: lawPermissions
   },
   {
     index: usersRoutes.USER_MANAGEMENT_SUBSYSTEM, home: 'users.home',

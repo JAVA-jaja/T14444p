@@ -39,7 +39,7 @@ class InspectionUseCasesIntegrationTest {
 
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.data.mongodb.uri", () -> "mongodb://localhost:27017/plant_rights_test");
+        registry.add("spring.data.mongodb.uri", () -> System.getenv().getOrDefault("TEST_MONGODB_URI", "mongodb://localhost:27017/plant_rights_test"));
         registry.add("app.upload.dir", () -> tempUploadDir.toAbsolutePath().toString());
     }
 

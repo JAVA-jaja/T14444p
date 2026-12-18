@@ -9,7 +9,7 @@ import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import DemoDataNotice from '@/subsystems/plant-activity/components/PlantDataNotice.vue'
 import PrintLayout from '@/shared/ui/PrintLayout.vue'
 import CheckResultPanel from '@/subsystems/plant-activity/components/CheckResultPanel.vue'
-import { plantCheckApi } from '@/subsystems/plant-activity/services/plantCheckApi'
+import { plantCheckApi, PLANT_CHECK_USE_MOCK } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { DISCLAIMER } from '@/subsystems/plant-activity/config/lookups'
 import { fmtDT } from '@/shared/utils/format'
 
@@ -44,7 +44,7 @@ const doPrint = () => window.print()
     <BaseButton variant="outline" icon="history" :to="{ name: 'plant.history' }">ไปที่ประวัติการตรวจสอบ</BaseButton>
   </StateBlock>
   <StateBlock v-else-if="!record" kind="loading" title="กำลังโหลดผลการตรวจสอบ…" />
-  <PrintLayout v-else system="ระบบตรวจสอบข้อกำหนดตามพืชและกิจกรรม" :title="`ผลการตรวจสอบข้อกำหนด · รายการ ${record.id}`" :note="DISCLAIMER">
+  <PrintLayout :demo="PLANT_CHECK_USE_MOCK" v-else system="ระบบตรวจสอบข้อกำหนดตามพืชและกิจกรรม" :title="`ผลการตรวจสอบข้อกำหนด · รายการ ${record.id}`" :note="DISCLAIMER">
     <InfoBanner v-if="props.print" class="no-print" icon="info" title="หน้าสำหรับพิมพ์" message="กด “สั่งพิมพ์” แล้วเลือกเครื่องพิมพ์ หรือเลือก “บันทึกเป็น PDF” ในหน้าต่างพิมพ์ของเบราว์เซอร์" />
     <InfoBanner v-else class="no-print" tone="neu" icon="history" title="แสดงตามข้อมูล ณ วันที่เรียกดูผล" message="ผลนี้บันทึกพร้อมเวอร์ชันของข้อกำหนดที่ใช้ในขณะนั้น จะไม่เปลี่ยนแม้ข้อกำหนดถูกแก้ไขภายหลัง" />
     <CheckResultPanel :result="record.result" />

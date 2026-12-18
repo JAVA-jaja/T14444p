@@ -26,6 +26,7 @@ const STATS = [
   ['total', 'ข้อกำหนดทั้งหมด', 'list-checks', ''],
   ['active', 'ใช้ตรวจสอบอยู่', 'check-circle', 'b-ok'],
   ['scheduled', 'เผยแพร่แล้ว · รอวันมีผล', 'clock', 'b-olive'],
+  ['ended', 'สิ้นสุดการใช้แล้ว', 'x', 'b-err'],
   ['unpublished', 'ยังไม่เคยเผยแพร่', 'minus-circle', 'b-neu'],
   ['withDraft', 'มีร่างรอเผยแพร่', 'pencil', 'b-warn']
 ]

@@ -30,7 +30,9 @@ import th.ac.ipm.auth.platform.master.UserAccount;
 public class GoogleOidcUserService extends OidcUserService {
     private final MongoTemplate mongo;
 
-    public GoogleOidcUserService(MongoTemplate mongo) { this.mongo = mongo; }
+    private final TokenSessionStore sessions;
+
+    public GoogleOidcUserService(MongoTemplate mongo, TokenSessionStore sessions) { this.mongo = mongo; this.sessions = sessions; }
 
     @Override
     public OidcUser loadUser(OidcUserRequest request) throws OAuth2AuthenticationException {
@@ -63,6 +65,11 @@ public class GoogleOidcUserService extends OidcUserService {
         if (account.role == null || !Set.of(CurrentUser.ADMIN, CurrentUser.VERIFIER, CurrentUser.FARMER, CurrentUser.PUBLIC).contains(account.role)) {
             account.role = CurrentUser.PUBLIC;
         }
+        if (account.googleSubject == null && account.passwordHash != null) {
+            // first Google sign-in: the password may come from someone who registered this e-mail without owning it
+            account.passwordHash = null;
+            sessions.revokeUser(account.id);
+        }
         account.googleSubject = subject;
         account.email = normalizedEmail;
         if (account.name == null || account.name.isBlank()) account.name = google.getFullName();
@@ -72,6 +79,7 @@ public class GoogleOidcUserService extends OidcUserService {
         Set<GrantedAuthority> authorities = new LinkedHashSet<>(google.getAuthorities());
         authorities.add(new SimpleGrantedAuthority("APP_ROLE_" + account.role));
         Map<String, Object> attributes = new LinkedHashMap<>(google.getClaims());
+        attributes.put("app_id", account.id);
         attributes.put("app_name", account.name);
         attributes.put("app_role", account.role);
         attributes.put("app_email", account.email);
