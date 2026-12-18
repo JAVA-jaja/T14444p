@@ -8,12 +8,10 @@ import { PLATFORM_NAME, SUBSYSTEMS } from '@/shared/config/platform'
 import { useShell } from '@/shared/layout/useShell'
 
 const route = useRoute()
-const { registry, activeSubsystem, homeOf, homeLinkOf } = useShell()
+const { activeSubsystem } = useShell()
 const other = computed(() => (route.name === 'subsystem' ? SUBSYSTEMS[Number(route.params.index)] : null))
-/* Home icon → home of the subsystem on screen (or the default subsystem on platform pages). */
-const homeIndex = computed(() => (homeOf(activeSubsystem.value) ? activeSubsystem.value : registry.defaultIndex))
-const homeLink = computed(() => homeLinkOf(homeIndex.value))
-const homeLabel = computed(() => (SUBSYSTEMS[homeIndex.value] ? `หน้าหลักของ${SUBSYSTEMS[homeIndex.value].name}` : 'หน้าแรกของแพลตฟอร์ม'))
+const homeLink = { name: 'platform-home' }
+const homeLabel = 'หน้าแรกของแพลตฟอร์ม'
 </script>
 
 <template>
