@@ -17,6 +17,10 @@ import * as plantRoutes from './plant-activity/routes'
 import * as plantNav from './plant-activity/navigation'
 import * as plantPermissions from './plant-activity/permissions'
 
+import * as inspectionRoutes from './inspection/routes'
+import * as inspectionNav from './inspection/navigation'
+import * as inspectionPermissions from './inspection/permissions'
+
 const MODULES = [
   {
     index: APPLICATION_SUBSYSTEM,
@@ -25,6 +29,14 @@ const MODULES = [
     nav: applicationNav.NAV,
     parentRoute: applicationNav.PARENT_ROUTE,
     permissions: applicationPermissions
+  },
+  {
+    index: inspectionRoutes.INSPECTION_SUBSYSTEM,
+    home: 'inspection.queue',
+    routes: inspectionRoutes.routes,
+    nav: inspectionNav.NAV,
+    parentRoute: inspectionNav.PARENT_ROUTE,
+    permissions: inspectionPermissions
   },
   {
     index: plantRoutes.PLANT_SUBSYSTEM, home: 'plant.home', ui: 'roomy',
