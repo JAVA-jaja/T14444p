@@ -11,6 +11,9 @@ import * as usersPermissions from './users/permissions'
 import * as plantRoutes from './plant-activity/routes'
 import * as plantNav from './plant-activity/navigation'
 import * as plantPermissions from './plant-activity/permissions'
+import * as checklistRoutes from './checklist/routes'
+import * as checklistNav from './checklist/navigation'
+import * as checklistPermissions from './checklist/permissions'
 
 const MODULES = [
   {
@@ -25,6 +28,11 @@ const MODULES = [
     nav: usersNav.NAV,
     parentRoute: usersNav.PARENT_ROUTE,
     permissions: usersPermissions
+  },
+  {
+    index: checklistRoutes.CHECKLIST_SUBSYSTEM, home: 'checklist.home',
+    routes: checklistRoutes.routes, nav: checklistNav.NAV,
+    parentRoute: checklistNav.PARENT_ROUTE, permissions: checklistPermissions
   }
 ]
 
