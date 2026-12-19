@@ -12,7 +12,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 import th.ac.ipm.auth.checklist.ChecklistData.Checklist;
 import th.ac.ipm.auth.checklist.ChecklistData.ChecklistItem;
 import th.ac.ipm.auth.checklist.ChecklistData.Template;
@@ -133,6 +135,112 @@ class ChecklistDocumentsTest {
         Checklist result = service.removeFile("เกษตรกร", "list-1", "item-1");
         assertNull(result.items.get(0).fileId);
         assertEquals(0, result.progressPercent);
+        verify(files).delete("file-1");
+    }
+
+    @Test @DisplayName("TC-11 ไม่มีแม่แบบ")
+    void listsNoTemplates() {
+        when(mongo.find(any(Query.class), eq(Template.class))).thenReturn(List.of());
+        assertTrue(service.templates(false).isEmpty());
+    }
+
+    @Test @DisplayName("TC-12 ชื่อรายการในแม่แบบซ้ำ")
+    void rejectsDuplicateTemplateItems() {
+        ItemInput a = new ItemInput(null, "เอกสารหลัก", "", true, false, List.of(), 5);
+        ItemInput b = new ItemInput(null, " เอกสารหลัก ", "", false, false, List.of(), 5);
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> service.createTemplate(new TemplateInput(null, "แม่แบบ", "ขึ้นทะเบียน", List.of(a, b)), "admin"));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        verify(mongo, never()).insert(any(Template.class));
+    }
+
+    @Test @DisplayName("TC-13 ขนาดไฟล์เกินกำหนด")
+    void rejectsOversizedTemplateLimit() {
+        ItemInput row = new ItemInput(null, "เอกสารหลัก", "", true, true, List.of("pdf"), 21);
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> service.createTemplate(new TemplateInput(null, "แม่แบบ", "ขึ้นทะเบียน", List.of(row)), "admin"));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        verify(mongo, never()).insert(any(Template.class));
+    }
+
+    @Test @DisplayName("TC-14 ไม่พบแม่แบบที่เปลี่ยนสถานะ")
+    void reportsMissingTemplateOnStatusChange() {
+        ResponseStatusException error = assertThrows(ResponseStatusException.class, () -> service.setActive("missing", false));
+        assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
+        verify(mongo, never()).save(any(Template.class));
+    }
+
+    @Test @DisplayName("TC-15 ไม่พบรายการสำหรับไฟล์ตัวอย่าง")
+    void reportsMissingSampleItem() {
+        when(mongo.findById("template-1", Template.class)).thenReturn(template());
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> service.sample("template-1", "missing", pdf()));
+        assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
+        verifyNoInteractions(files);
+    }
+
+    @Test @DisplayName("TC-16 ไม่มีเช็กลิสต์")
+    void listsNoChecklists() {
+        when(mongo.find(any(Query.class), eq(Checklist.class))).thenReturn(List.of());
+        assertTrue(service.mine("เกษตรกร").isEmpty());
+    }
+
+    @Test @DisplayName("TC-17 แม่แบบปิดใช้งาน")
+    void rejectsInactiveTemplate() {
+        Template value = template(); value.active = false;
+        when(mongo.findById("template-1", Template.class)).thenReturn(value);
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> service.create("เกษตรกร", new ChecklistInput("template-1", "APP-1", null)));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        verify(mongo, never()).insert(any(Checklist.class));
+    }
+
+    @Test @DisplayName("TC-18 ไม่พบเช็กลิสต์")
+    void reportsMissingChecklist() {
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> service.get("เกษตรกร", "missing"));
+        assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
+    }
+
+    @Test @DisplayName("TC-19 ติ๊กก่อนแนบไฟล์บังคับ")
+    void rejectsCheckWithoutRequiredFile() {
+        when(mongo.findOne(any(Query.class), eq(Checklist.class))).thenReturn(checklist());
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> service.check("เกษตรกร", "list-1", "item-1", true));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        verify(mongo, never()).save(any(Checklist.class));
+    }
+
+    @Test @DisplayName("TC-20 ยกเลิกการติ๊ก")
+    void resetsReadinessWhenUnchecked() {
+        Checklist list = checklist(); list.items.get(0).checked = true;
+        when(mongo.findOne(any(Query.class), eq(Checklist.class))).thenReturn(list);
+        Checklist result = service.check("เกษตรกร", "list-1", "item-1", false);
+        assertFalse(result.items.get(0).checked);
+        assertEquals(0, result.progressPercent);
+        assertEquals("in-progress", result.status);
+    }
+
+    @Test @DisplayName("TC-21 เปลี่ยนไฟล์แนบ")
+    void replacesDocument() {
+        Checklist list = checklist(); list.items.get(0).fileId = "old-file";
+        when(mongo.findOne(any(Query.class), eq(Checklist.class))).thenReturn(list);
+        MockMultipartFile file = pdf();
+        when(files.store(same(file), anyList(), eq(5))).thenReturn("new-file");
+        Checklist result = service.upload("เกษตรกร", "list-1", "item-1", file);
+        assertEquals("new-file", result.items.get(0).fileId);
+        verify(files).delete("old-file");
+    }
+
+    @Test @DisplayName("TC-22 ลบไฟล์รายการที่ไม่บังคับ")
+    void removesOptionalDocument() {
+        Checklist list = checklist();
+        list.items.get(0).fileRequired = false;
+        list.items.get(0).fileId = "file-1"; list.items.get(0).checked = true;
+        when(mongo.findOne(any(Query.class), eq(Checklist.class))).thenReturn(list);
+        Checklist result = service.removeFile("เกษตรกร", "list-1", "item-1");
+        assertNull(result.items.get(0).fileId);
+        assertTrue(result.items.get(0).checked);
         verify(files).delete("file-1");
     }
 
