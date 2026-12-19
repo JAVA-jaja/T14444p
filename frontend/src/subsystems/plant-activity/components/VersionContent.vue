@@ -33,6 +33,7 @@ const edit = name => ({ name, query: { id: props.editFor } })
         <div><dt>ผลด้านการขออนุญาต</dt><dd><PermitBadge :value="version.permit" /></dd></div>
         <div><dt>เขตอำนาจ</dt><dd>{{ JURISDICTION[version.jurisdiction] }}</dd></div>
         <div><dt>วันที่มีผลบังคับใช้</dt><dd>{{ version.effectiveFrom ? fmtD(version.effectiveFrom) : 'ยังไม่ได้กำหนด' }}</dd></div>
+        <div v-if="version.endsOn"><dt>ใช้ถึงวันที่</dt><dd>{{ fmtD(version.endsOn) }} · {{ version.endNote }}<div class="cap t2">กำหนดเมื่อ {{ fmtDT(version.endedAt) }} · {{ version.endedBy }}</div></dd></div>
         <div><dt>แสดงสถานะพันธุ์จากทะเบียน</dt><dd>{{ version.checksVarietyStatus ? 'แสดง' : 'ไม่แสดง' }}</dd></div>
         <div><dt>หมายเหตุการเปลี่ยนแปลง</dt><dd>{{ version.note || '–' }}</dd></div>
         <div><dt>สร้างเมื่อ</dt><dd>{{ fmtDT(version.createdAt) }} · {{ version.createdBy }}</dd></div>

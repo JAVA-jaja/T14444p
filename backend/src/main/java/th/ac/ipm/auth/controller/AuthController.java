@@ -42,9 +42,12 @@ public class AuthController {
         if (authentication == null || !(authentication.getPrincipal() instanceof OidcUser user)) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "ไม่พบเซสชัน Google กรุณาเข้าสู่ระบบใหม่");
         }
+        String name = String.valueOf(user.getAttribute("app_name"));
+        String role = String.valueOf(user.getAttribute("app_role"));
         return Map.of(
-                "name", String.valueOf(user.getAttribute("app_name")),
+                "token", authService.issueGoogleToken(String.valueOf(user.getAttribute("app_id")), name, role),
+                "name", name,
                 "email", String.valueOf(user.getAttribute("app_email")),
-                "role", String.valueOf(user.getAttribute("app_role")));
+                "role", role);
     }
 }

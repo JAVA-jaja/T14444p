@@ -36,6 +36,8 @@ public class AdminService {
             this(title, jurisdiction, permit, checksVarietyStatus, conditions, effectiveFrom, note, null);
         }
     }
+    /** Last day of use and the reason; no date = take the end date away. */
+    public record EndInput(String endsOn, String note) { }
     public record ReferenceInput(String kind, String title, String lawId, String url, String section) {
         public ReferenceInput(String kind, String title, String lawId, String url) { this(kind, title, lawId, url, null); }
     }
@@ -105,7 +107,7 @@ public class AdminService {
         Map<String, LawReader.LawState> lawStates = laws.states();
         List<Map<String, Object>> rows = all.stream().map(r -> listRow(r, lawStates)).toList();
         Map<String, Object> counts = new LinkedHashMap<>();
-        for (String s : List.of("active", "scheduled", "unpublished")) counts.put(s, rows.stream().filter(x -> s.equals(x.get("state"))).count());
+        for (String s : List.of("active", "scheduled", "ended", "unpublished")) counts.put(s, rows.stream().filter(x -> s.equals(x.get("state"))).count());
         counts.put("withDraft", rows.stream().filter(x -> x.get("draftNo") != null).count());
         List<Map<String, Object>> latest = new ArrayList<>();
         for (Requirement r : all) {
@@ -170,6 +172,7 @@ public class AdminService {
         RequirementVersion copy = json.convertValue(latestOf(r), RequirementVersion.class);
         copy.no = latestOf(r).no + 1; copy.status = "draft"; copy.createdAt = RequirementRules.now(); copy.createdBy = user;
         copy.publishedAt = null; copy.publishedBy = null; copy.note = "";
+        copy.endsOn = null; copy.endNote = null; copy.endedAt = null; copy.endedBy = null; // a new version starts without an end date
         r.versions.add(copy);
         return detail(requirements.save(r));
     }
@@ -307,6 +310,25 @@ public class AdminService {
         List<String> errors = RequirementRules.publishCheck(d).errors();
         if (!errors.isEmpty()) throw error(HttpStatus.BAD_REQUEST, "ยังเผยแพร่ไม่ได้: " + String.join(", ", errors));
         d.status = RequirementRules.PUBLISHED; d.publishedAt = RequirementRules.now(); d.publishedBy = user;
+        return detail(requirements.save(r));
+    }
+
+    /** U12: the requirement stops being used after a date without a new version (e.g. the law was repealed). Sets, changes or
+     *  (with no date) takes away the end date of the current version; everything else in a published version stays as it is. */
+    public Map<String, Object> setEnd(String id, EndInput in, String user) {
+        Requirement r = mustGet(id);
+        RequirementVersion v = RequirementRules.currentVersion(r, RequirementRules.today())
+                .orElseThrow(() -> error(HttpStatus.CONFLICT, "ข้อกำหนดนี้ยังไม่มีฉบับที่ใช้ตรวจสอบ จึงกำหนดวันสิ้นสุดไม่ได้"));
+        if (in == null || blank(in.endsOn())) {
+            if (blank(v.endsOn)) throw error(HttpStatus.CONFLICT, "ฉบับนี้ไม่มีวันสิ้นสุดให้ยกเลิก");
+            v.endsOn = null; v.endNote = null; v.endedAt = null; v.endedBy = null;
+            return detail(requirements.save(r));
+        }
+        String endsOn = in.endsOn().trim();
+        try { java.time.LocalDate.parse(endsOn); } catch (java.time.format.DateTimeParseException e) { throw error(HttpStatus.BAD_REQUEST, "วันสิ้นสุดไม่ถูกต้อง"); }
+        if (endsOn.compareTo(v.effectiveFrom) < 0) throw error(HttpStatus.BAD_REQUEST, "วันสิ้นสุดต้องไม่ก่อนวันที่มีผลบังคับใช้");
+        if (blank(in.note())) throw error(HttpStatus.BAD_REQUEST, "กรุณาระบุเหตุผลที่สิ้นสุดการใช้");
+        v.endsOn = endsOn; v.endNote = in.note().trim(); v.endedAt = RequirementRules.now(); v.endedBy = user;
         return detail(requirements.save(r));
     }
 

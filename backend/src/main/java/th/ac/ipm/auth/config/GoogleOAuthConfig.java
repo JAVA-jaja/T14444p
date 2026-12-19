@@ -11,6 +11,7 @@ import org.springframework.security.config.oauth2.client.CommonOAuth2Provider;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository;
 import org.springframework.security.web.SecurityFilterChain;
+import th.ac.ipm.auth.service.AuthService;
 import th.ac.ipm.auth.service.GoogleOidcUserService;
 
 @Configuration
@@ -38,6 +39,7 @@ public class GoogleOAuthConfig {
     SecurityFilterChain googleLoginSecurityFilterChain(
             HttpSecurity http,
             GoogleOidcUserService googleUsers,
+            AuthService authService,
             @Value("${app.cors.allowed-origin:http://localhost:5174}") String frontendOrigin) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize.anyRequest().permitAll());
@@ -47,6 +49,7 @@ public class GoogleOAuthConfig {
                 .failureHandler((request, response, exception) -> response.sendRedirect(frontendOrigin + "/login?oauthError=true")));
         http.logout(logout -> logout
                 .logoutUrl("/api/auth/logout")
+                .addLogoutHandler((request, response, authentication) -> authService.logout(request.getHeader("Authorization")))
                 .logoutSuccessHandler((request, response, authentication) -> response.setStatus(204)));
         return http.build();
     }

@@ -69,7 +69,7 @@ async function save () {
     </div>
     <div class="matrix-foot"><span class="legend"><i class="dot allowed" /> อนุญาตให้เข้าถึง</span><span class="legend"><i class="dot denied" /> ยังไม่อนุญาต</span><span class="matrix-note">หน้าแรกเปิดให้ทุกบทบาท · ผู้ดูแลระบบมีสิทธิ์ครบทุกระบบและแก้ไขจากตารางนี้ไม่ได้</span></div>
   </section>
-  <p class="cap t2 matrix-source">สิทธิ์ปัจจุบันจัดเก็บเป็นข้อมูลสาธิตในเบราว์เซอร์ และไม่เปลี่ยนสิทธิ์ของระบบย่อยอื่นจนกว่าจะเชื่อมต่อ backend</p>
+  <p v-if="USERS_USE_MOCK" class="cap t2 matrix-source">สิทธิ์ปัจจุบันจัดเก็บเป็นข้อมูลสาธิตในเบราว์เซอร์ และไม่เปลี่ยนสิทธิ์ของระบบย่อยอื่นจนกว่าจะเชื่อมต่อ backend</p>
 </template>
 
 <style scoped>

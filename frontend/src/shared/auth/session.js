@@ -80,8 +80,8 @@ export async function signIn ({ username, password, remember }) {
 }
 
 /** Completes a Google sign-in backed by the Spring Security browser session. */
-export function completeGoogleSignIn ({ name, email, role }) {
-  state.auth = { signedIn: true, token: `google-session-${Date.now()}`, username: email || '', name: name || email || '', remember: false }
+export function completeGoogleSignIn ({ token, name, email, role }) {
+  state.auth = { signedIn: true, token, username: email || '', name: name || email || '', remember: false }
   state.role = ROLES.includes(role) ? role : 'Public'
   persist()
 }
@@ -99,8 +99,6 @@ let unauthorizedHandler = () => {}
 export const onUnauthorized = fn => { unauthorizedHandler = fn }
 setAuthProvider({
   getToken: () => state.auth.token,
-  // TEMPORARY (see http.js): who is signed in, read by the backend's CurrentUser.java
-  getIdentity: () => (state.auth.signedIn ? { 'X-User-Name': encodeURIComponent(currentUserName()), 'X-User-Role': state.role } : {}),
   onUnauthorized: () => { signOut(); unauthorizedHandler() }
 })
 
@@ -115,6 +113,8 @@ export function useSession () {
   }))
   return {
     state,
+    /* A real session's role is fixed by the backend; only demo sessions can switch it. */
+    canSwitchRole: computed(() => !!state.auth.token?.startsWith('demo-')),
     user,
     can,
     /* Named shortcuts kept for existing pages; they read the permission table. */

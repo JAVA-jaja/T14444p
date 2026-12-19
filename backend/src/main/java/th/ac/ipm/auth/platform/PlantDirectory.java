@@ -20,11 +20,13 @@ import th.ac.ipm.auth.platform.master.ProtectionTypeRecord;
 
 /** Read-only plants, varieties (with registration / protection status) and countries, from the shared tables of the
  *  combined database diagram: Plant, PlantVariety, ProtectionType, ProtectionRecord, Country (platform/master).
- *  Those tables belong to ระบบทะเบียนพันธุ์พืช and the platform's central data (other teams); until they exist this backend
- *  fills them with demo data (ข้อมูลสาธิต, see MasterDemoData). The tables are read once and kept in memory. */
+ *  Varieties are the ones of ระบบทะเบียนพันธุ์พืช (plant/), read from its table. The tables are read once and kept in
+ *  memory; PlantDirectoryRefresh drops that copy when the registry saves a variety. */
 @Component
 public class PlantDirectory {
-    public record Variety(String varietyId, String plantId, String name, boolean registered, boolean isProtected) { }
+    /** registered / isProtected: TRUE when known, null when the registry does not say. Never FALSE by assumption: the registry
+     *  keeps one status per variety, so e.g. พันธุ์พื้นเมือง does not prove that a variety is not registered or protected. */
+    public record Variety(String varietyId, String plantId, String name, String registryStatus, Boolean registered, Boolean isProtected) { }
     public record Country(String countryId, String code, String name) { }
     private record Snapshot(Map<String, String> plants, List<Variety> varieties, List<Country> countries) { }
 
@@ -64,12 +66,27 @@ public class PlantDirectory {
         Map<String, String> p = new LinkedHashMap<>();
         plants.stream().sorted(java.util.Comparator.comparing((PlantRecord x) -> x.id)).forEach(x -> p.put(x.id, x.plantName));
         List<Variety> v = new ArrayList<>();
-        varieties.stream().sorted(java.util.Comparator.comparing((PlantVarietyRecord x) -> x.id)).forEach(x -> {
+        varieties.stream().sorted(java.util.Comparator.comparing((PlantVarietyRecord x) -> x.code == null ? x.id : x.code)).forEach(x -> {
+            String plantId = plantIdOf(x, p);
+            if (plantId == null) return; // a plant that table Plant does not have: nothing to check for it
             Set<String> kinds = active.getOrDefault(x.id, Set.of());
-            v.add(new Variety(x.id, x.plantId, x.name, kinds.contains(ProtectionTypeRecord.REGISTRATION), kinds.contains(ProtectionTypeRecord.PROTECTION)));
+            boolean isProtected = kinds.contains(ProtectionTypeRecord.PROTECTION) || "NEW_REGISTERED".equals(x.status);
+            v.add(new Variety(x.id, plantId, x.name, x.status == null ? null : STATUS_LABEL.getOrDefault(x.status, x.status),
+                    kinds.contains(ProtectionTypeRecord.REGISTRATION) ? true : null, isProtected ? true : null));
         });
         List<Country> c = countries.stream().map(x -> new Country(x.id, x.countryCode, x.countryName)).toList();
         return new Snapshot(p, v, c);
+    }
+
+    /** Labels of plant/model/PlantStatus. NEW_REGISTERED = a new variety registered for protection (พ.ร.บ. คุ้มครองพันธุ์พืช). */
+    private static final Map<String, String> STATUS_LABEL = Map.of("NATIVE", "พันธุ์พื้นเมือง",
+            "NEW_REGISTERED", "พันธุ์ใหม่ที่จดทะเบียน", "CONTROLLED", "พันธุ์ควบคุม");
+
+    /** The variety's plant: its Plant_Id, or the plant with the same name as its plantType (the registry form has no Plant_Id field). */
+    private static String plantIdOf(PlantVarietyRecord x, Map<String, String> plants) {
+        if (x.plantId != null && !x.plantId.isBlank()) return x.plantId;
+        if (x.plantType == null) return null;
+        return plants.entrySet().stream().filter(e -> x.plantType.trim().equals(e.getValue())).map(Map.Entry::getKey).findFirst().orElse(null);
     }
 
     public boolean plantExists(String plantId) { return plantId != null && data().plants().containsKey(plantId); }

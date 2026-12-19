@@ -4,6 +4,7 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -69,6 +70,22 @@ public class TokenSessionStore {
             }
         }
         return Optional.empty();
+    }
+
+    /** Signs the account out everywhere (suspended, disabled, role or password changed). */
+    public void revokeUser(String userId) {
+        if (mongoTemplate != null) {
+            mongoTemplate.remove(Query.query(Criteria.where("userId").is(userId)), TokenSession.class);
+        }
+        cache.values().removeIf(session -> userId.equals(session.getUserId()));
+    }
+
+    /** Keeps open sessions showing the account's current name. */
+    public void renameUser(String userId, String name) {
+        if (mongoTemplate != null) {
+            mongoTemplate.updateMulti(Query.query(Criteria.where("userId").is(userId)), Update.update("name", name), TokenSession.class);
+        }
+        cache.values().stream().filter(session -> userId.equals(session.getUserId())).forEach(session -> session.setName(name));
     }
 
     public void revoke(String token) {

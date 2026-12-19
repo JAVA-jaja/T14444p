@@ -49,11 +49,17 @@ public class AuthService {
         String username = request.username().trim();
         String normalized = username.toLowerCase(Locale.ROOT);
         TestAccount testAccount = TEST_ACCOUNTS.get(normalized);
-        if (testAccountsEnabled && testAccount != null && testAccount.password().equals(request.password())) {
-            ResolvedAccount resolved = resolveFromDirectory(normalized, testAccount);
-            return success(resolved.userId(), resolved.role(), resolved.name(), request.remember());
+        UserAccount account = findAccount(normalized, testAccount);
+        boolean passwordOk = account != null && account.passwordHash != null
+                ? Passwords.matches(request.password(), account.passwordHash) // a password set by the user replaces the fixed test one
+                : isTestPassword(testAccount, request.password());
+        if (passwordOk) {
+            if (account == null) return success(testAccount.userId(), testAccount.role(), testAccount.name(), request.remember());
+            if (!"active".equalsIgnoreCase(account.status)) {
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ");
+            }
+            return success(account.id, account.role, account.name, request.remember());
         }
-
         if (configuredUsername.isBlank() || configuredPassword.isBlank()) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "ระบบยืนยันตัวตนยังไม่ได้ตั้งค่า กรุณาติดต่อผู้ดูแลระบบ");
         }
@@ -64,30 +70,30 @@ public class AuthService {
         return success("U-0001", "Admin", "สมชาย ใจดี", request.remember());
     }
 
-    private ResolvedAccount resolveFromDirectory(String email, TestAccount fallback) {
-        if (mongoTemplate == null) {
-            return new ResolvedAccount(fallback.userId(), fallback.role(), fallback.name());
-        }
-        try {
-            UserAccount acc = mongoTemplate.findOne(
-                    Query.query(Criteria.where("email").regex("^" + Pattern.quote(email) + "$", "i")),
-                    UserAccount.class,
-                    "user_accounts"
-            );
-            if (acc != null) {
-                if (!"active".equalsIgnoreCase(acc.status)) {
-                    throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ");
-                }
-                String uid = acc.id != null && !acc.id.isBlank() ? acc.id : fallback.userId();
-                String role = acc.role != null && !acc.role.isBlank() ? acc.role : fallback.role();
-                String name = acc.name != null && !acc.name.isBlank() ? acc.name : fallback.name();
-                return new ResolvedAccount(uid, role, name);
-            }
-        } catch (ResponseStatusException ex) {
-            throw ex;
-        } catch (Exception ignored) {
-        }
-        return new ResolvedAccount(fallback.userId(), fallback.role(), fallback.name());
+    private boolean isTestPassword(TestAccount testAccount, String password) {
+        return testAccountsEnabled && testAccount != null && testAccount.password().equals(password);
+    }
+
+    /** The account with this e-mail; a test account whose e-mail was changed is still found by its id. */
+    private UserAccount findAccount(String email, TestAccount testAccount) {
+        if (mongoTemplate == null) return null;
+        UserAccount account = mongoTemplate.findOne(
+                Query.query(Criteria.where("email").regex("^" + Pattern.quote(email) + "$", "i")), UserAccount.class, "user_accounts");
+        return account != null || testAccount == null ? account
+                : mongoTemplate.findById(testAccount.userId(), UserAccount.class, "user_accounts");
+    }
+
+    /** Checks the current password before a change (accounts without one of their own: the fixed test password). */
+    public boolean passwordMatches(UserAccount account, String password) {
+        if (account.passwordHash != null) return Passwords.matches(password, account.passwordHash);
+        return TEST_ACCOUNTS.values().stream().anyMatch(t -> t.userId().equals(account.id) && isTestPassword(t, password));
+    }
+
+    /** Session token for a user Google has verified, so every subsystem checks the same kind of token. */
+    public String issueGoogleToken(String userId, String name, String role) {
+        String token = UUID.randomUUID().toString();
+        sessionStore.create(token, userId, name, role, false);
+        return token;
     }
 
     public void logout(String authorizationHeader) {
@@ -106,5 +112,4 @@ public class AuthService {
     }
 
     private record TestAccount(String userId, String password, String role, String name) { }
-    private record ResolvedAccount(String userId, String role, String name) { }
 }
