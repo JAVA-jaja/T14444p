@@ -14,6 +14,9 @@ import * as registryPermissions from './plant-registry/permissions'
 import * as analyticsRoutes from './analytics/routes'
 import * as analyticsNav from './analytics/navigation'
 import * as analyticsPermissions from './analytics/permissions'
+import * as notifRoutes from './notifications/routes'
+import * as notifNav from './notifications/navigation'
+import * as notifPermissions from './notifications/permissions'
 
 const MODULES = [
   {
@@ -40,6 +43,14 @@ const MODULES = [
     index: analyticsRoutes.ANALYTICS_SUBSYSTEM, home: 'analytics.home',
     routes: analyticsRoutes.routes, nav: analyticsNav.NAV,
     parentRoute: analyticsNav.PARENT_ROUTE, permissions: analyticsPermissions
+  },
+  {
+    index: notifRoutes.NOTIFICATIONS_SUBSYSTEM,
+    home: 'notifications.settings',
+    routes: notifRoutes.routes,
+    nav: notifNav.NAV,
+    parentRoute: notifNav.PARENT_ROUTE,
+    permissions: notifPermissions
   }
 ]
 
