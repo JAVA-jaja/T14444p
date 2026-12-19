@@ -32,6 +32,9 @@ import * as lawPermissions from './law-repository/permissions'
 import * as inspectionRoutes from './inspection/routes'
 import * as inspectionNav from './inspection/navigation'
 import * as inspectionPermissions from './inspection/permissions'
+import * as certRoutes from './certificates/routes'
+import * as certNav from './certificates/navigation'
+import * as certPermissions from './certificates/permissions'
 
 const MODULES = [
   {
@@ -64,6 +67,11 @@ const MODULES = [
     index: usersRoutes.USER_MANAGEMENT_SUBSYSTEM, home: 'users.home',
     routes: usersRoutes.routes, nav: usersNav.NAV,
     parentRoute: usersNav.PARENT_ROUTE, permissions: usersPermissions
+  },
+  {
+    index: certRoutes.CERT_SUBSYSTEM, home: 'cert.home',
+    routes: certRoutes.routes, nav: certNav.NAV,
+    parentRoute: certNav.PARENT_ROUTE, permissions: certPermissions
   },
   {
     index: checklistRoutes.CHECKLIST_SUBSYSTEM, home: 'checklist.home',
