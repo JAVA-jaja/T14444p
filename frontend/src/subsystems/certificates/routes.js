@@ -13,13 +13,13 @@ export const routes = [
     path: '/verify',
     name: 'cert.verify',
     component: () => import('./views/PublicVerifyView.vue'),
-    meta: { subsystem: CERT_SUBSYSTEM, public: true, layout: 'blank' }
+    meta: { subsystem: CERT_SUBSYSTEM, public: true }
   },
   {
     path: '/verify/:certNumber',
     name: 'cert.verify.number',
     component: () => import('./views/PublicVerifyView.vue'),
-    meta: { subsystem: CERT_SUBSYSTEM, public: true, layout: 'blank' }
+    meta: { subsystem: CERT_SUBSYSTEM, public: true }
   },
   {
     path: '/my-certificates',

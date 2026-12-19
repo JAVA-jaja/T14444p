@@ -150,26 +150,7 @@ onUnmounted(() => {
 
 <template>
   <div class="pub-shell">
-    <header class="pub-nav">
-      <div class="pub-brand">
-        <span class="pub-logo"><AppIcon name="leaf" :size="22" /></span>
-        <div class="pub-title">
-          <b>ระบบเกษตรไทย</b>
-          <small>ระบบตรวจสอบความถูกต้องใบรับรอง</small>
-        </div>
-      </div>
-
-      <div class="pub-links">
-        <RouterLink to="/plants" class="pub-link">
-          <AppIcon name="arrow-left" :size="16" />
-          <span>แคตตาล็อกพันธุ์พืช</span>
-        </RouterLink>
-        <RouterLink to="/login" class="pub-link">
-          <AppIcon name="user" :size="16" />
-          <span>เข้าสู่ระบบ</span>
-        </RouterLink>
-      </div>
-    </header>
+    
 
     <main class="pub-main">
       <div class="pub-wrap">

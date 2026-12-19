@@ -159,8 +159,14 @@ async function fetchBlobWithAuth (path, fallbackFilename) {
 
   const blob = await res.blob()
   const disposition = res.headers.get('content-disposition') || ''
-  const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition)
-  const filename = match ? decodeURIComponent(match[1]) : fallbackFilename
+  const starMatch = /filename\*=UTF-8''([^;]+)/i.exec(disposition)
+  const plainMatch = /filename="?([^";]+)"?/i.exec(disposition)
+  let filename = starMatch
+    ? decodeURIComponent(starMatch[1])
+    : (plainMatch ? plainMatch[1] : fallbackFilename)
+  if (/^=\?UTF-8\?Q\?/i.test(filename)) {
+    filename = filename.replace(/^=\?UTF-8\?Q\?|\?=$/gi, '').replace(/_/g, ' ')
+  }
 
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')

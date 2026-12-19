@@ -103,7 +103,7 @@ public class CertificateController {
         headers.setContentType(MediaType.APPLICATION_PDF);
         headers.setContentDisposition(
                 ContentDisposition.attachment()
-                        .filename(certNumber + ".pdf", StandardCharsets.UTF_8)
+                        .filename(certNumber + ".pdf")
                         .build()
         );
         return ResponseEntity.ok().headers(headers).body(pdfBytes);
