@@ -22,9 +22,15 @@ export async function respond (fn, { ms, kind = 'read' } = {}) {
 }
 
 /* ---------------- matching rules ---------------- */
-/** The version used for checking: published and already effective (latest such version). */
-export function effectiveVersion (req, on = today()) {
+/** The latest published version that has taken effect, ended or not. */
+export function currentVersion (req, on = today()) {
   return req.versions.filter(v => v.status === 'published' && v.effectiveFrom <= on).sort((a, b) => b.no - a.no)[0] || null
+}
+export const hasEnded = (v, on = today()) => !!v.endsOn && v.endsOn < on
+/** The version used for checking: the current version, unless its use has ended (an older one never comes back). */
+export function effectiveVersion (req, on = today()) {
+  const v = currentVersion(req, on)
+  return v && !hasEnded(v, on) ? v : null
 }
 const rowMatches = (row, { plantId, activity, varietyId, countryCode }, jurisdiction) =>
   row.plantId === plantId && row.activities.includes(activity) &&

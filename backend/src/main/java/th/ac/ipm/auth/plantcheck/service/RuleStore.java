@@ -83,6 +83,7 @@ public class RuleStore {
                 v.permit = rv.permit; v.checksVarietyStatus = rv.checksVarietyStatus; v.conditions = rv.conditions; v.plainSummary = rv.plainSummary == null ? "" : rv.plainSummary;
                 v.effectiveFrom = rv.effectiveFrom == null ? "" : rv.effectiveFrom; v.note = rv.changeNote == null ? "" : rv.changeNote;
                 v.createdAt = rv.createdAt; v.createdBy = rv.createdBy; v.publishedAt = rv.publishedAt; v.publishedBy = rv.publishedBy;
+                v.endsOn = rv.endsOn; v.endNote = rv.endNote; v.endedAt = rv.endedAt; v.endedBy = rv.endedBy;
                 v.lawsReviewedAt = rv.lawsReviewedAt; v.lawsReviewedBy = rv.lawsReviewedBy;
                 v.applicability = toApplicability(scopes.getOrDefault(rv.id, List.of()));
                 v.documents = docs.getOrDefault(rv.id, List.of()).stream().sorted(Comparator.comparingInt(d -> d.sortOrder))
@@ -145,7 +146,9 @@ public class RuleStore {
         r.rev = mongo.save(rule).rev; // fails with OptimisticLockingFailureException → 409
 
         Set<String> keep = r.versions.stream().map(v -> v.uuid).collect(Collectors.toSet());
-        List<String> gone = mongo.find(Query.query(where("ruleId").is(r.uuid)), RuleVersion.class).stream().map(v -> v.id).filter(id -> !keep.contains(id)).toList();
+        List<RuleVersion> stored = mongo.find(Query.query(where("ruleId").is(r.uuid)), RuleVersion.class);
+        Set<String> alreadyPublished = stored.stream().filter(v -> RequirementRules.PUBLISHED.equalsIgnoreCase(v.status)).map(v -> v.id).collect(Collectors.toSet());
+        List<String> gone = stored.stream().map(v -> v.id).filter(id -> !keep.contains(id)).toList();
         if (!gone.isEmpty()) {
             mongo.remove(Query.query(where("_id").in(gone)), RuleVersion.class);
             deleteChildren(gone);
@@ -160,19 +163,23 @@ public class RuleStore {
             rv.changeNote = v.note; rv.publishedAt = v.publishedAt; rv.title = v.title; rv.jurisdictionType = v.jurisdiction;
             rv.permit = v.permit; rv.conditions = v.conditions; rv.plainSummary = v.plainSummary == null || v.plainSummary.isEmpty() ? null : v.plainSummary; rv.checksVarietyStatus = v.checksVarietyStatus;
             rv.createdAt = v.createdAt; rv.createdBy = v.createdBy; rv.publishedBy = v.publishedBy;
+            rv.endsOn = v.endsOn; rv.endNote = v.endNote; rv.endedAt = v.endedAt; rv.endedBy = v.endedBy;
             rv.lawsReviewedAt = v.lawsReviewedAt; rv.lawsReviewedBy = v.lawsReviewedBy;
             mongo.save(rv);
-            if (full || RequirementRules.unpublished(v) || v == newest) writeChildren(v);
+            if (full || RequirementRules.unpublished(v) || (v == newest && !alreadyPublished.contains(v.uuid))) writeChildren(v); // a published version keeps its rows
         }
         return r;
     }
 
-    /** The day before the next published version takes effect (null while no later version exists). */
+    /** The last day a version is in force: the day before the next published version takes effect, or the end date the
+     *  Admin set when that is earlier (null while neither exists). */
     private static String effectiveTo(List<RequirementVersion> published, RequirementVersion v) {
         int i = published.indexOf(v);
-        if (i < 0 || i == published.size() - 1) return null;
+        String ends = RequirementRules.blank(v.endsOn) ? null : v.endsOn;
+        if (i < 0 || i == published.size() - 1) return ends;
         String next = published.get(i + 1).effectiveFrom;
-        return next.compareTo(v.effectiveFrom) > 0 ? LocalDate.parse(next).minusDays(1).toString() : v.effectiveFrom;
+        String replaced = next.compareTo(v.effectiveFrom) > 0 ? LocalDate.parse(next).minusDays(1).toString() : v.effectiveFrom;
+        return ends != null && ends.compareTo(replaced) < 0 ? ends : replaced;
     }
 
     private void deleteChildren(List<String> versionIds) {

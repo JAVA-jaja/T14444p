@@ -5,9 +5,9 @@ import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoDataNotice from '@/shared/ui/DemoDataNotice.vue'
 import { useSession } from '@/shared/auth/session'
 import { toast } from '@/shared/composables/useFeedback'
-import { ROLE_OPTIONS, saveProfile, loadProfile, USERS_USE_MOCK } from '../service'
+import { ROLE_OPTIONS, saveProfile, loadProfile, changePassword, USERS_USE_MOCK } from '../service'
 import { saveFailed } from '@/shared/composables/useFeedback'
-import { persistSession, sessionState } from '@/shared/auth/session'
+import { persistSession, sessionState, signIn } from '@/shared/auth/session'
 
 const { state, user } = useSession()
 const form = ref({ name: '', email: '', phone: '', address: '' })
@@ -29,10 +29,21 @@ async function save () {
     toast('ok', 'บันทึกโปรไฟล์แล้ว', USERS_USE_MOCK ? 'บันทึกข้อมูลตัวอย่างเรียบร้อย' : 'บันทึกข้อมูลลง backend แล้ว')
   } catch (error) { saveFailed(error) } finally { saving.value = false }
 }
-function updatePassword () {
-  if (!USERS_USE_MOCK) return toast('info', 'ยังเปลี่ยนรหัสผ่านไม่ได้', 'backend ยังไม่มี API เปลี่ยนรหัสผ่าน')
+async function updatePassword () {
   if (newPassword.value.length < 8) return toast('err', 'รหัสผ่านสั้นเกินไป', 'รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัวอักษร')
   if (newPassword.value !== confirmPassword.value) return toast('err', 'รหัสผ่านไม่ตรงกัน', 'กรุณาตรวจสอบรหัสผ่านใหม่อีกครั้ง')
+  if (!USERS_USE_MOCK) {
+    saving.value = true
+    try {
+      const { email } = await loadProfile() // the account's own e-mail: the session may hold the short name "admin"
+      await changePassword(currentPassword.value, newPassword.value)
+      // the change signs out every device; sign this one in again
+      await signIn({ username: email, password: newPassword.value, remember: state.auth.remember })
+      currentPassword.value = ''; newPassword.value = ''; confirmPassword.value = ''
+      toast('ok', 'เปลี่ยนรหัสผ่านแล้ว', 'อุปกรณ์อื่นที่เข้าสู่ระบบไว้ต้องเข้าใหม่')
+    } catch (error) { saveFailed(error) } finally { saving.value = false }
+    return
+  }
   currentPassword.value = ''; newPassword.value = ''; confirmPassword.value = ''; toast('info', 'ตัวอย่างการเปลี่ยนรหัสผ่าน', 'ยังไม่ได้เชื่อมต่อบริการยืนยันตัวตนของ backend')
 }
 </script>
@@ -44,7 +55,7 @@ function updatePassword () {
     <h3>ข้อมูลส่วนตัว</h3><div class="grid2"><label class="field"><span class="lbl">ชื่อและนามสกุล *</span><input v-model="form.name" class="input" required :disabled="loading || saving" /></label><label class="field"><span class="lbl">อีเมล *</span><input v-model="form.email" class="input" type="email" required :disabled="loading || saving" /></label><label class="field"><span class="lbl">เบอร์โทรศัพท์</span><input v-model="form.phone" class="input" type="tel" :disabled="loading || saving" /></label><label class="field"><span class="lbl">จังหวัด/ที่อยู่</span><input v-model="form.address" class="input" :disabled="loading || saving" /></label></div>
     <div class="form-foot"><span class="t2 cap">บทบาทบัญชีเปลี่ยนได้โดยผู้ดูแลระบบ</span><BaseButton icon="save" :disabled="loading || saving" @click="save">{{ saving ? 'กำลังบันทึก…' : 'บันทึกข้อมูล' }}</BaseButton></div>
   </section>
-  <section class="card"><div class="card-h"><div><h2>เปลี่ยนรหัสผ่าน</h2><p class="t2 cap">{{ USERS_USE_MOCK ? 'ตั้งรหัสผ่านใหม่ที่คาดเดาได้ยากและไม่ซ้ำกับบัญชีอื่น' : 'backend ยังไม่รองรับการเปลี่ยนรหัสผ่าน' }}</p></div></div><div class="grid2"><label class="field"><span class="lbl">รหัสผ่านปัจจุบัน</span><input v-model="currentPassword" class="input" type="password" autocomplete="current-password" :disabled="!USERS_USE_MOCK" /></label><span /><label class="field"><span class="lbl">รหัสผ่านใหม่</span><input v-model="newPassword" class="input" type="password" autocomplete="new-password" minlength="8" :disabled="!USERS_USE_MOCK" /></label><label class="field"><span class="lbl">ยืนยันรหัสผ่านใหม่</span><input v-model="confirmPassword" class="input" type="password" autocomplete="new-password" minlength="8" :disabled="!USERS_USE_MOCK" /></label></div><div class="form-foot"><BaseButton variant="outline" icon="key-round" :disabled="!USERS_USE_MOCK" @click="toast('info', 'กู้คืนรหัสผ่าน', 'การส่งลิงก์ทางอีเมลจะเปิดใช้เมื่อเชื่อม API')">ลืมรหัสผ่าน?</BaseButton><BaseButton icon="key-round" :disabled="!USERS_USE_MOCK" @click="updatePassword">เปลี่ยนรหัสผ่าน</BaseButton></div></section>
+  <section class="card"><div class="card-h"><div><h2>เปลี่ยนรหัสผ่าน</h2><p class="t2 cap">ตั้งรหัสผ่านใหม่อย่างน้อย 8 ตัวอักษร ที่คาดเดาได้ยากและไม่ซ้ำกับบัญชีอื่น</p></div></div><div class="grid2"><label class="field"><span class="lbl">รหัสผ่านปัจจุบัน</span><input v-model="currentPassword" class="input" type="password" autocomplete="current-password" :disabled="saving" /></label><span /><label class="field"><span class="lbl">รหัสผ่านใหม่</span><input v-model="newPassword" class="input" type="password" autocomplete="new-password" minlength="8" :disabled="saving" /></label><label class="field"><span class="lbl">ยืนยันรหัสผ่านใหม่</span><input v-model="confirmPassword" class="input" type="password" autocomplete="new-password" minlength="8" :disabled="saving" /></label></div><div class="form-foot"><BaseButton v-if="USERS_USE_MOCK" variant="outline" icon="key-round" @click="toast('info', 'กู้คืนรหัสผ่าน', 'การส่งลิงก์ทางอีเมลจะเปิดใช้เมื่อเชื่อม API')">ลืมรหัสผ่าน?</BaseButton><BaseButton icon="key-round" :disabled="saving" @click="updatePassword">เปลี่ยนรหัสผ่าน</BaseButton></div></section>
 </template>
 
 <style scoped>.profile-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sage-bg);color:var(--ok);font-weight:700;font-size:24px}.form-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:16px}@media(max-width:600px){.form-foot{flex-wrap:wrap}.form-foot .btn{flex:1}}</style>

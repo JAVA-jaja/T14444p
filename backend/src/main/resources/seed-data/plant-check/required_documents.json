@@ -30,6 +30,12 @@
 	"formUrl": "https://www.doa.go.th/ard/?page_id=255"
 },
 {
+	"_id": "5040344b-35e2-4a6c-86d1-8e9dc2a68d06",
+	"documentName": "หนังสืออนุญาตส่งออกพืชสงวนจากรัฐมนตรี",
+	"issuingAgency": "กระทรวงเกษตรและสหกรณ์",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
+},
+{
 	"_id": "5440da7f-dcc5-4692-8d18-da330c91a771",
 	"documentName": "ฉลากเมล็ดพันธุ์",
 	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"

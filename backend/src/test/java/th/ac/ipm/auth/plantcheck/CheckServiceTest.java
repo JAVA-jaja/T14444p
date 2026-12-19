@@ -227,6 +227,15 @@ class CheckServiceTest {
         assertNull(r.get("law")); assertNull(r.get("sections"));
     }
 
+    @Test void historyKeepsTheNameOfAVarietyTheRegistryNoLongerHas() {
+        var record = new th.ac.ipm.auth.plantcheck.db.CheckRecord();
+        record.id = "c1"; record.userId = "farmer"; record.plantId = RICE; record.activityType = "keep_seed"; record.varietyId = "GONE";
+        var result = new th.ac.ipm.auth.plantcheck.db.CheckResult();
+        result.overallStatus = "none"; result.varietyStatus = Map.of("varietyId", "GONE", "name", "พันธุ์เดิม");
+        when(checks.find("c1", "farmer")).thenReturn(java.util.Optional.of(new CheckStore.Stored(record, result, List.of())));
+        assertEquals("พันธุ์เดิม", ((Map<?, ?>) service.mine("farmer", "c1").result.get("input")).get("varietyName"));
+    }
+
     @Test void saveRecomputesOnTheServerAndIgnoresTheClientsResult() {
         add("R1", "PR-001", "TH", "required", days(-1), RICE, List.of("sell"), null, null);
         Map<String, Object> forged = Map.of("input", Map.of("plantId", RICE, "activity", "sell"), "overall", "not_required", "items", List.of());

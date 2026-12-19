@@ -12,7 +12,7 @@ public class CheckRecord {
     public String destinationCountryId;
     public String activityType;
     public String checkedAt;
-    @Indexed public String userId;       // signed-in user (temporary: the name sent by the web page)
+    @Indexed public String userId;       // id of the signed-in account (user_accounts)
     public String resultId;
     public String plantId;
     public String varietyId;             // added

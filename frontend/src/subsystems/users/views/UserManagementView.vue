@@ -18,15 +18,16 @@ const filtered = computed(() => demoStore.users.filter(u =>
   (!q.value || `${u.name} ${u.email} ${u.id}`.toLowerCase().includes(q.value.toLowerCase())) &&
   (!role.value || u.role === role.value) && (!status.value || u.status === status.value)
 ))
-function emptyForm () { return { name: '', email: '', phone: '', address: '', role: 'Farmer' } }
+function emptyForm () { return { name: '', email: '', phone: '', address: '', role: 'Farmer', password: '' } }
 function roleLabel (key) { return ROLE_OPTIONS.find(r => r.value === key)?.label || key }
 function openNew () { editingId.value = ''; form.value = emptyForm(); dialog.value = true }
-function openEdit (user) { editingId.value = user.id; form.value = { ...user }; dialog.value = true }
+function openEdit (user) { editingId.value = user.id; form.value = { ...user, password: '' }; dialog.value = true }
 onMounted(async () => {
   try { await loadUsers() } catch (error) { saveFailed(error) } finally { loading.value = false }
 })
 async function submit () {
   if (!form.value.name.trim() || !/^\S+@\S+\.\S+$/.test(form.value.email)) { toast('err', 'ตรวจสอบข้อมูล', 'กรุณากรอกชื่อและอีเมลที่ถูกต้อง'); return }
+  if (form.value.password && form.value.password.length < 8) { toast('err', 'รหัสผ่านสั้นเกินไป', 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'); return }
   saving.value = true
   try {
     await saveUser({ ...form.value, id: editingId.value || undefined })
@@ -76,8 +77,8 @@ async function disableAccount (user) {
   </div>
   <div v-if="dialog" class="modal-root" role="presentation" @click.self="dialog = false"><form class="modal user-modal" @submit.prevent="submit" aria-labelledby="user-form-title">
     <div class="mh"><span class="mi"><span class="avatar">{{ form.name.slice(0, 1) || 'ผ' }}</span></span><h2 id="user-form-title">{{ editingId ? 'แก้ไขบัญชีผู้ใช้' : 'สร้างบัญชีผู้ใช้' }}</h2><BaseButton variant="ghost" icon="x" aria-label="ปิด" @click="dialog = false" /></div>
-    <div class="grid2"><label class="field"><span class="lbl">ชื่อและนามสกุล *</span><input v-model="form.name" class="input" required /></label><label class="field"><span class="lbl">อีเมล *</span><input v-model="form.email" class="input" type="email" required /></label><label class="field"><span class="lbl">เบอร์โทรศัพท์</span><input v-model="form.phone" class="input" type="tel" /></label><label class="field"><span class="lbl">จังหวัด/ที่อยู่</span><input v-model="form.address" class="input" /></label><label class="field"><span class="lbl">บทบาทบัญชี *</span><select v-model="form.role" class="select"><option v-for="r in ROLE_OPTIONS" :key="r.value" :value="r.value">{{ r.label }}</option></select></label></div>
-    <p class="help">{{ USERS_USE_MOCK ? 'บันทึกลงข้อมูลตัวอย่างในเบราว์เซอร์' : 'บันทึกลง backend และบันทึกประวัติการเปลี่ยนแปลง' }} · บัญชีที่เพิ่มยังไม่มีรหัสผ่านสำหรับเข้าสู่ระบบ</p>
+    <div class="grid2"><label class="field"><span class="lbl">ชื่อและนามสกุล *</span><input v-model="form.name" class="input" required /></label><label class="field"><span class="lbl">อีเมล *</span><input v-model="form.email" class="input" type="email" required /></label><label class="field"><span class="lbl">เบอร์โทรศัพท์</span><input v-model="form.phone" class="input" type="tel" /></label><label class="field"><span class="lbl">จังหวัด/ที่อยู่</span><input v-model="form.address" class="input" /></label><label class="field"><span class="lbl">บทบาทบัญชี *</span><select v-model="form.role" class="select"><option v-for="r in ROLE_OPTIONS" :key="r.value" :value="r.value">{{ r.label }}</option></select></label><label v-if="!USERS_USE_MOCK" class="field"><span class="lbl">{{ editingId ? 'ตั้งรหัสผ่านใหม่' : 'รหัสผ่านเริ่มต้น' }}</span><input v-model="form.password" class="input" type="password" autocomplete="new-password" :placeholder="editingId ? 'เว้นว่างถ้าไม่เปลี่ยน' : 'อย่างน้อย 8 ตัวอักษร'" /></label></div>
+    <p class="help">{{ USERS_USE_MOCK ? 'บันทึกลงข้อมูลตัวอย่างในเบราว์เซอร์ · บัญชีที่เพิ่มยังไม่มีรหัสผ่านสำหรับเข้าสู่ระบบ' : 'ถ้าไม่ตั้งรหัสผ่าน ผู้ใช้จะเข้าสู่ระบบได้ด้วย Google เท่านั้น · เปลี่ยนบทบาทหรือรหัสผ่านแล้ว ผู้ใช้ต้องเข้าสู่ระบบใหม่' }}</p>
     <footer class="mf"><BaseButton variant="outline" :disabled="saving" @click="dialog = false">ยกเลิก</BaseButton><BaseButton type="submit" icon="check" :disabled="saving">{{ saving ? 'กำลังบันทึก…' : 'บันทึกบัญชี' }}</BaseButton></footer>
   </form></div>
 </template>

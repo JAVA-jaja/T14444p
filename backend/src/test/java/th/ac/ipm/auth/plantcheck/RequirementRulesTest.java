@@ -39,6 +39,24 @@ class RequirementRulesTest {
         assertEquals("active", RequirementRules.requirementState(r));
     }
 
+    @Test void anEndedVersionIsNotUsedAndAnOlderOneDoesNotComeBack() {
+        Requirement r = req(v(1, "published", days(-30)), v(2, "published", days(-10)));
+        RequirementVersion v2 = r.versions.get(1);
+        v2.endsOn = TODAY;
+        assertEquals(2, RequirementRules.effectiveVersion(r).orElseThrow().no, "the end date is still a day of use");
+        assertEquals("in_use", RequirementRules.versionState(r, v2));
+        v2.endsOn = days(-1);
+        assertTrue(RequirementRules.effectiveVersion(r).isEmpty());
+        assertEquals("ended", RequirementRules.versionState(r, v2));
+        assertEquals("superseded", RequirementRules.versionState(r, r.versions.get(0)));
+        assertEquals("ended", RequirementRules.requirementState(r));
+        assertTrue(th.ac.ipm.auth.plantcheck.service.LawChangeAlerts.watched(r).isEmpty(), "no law alerts for a requirement nobody uses");
+        r.versions.add(v(3, "published", days(5)));
+        assertEquals("scheduled", RequirementRules.requirementState(r));
+        r.versions.get(2).effectiveFrom = TODAY;
+        assertEquals(3, RequirementRules.effectiveVersion(r).orElseThrow().no, "a new version starts the requirement again");
+    }
+
     @Test void requirementStates() {
         assertEquals("scheduled", RequirementRules.requirementState(req(v(1, "published", days(5)))));
         assertEquals("unpublished", RequirementRules.requirementState(req(v(1, "draft", ""))));

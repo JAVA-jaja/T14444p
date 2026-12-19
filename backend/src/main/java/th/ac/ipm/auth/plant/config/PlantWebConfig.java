@@ -42,9 +42,11 @@ public class PlantWebConfig implements WebMvcConfigurer {
     @Bean
     public FilterRegistrationBean<CorsFilter> plantCorsFilter() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(allowedOrigin));
+        config.setAllowedOrigins(List.of(allowedOrigin, "http://localhost:5173", "http://localhost:5174")
+                .stream().distinct().toList());
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Content-Type", "Authorization"));
+        config.setAllowedHeaders(List.of("Content-Type", "Authorization", "X-User-Name", "X-User-Role"));
+        config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/v1/plant-varieties/**", config);

@@ -52,6 +52,25 @@ class ReviewFlowTest {
         assertEquals("admin", r.versions.get(1).publishedBy);
     }
 
+    @Test void anAdminCanEndThePublishedVersionAndTakeTheEndBack() {
+        var v1 = r.versions.get(0);
+        var end = RequirementRulesTest.days(-1);
+        assertEquals(HttpStatus.BAD_REQUEST, status(() -> service.setEnd("R1", new AdminService.EndInput(end, " "), "admin")), "a reason is needed");
+        assertEquals(HttpStatus.BAD_REQUEST, status(() -> service.setEnd("R1", new AdminService.EndInput("2026-02-31", "x"), "admin")));
+        assertEquals(HttpStatus.BAD_REQUEST, status(() -> service.setEnd("R1", new AdminService.EndInput(RequirementRulesTest.days(-31), "x"), "admin")), "before it took effect");
+        assertEquals(HttpStatus.CONFLICT, status(() -> service.setEnd("R1", new AdminService.EndInput("", null), "admin")), "nothing to take back");
+        assertEquals("ended", service.setEnd("R1", new AdminService.EndInput(end, " กฎหมายถูกยกเลิก "), "admin").get("state"));
+        assertEquals("กฎหมายถูกยกเลิก", v1.endNote); assertEquals("admin", v1.endedBy);
+        assertEquals("c", v1.conditions, "the content of the published version is unchanged");
+        assertEquals("active", service.setEnd("R1", new AdminService.EndInput(null, null), "admin").get("state"));
+        assertNull(v1.endsOn); assertNull(v1.endedBy);
+
+        service.setEnd("R1", new AdminService.EndInput(end, "x"), "admin");
+        service.discardDraft("R1");
+        service.createDraft("R1", "admin");
+        assertNull(r.versions.get(1).endsOn, "a new draft does not copy the end date");
+    }
+
     @Test void aFormLinkMustBeAGovernmentPage() {
         service.updateDocuments("R1", List.of(new RequiredDocument("ใบอนุญาต", "", true, "กรมวิชาการเกษตร", " https://www.doa.go.th/form "),
                 new RequiredDocument("สำเนาบัตรประชาชน", "", true, "", null)));
