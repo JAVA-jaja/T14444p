@@ -1,6 +1,6 @@
 import { reactive, computed } from 'vue'
 import { can as roleCan, ROLES } from './permissions'
-import { http, setAuthProvider, DEMO_LOGIN_ENABLED } from '@/shared/services/http'
+import { http, setAuthProvider, DEMO_LOGIN_ENABLED, USE_MOCK } from '@/shared/services/http'
 import { findLocalAccount } from '@/subsystems/users/service'
 
 /* Who is signed in and with which role (shared by every subsystem).
@@ -56,7 +56,7 @@ export async function signIn ({ username, password, remember }) {
   const login = username.trim().toLowerCase()
   const account = TEST_ACCOUNTS.find(item => item.email === login)
   const localAccount = findLocalAccount(login)
-  const localTestLogin = import.meta.env.DEV && (!!account || !!localAccount)
+  const localTestLogin = USE_MOCK && import.meta.env.DEV && (!!account || !!localAccount)
 
   if (DEMO_LOGIN_ENABLED || localTestLogin) {
     await new Promise(r => setTimeout(r, 300))
@@ -80,14 +80,14 @@ export async function signIn ({ username, password, remember }) {
 }
 
 /** Completes a Google sign-in backed by the Spring Security browser session. */
-export function completeGoogleSignIn ({ name, email, role }) {
-  state.auth = { signedIn: true, token: `google-session-${Date.now()}`, username: email || '', name: name || email || '', remember: false }
+export function completeGoogleSignIn ({ token, name, email, role }) {
+  state.auth = { signedIn: true, token, username: email || '', name: name || email || '', remember: false }
   state.role = ROLES.includes(role) ? role : 'Public'
   persist()
 }
 
 export function signOut () {
-  if (state.auth.token?.startsWith('google-session-')) {
+  if (state.auth.token && !state.auth.token.startsWith('demo-')) {
     void http.post('/auth/logout').catch(() => {})
   }
   state.auth = { signedIn: false, token: null, username: '', name: '', remember: false }
@@ -99,8 +99,6 @@ let unauthorizedHandler = () => {}
 export const onUnauthorized = fn => { unauthorizedHandler = fn }
 setAuthProvider({
   getToken: () => state.auth.token,
-  // TEMPORARY (see http.js): who is signed in, read by the backend's CurrentUser.java
-  getIdentity: () => (state.auth.signedIn ? { 'X-User-Name': encodeURIComponent(currentUserName()), 'X-User-Role': state.role } : {}),
   onUnauthorized: () => { signOut(); unauthorizedHandler() }
 })
 
@@ -115,6 +113,8 @@ export function useSession () {
   }))
   return {
     state,
+    /* A real session's role is fixed by the backend; only demo sessions can switch it. */
+    canSwitchRole: computed(() => !!state.auth.token?.startsWith('demo-')),
     user,
     can,
     /* Named shortcuts kept for existing pages; they read the permission table. */

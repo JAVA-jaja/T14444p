@@ -16,7 +16,7 @@ import th.ac.ipm.auth.plantcheck.model.RequirementVersion;
 
 /** A cited law changed in ระบบคลังกฎหมายและมาตรฐาน after a requirement version was published: the Admin must check
  *  whether the requirement is still right (publish a new version, or confirm it is not affected).
- *  Watched: the published version in use (else the newest published one, waiting for its date). Its law references
+ *  Watched: the published version in use (else the newest published one, waiting for its date; none after its use has ended). Its law references
  *  (the copies kept with the version) are compared with each law's newest version and status. */
 public final class LawChangeAlerts {
     public static final String REPEALED = "ยกเลิกแล้ว";
@@ -26,7 +26,8 @@ public final class LawChangeAlerts {
 
     public static Optional<RequirementVersion> watched(Requirement r) {
         return RequirementRules.effectiveVersion(r)
-                .or(() -> r.versions.stream().filter(v -> "published".equals(v.status)).reduce((a, b) -> b));
+                .or(() -> r.versions.stream().filter(v -> "published".equals(v.status)).reduce((a, b) -> b)
+                        .filter(v -> !"ended".equals(RequirementRules.versionState(r, v))));
     }
 
     public static List<Map<String, Object>> of(Requirement r, Map<String, LawState> laws) {

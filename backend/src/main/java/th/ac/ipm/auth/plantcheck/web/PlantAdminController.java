@@ -80,6 +80,12 @@ public class PlantAdminController {
     @PostMapping("/requirements/{id}/versions/draft/publish")
     public Map<String, Object> publish(@PathVariable String id, HttpServletRequest rq) { return service.publish(id, admin(rq).name()); }
 
+    /* U12: last day of use of the current version ({ endsOn, note }; no endsOn = take the end date away) */
+    @PutMapping("/requirements/{id}/end")
+    public Map<String, Object> setEnd(@PathVariable String id, @RequestBody AdminService.EndInput body, HttpServletRequest rq) {
+        return service.setEnd(id, body, admin(rq).name());
+    }
+
     /* A cited law changed after publishing: the Admin confirms the version in use is not affected. */
     @PostMapping("/requirements/{id}/law-alerts/reviewed")
     public Map<String, Object> lawChangesReviewed(@PathVariable String id, HttpServletRequest rq) {

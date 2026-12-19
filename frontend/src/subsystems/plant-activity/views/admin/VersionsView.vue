@@ -1,6 +1,7 @@
 <script setup>
 /* U12: versions of one requirement (newest first) — which one is used for checking today, create a draft from
-   the latest version, set the draft's effective date and change note, discard the draft, look at old versions. */
+   the latest version, set the draft's effective date and change note, discard the draft, look at old versions,
+   set or take away the last day of use of the current version. */
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import PageHeader from '@/shared/ui/PageHeader.vue'
@@ -27,6 +28,30 @@ const form = reactive({ effectiveFrom: '', note: '' })
 const ferr = ref('')
 watch(draft, d => { form.effectiveFrom = d?.effectiveFrom || ''; form.note = d?.note || ''; ferr.value = '' }, { immediate: true })
 const busy = ref('')
+
+/* End of use: the current version stops being used after a date, without a new version (e.g. the law was repealed). */
+const current = computed(() => detail.value?.versions.find(v => v.state === 'in_use' || v.state === 'ended') || null)
+const end = reactive({ endsOn: '', note: '' })
+const eerr = ref({})
+watch(current, v => { end.endsOn = v?.endsOn || ''; end.note = v?.endNote || ''; eerr.value = {} }, { immediate: true })
+async function saveEnd () {
+  const v = current.value; const e = {}
+  if (!end.endsOn) e.endsOn = 'กรุณาระบุวันสุดท้ายที่ใช้'
+  else if (end.endsOn < v.effectiveFrom) e.endsOn = 'วันสิ้นสุดต้องไม่ก่อนวันที่มีผลบังคับใช้'
+  if (!end.note.trim()) e.note = 'กรุณาระบุเหตุผล'
+  eerr.value = e
+  if (Object.keys(e).length) return
+  const ok = await confirmDialog({ title: `สิ้นสุดการใช้ ${detail.value.code}?`, icon: 'alert-circle', okLabel: 'ยืนยันวันสิ้นสุด',
+    intro: 'หลังวันสุดท้ายที่ใช้ เกษตรกรจะไม่เห็นข้อกำหนดนี้ในผลตรวจสอบ ผลที่บันทึกไว้แล้วไม่เปลี่ยน และยกเลิกวันสิ้นสุดภายหลังได้',
+    rows: [['ข้อกำหนด', v.title], ['วันสุดท้ายที่ใช้', fmtD(end.endsOn)], ['เหตุผล', end.note.trim()]] })
+  if (!ok) return
+  busy.value = 'end'
+  try { detail.value = await plantAdminApi.setEnd(id.value, { endsOn: end.endsOn, note: end.note }); toast('ok', 'บันทึกวันสิ้นสุดแล้ว', `ใช้ถึง ${fmtD(end.endsOn)}`) } catch (x) { saveFailed(x) } finally { busy.value = '' }
+}
+async function clearEnd () {
+  busy.value = 'end'
+  try { detail.value = await plantAdminApi.setEnd(id.value, { endsOn: '', note: '' }); toast('ok', 'ยกเลิกวันสิ้นสุดแล้ว', `ฉบับที่ ${current.value.no} ใช้ตรวจสอบต่อ`) } catch (x) { saveFailed(x) } finally { busy.value = '' }
+}
 
 async function createDraft () {
   busy.value = 'create'
@@ -96,7 +121,7 @@ const canDiscard = computed(() => draft.value && detail.value.versions.length > 
           <div class="stack" style="gap:6px">
             <div class="row" style="gap:8px"><strong>ฉบับที่ {{ v.no }}</strong><StateBadge :value="v.state" /></div>
             <span>{{ v.title }}</span>
-            <span class="cap t2">มีผล {{ v.effectiveFrom ? fmtD(v.effectiveFrom) : 'ยังไม่ได้กำหนด' }} ·
+            <span class="cap t2">มีผล {{ v.effectiveFrom ? fmtD(v.effectiveFrom) : 'ยังไม่ได้กำหนด' }}<template v-if="v.endsOn"> ถึง {{ fmtD(v.endsOn) }} ({{ v.endNote }})</template> ·
               {{ v.publishedAt ? `เผยแพร่ ${fmtDT(v.publishedAt)} โดย ${v.publishedBy}` : `สร้างเมื่อ ${fmtDT(v.createdAt)}` }}<template v-if="v.note"> · {{ v.note }}</template></span>
             <span class="cap t2">{{ VERSION_STATE[v.state].help }}</span>
           </div>
@@ -104,6 +129,21 @@ const canDiscard = computed(() => draft.value && detail.value.versions.length > 
           <div v-if="open === v.no" style="grid-column:2/-1"><VersionContent :version="v" :references="references" :edit-for="['draft', 'reviewed'].includes(v.state) ? id : ''" /></div>
         </li>
       </ol>
+    </section>
+
+    <section v-if="current" class="card" aria-labelledby="h-ver-end" style="max-width:880px">
+      <h2 id="h-ver-end">สิ้นสุดการใช้ข้อกำหนดนี้</h2>
+      <p class="cap t2">ใช้เมื่อข้อกำหนดถูกยกเลิกโดยไม่มีฉบับใหม่มาแทน เช่น กฎหมายที่อ้างอิงถูกยกเลิก · มีผลกับฉบับที่ {{ current.no }}</p>
+      <div class="grid2">
+        <FormField id="ver-end" label="วันสุดท้ายที่ใช้" required :error="eerr.endsOn" help="วันถัดไปจะไม่ใช้ตรวจสอบแล้ว">
+          <input id="ver-end" v-model="end.endsOn" class="input" type="date" :min="current.effectiveFrom" :aria-invalid="!!eerr.endsOn">
+        </FormField>
+        <FormField id="ver-end-note" label="เหตุผล" required :error="eerr.note"><input id="ver-end-note" v-model="end.note" class="input" placeholder="เช่น กฎหมายที่อ้างอิงถูกยกเลิก"></FormField>
+      </div>
+      <div class="form-foot" style="justify-content:space-between">
+        <BaseButton v-if="current.endsOn" variant="ghost" icon="refresh" :disabled="!!busy" @click="clearEnd">ยกเลิกวันสิ้นสุด</BaseButton><span v-else />
+        <BaseButton variant="outline" :icon="busy === 'end' ? 'loader' : 'save'" :icon-spin="busy === 'end'" :disabled="!!busy" @click="saveEnd">บันทึกวันสิ้นสุด</BaseButton>
+      </div>
     </section>
   </template>
 </template>

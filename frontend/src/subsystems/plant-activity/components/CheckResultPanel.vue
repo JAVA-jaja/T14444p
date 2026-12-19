@@ -33,6 +33,8 @@ onBeforeUnmount(() => { window.removeEventListener('beforeprint', openForPrint);
 const lawRefs = it => it.references.filter(x => x.kind === 'law')
 const otherRefs = it => it.references.filter(x => x.kind !== 'law')
 const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
+/* null = the registry does not say; never shown as "no" */
+const statusText = (v, yes, no, unknown) => (v == null ? unknown : v ? yes : no)
 </script>
 
 <template>
@@ -65,9 +67,11 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
     <h3 id="h-vstat">สถานะพันธุ์พืชจากทะเบียนพันธุ์พืช</h3>
     <div class="row" style="gap:8px">
       <b>{{ r.varietyStatus.name }}</b>
-      <span :class="['badge', r.varietyStatus.registered ? 'b-ok' : 'b-neu']">{{ r.varietyStatus.registered ? 'ขึ้นทะเบียนแล้ว' : 'ยังไม่ขึ้นทะเบียน' }}</span>
-      <span :class="['badge', r.varietyStatus.protected ? 'b-warn' : 'b-neu']">{{ r.varietyStatus.protected ? 'เป็นพันธุ์ที่ได้รับความคุ้มครอง' : 'ไม่ได้รับความคุ้มครอง' }}</span>
+      <span v-if="r.varietyStatus.registryStatus" class="badge b-sage">{{ r.varietyStatus.registryStatus }}</span>
+      <span :class="['badge', r.varietyStatus.registered ? 'b-ok' : 'b-neu']">{{ statusText(r.varietyStatus.registered, 'ขึ้นทะเบียนแล้ว', 'ยังไม่ขึ้นทะเบียน', 'ไม่มีข้อมูลการขึ้นทะเบียน') }}</span>
+      <span :class="['badge', r.varietyStatus.protected ? 'b-warn' : 'b-neu']">{{ statusText(r.varietyStatus.protected, 'เป็นพันธุ์ที่ได้รับความคุ้มครอง', 'ไม่ได้รับความคุ้มครอง', 'ไม่มีข้อมูลการคุ้มครอง') }}</span>
     </div>
+    <p v-if="r.varietyStatus.registered == null || r.varietyStatus.protected == null" class="cap">ทะเบียนพันธุ์พืชไม่มีข้อมูลบางรายการ ควรตรวจกับกรมวิชาการเกษตรก่อนดำเนินการ</p>
     <p class="cap t2">ระบบนี้อ่านสถานะจากระบบทะเบียนพันธุ์พืชเท่านั้น ไม่ได้ดำเนินการจดทะเบียนหรือขึ้นทะเบียนพันธุ์</p>
   </section>
 
@@ -163,7 +167,6 @@ const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
               <li v-if="it.publishedAt">เรียบเรียงและเผยแพร่โดยผู้ดูแลระบบ{{ it.publishedBy ? ` (${it.publishedBy})` : '' }} เมื่อ {{ fmtD(it.publishedAt) }}</li>
               <li v-if="it.lawsReviewedAt">ทบทวนการเปลี่ยนแปลงของกฎหมายที่อ้างอิงล่าสุด {{ fmtD(it.lawsReviewedAt) }}</li>
               <li>{{ EXPERT_REVIEW }}</li>
-              <li v-if="it.sourceNote">บันทึกที่มาของข้อมูล: {{ it.sourceNote }}</li>
             </ul>
           </div>
         </div>

@@ -13,6 +13,7 @@ import DemoDataNotice from '@/subsystems/plant-activity/components/PlantDataNoti
 import PrintLayout from '@/shared/ui/PrintLayout.vue'
 import CheckResultPanel from '@/subsystems/plant-activity/components/CheckResultPanel.vue'
 import CountryPicker from '@/subsystems/plant-activity/components/CountryPicker.vue'
+import { PLANT_CHECK_USE_MOCK } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { plantRegistryApi } from '@/shared/services/plantRegistryApi'
 import { countryApi } from '@/shared/services/countryApi'
 import { toast, saveFailed } from '@/shared/composables/useFeedback'
@@ -144,7 +145,7 @@ const print = () => window.print()
       <BaseButton variant="outline" icon="arrow-left" @click="backFromResult">ย้อนกลับไปแก้ไข</BaseButton>
       <BaseButton icon="refresh" @click="runCheck">ลองใหม่อีกครั้ง</BaseButton>
     </StateBlock>
-    <PrintLayout v-else-if="flow.result" :system="SYSTEM" title="ผลการตรวจสอบข้อกำหนด" :note="DISCLAIMER">
+    <PrintLayout v-else-if="flow.result" :demo="PLANT_CHECK_USE_MOCK" :system="SYSTEM" title="ผลการตรวจสอบข้อกำหนด" :note="DISCLAIMER">
       <div class="actions no-print" style="justify-content:flex-end">
         <BaseButton variant="ghost" icon="arrow-left" @click="backFromResult">แก้ไขข้อมูล</BaseButton>
         <BaseButton variant="outline" icon="refresh" @click="startOver">ตรวจสอบรายการใหม่</BaseButton>
