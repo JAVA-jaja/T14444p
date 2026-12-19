@@ -2,7 +2,9 @@ package th.ac.ipm.auth.certificate;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
+import th.ac.ipm.auth.TestSummaryExtension;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
@@ -41,6 +43,7 @@ import static org.mockito.Mockito.when;
 /**
  * Use Case U2 (Certificate and Renewal System): Create Renewal Request.
  */
+@ExtendWith(TestSummaryExtension.class)
 class CertU2CreateRenewalTest {
 
     @TempDir
@@ -96,7 +99,7 @@ class CertU2CreateRenewalTest {
     }
 
     @Test
-    @DisplayName("TC-01 ไม่มี token เมื่อยื่นต่ออายุใบรับรอง ต้องคืน 401 Unauthorized")
+    @DisplayName("TC-05 ไม่มี token เมื่อยื่นต่ออายุใบรับรอง ต้องคืน 401 Unauthorized")
     void submitRenewal_missingToken_returns401() {
         DefaultCertAuthResolver auth = newAuthResolver();
         CertException ex = assertThrows(CertException.class, () -> auth.requireFarmer(null));
@@ -104,7 +107,7 @@ class CertU2CreateRenewalTest {
     }
 
     @Test
-    @DisplayName("TC-02 ผู้ใช้ไม่ใช่ Farmer เมื่อยื่นต่ออายุ ต้องคืน 403 Forbidden")
+    @DisplayName("TC-06 ผู้ใช้ไม่ใช่ Farmer เมื่อยื่นต่ออายุ ต้องคืน 403 Forbidden")
     void submitRenewal_nonFarmerToken_returns403() {
         DefaultCertAuthResolver auth = newAuthResolver();
         CertException ex = assertThrows(CertException.class, () -> auth.requireFarmer("Bearer verifier-tok"));
@@ -112,7 +115,7 @@ class CertU2CreateRenewalTest {
     }
 
     @Test
-    @DisplayName("TC-03 เกษตรกรคนอื่นยื่นต่ออายุใบรับรองที่ไม่ใช่ของตน ต้องคืน 403 Forbidden")
+    @DisplayName("TC-07 เกษตรกรคนอื่นยื่นต่ออายุใบรับรองที่ไม่ใช่ของตน ต้องคืน 403 Forbidden")
     void submitRenewal_otherFarmerCertificate_throws403() {
         CertificateRepository certRepo = mock(CertificateRepository.class);
         when(certRepo.findById("c-1")).thenReturn(Optional.of(sampleCert("c-1", "U-0003")));
@@ -126,7 +129,7 @@ class CertU2CreateRenewalTest {
     }
 
     @Test
-    @DisplayName("TC-04 ยื่นต่ออายุซ้ำขณะมีคำร้อง PENDING_REVIEW ค้างอยู่ ต้องคืน 409 Conflict")
+    @DisplayName("TC-08 ยื่นต่ออายุซ้ำขณะมีคำร้อง PENDING_REVIEW ค้างอยู่ ต้องคืน 409 Conflict")
     void submitRenewal_duplicatePendingRequest_throws409() {
         CertificateRepository certRepo = mock(CertificateRepository.class);
         RenewalRequestRepository renewalRepo = mock(RenewalRequestRepository.class);
@@ -142,7 +145,7 @@ class CertU2CreateRenewalTest {
     }
 
     @Test
-    @DisplayName("TC-05 แนบไฟล์ปลอมนามสกุลหรือขนาดเกิน 10MB ต้องคืน 400 Bad Request")
+    @DisplayName("TC-09 แนบไฟล์ปลอมนามสกุลหรือขนาดเกิน 10MB ต้องคืน 400 Bad Request")
     void submitRenewal_invalidOrOversizedAttachment_throws400() {
         PrivateFileStorageService storage = new PrivateFileStorageService(tempDir.toString(), mock(StoredFileRepository.class));
         MockMultipartFile spoofed = new MockMultipartFile("attachments", "fake.pdf", "application/pdf", "plain text".getBytes());
@@ -157,7 +160,7 @@ class CertU2CreateRenewalTest {
     }
 
     @Test
-    @DisplayName("TC-06 Farmer เจ้าของใบรับรองยื่นต่ออายุพร้อมไฟล์ PDF ถูกต้อง สำเร็จและเก็บไฟล์นอก public path")
+    @DisplayName("TC-10 Farmer เจ้าของใบรับรองยื่นต่ออายุพร้อมไฟล์ PDF ถูกต้อง สำเร็จและเก็บไฟล์นอก public path")
     void submitRenewal_validRequestWithPdf_savesAttachmentOutsidePublicPathAndReturnsPending() {
         CertificateRepository certRepo = mock(CertificateRepository.class);
         RenewalRequestRepository renewalRepo = mock(RenewalRequestRepository.class);
