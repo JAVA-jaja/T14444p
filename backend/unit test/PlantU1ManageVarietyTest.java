@@ -2,7 +2,9 @@ package th.ac.ipm.auth.plant;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
+import th.ac.ipm.auth.TestSummaryExtension;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
@@ -39,6 +41,7 @@ import static org.mockito.Mockito.when;
 /**
  * Use Case U1 (Plant Variety Registration System): Manage Plant Variety Data and Status.
  */
+@ExtendWith(TestSummaryExtension.class)
 class PlantU1ManageVarietyTest {
 
     @TempDir
