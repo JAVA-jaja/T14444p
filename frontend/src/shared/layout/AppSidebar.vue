@@ -20,7 +20,7 @@ const activeRoute = computed(() => {
   return !inNav && parent ? parent : route.name
 })
 const tip = label => (rail.value ? label : null)
-const brandHome = computed(() => homeLinkOf(registry.defaultIndex))
+const brandHome = computed(() => ({ name: 'platform-home' }))
 
 function pickSubsystem (i) {
   if (i === activeSubsystem.value && route.name !== 'forbidden') { layout.subsystemExpanded = !layout.subsystemExpanded; return }

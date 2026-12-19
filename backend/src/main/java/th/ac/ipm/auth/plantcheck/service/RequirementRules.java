@@ -24,12 +24,17 @@ public final class RequirementRules {
     public static String now() { return OffsetDateTime.now(ZONE).truncatedTo(ChronoUnit.SECONDS).toString(); }
     static boolean blank(String s) { return s == null || s.isBlank(); }
 
-    /** The version used for checking: the latest published version whose effective date has arrived. */
-    public static Optional<RequirementVersion> effectiveVersion(Requirement r, String on) {
+    /** The latest published version whose effective date has arrived, ended or not. */
+    public static Optional<RequirementVersion> currentVersion(Requirement r, String on) {
         return r.versions.stream()
                 .filter(v -> "published".equals(v.status) && !blank(v.effectiveFrom) && v.effectiveFrom.compareTo(on) <= 0)
                 .max(Comparator.comparingInt(v -> v.no));
     }
+    /** The end date set by the Admin has passed (the end date itself is still a day of use). */
+    public static boolean ended(RequirementVersion v, String on) { return !blank(v.endsOn) && v.endsOn.compareTo(on) < 0; }
+
+    /** The version used for checking: the current version, unless its use has ended. An older version never comes back. */
+    public static Optional<RequirementVersion> effectiveVersion(Requirement r, String on) { return currentVersion(r, on).filter(v -> !ended(v, on)); }
     public static Optional<RequirementVersion> effectiveVersion(Requirement r) { return effectiveVersion(r, today()); }
 
     /** Status of a rule version (RuleVersion.status): draft → reviewed (Admin confirmed the review) → published. */
@@ -46,17 +51,20 @@ public final class RequirementRules {
     }
     public static boolean hasPublished(Requirement r) { return r.versions.stream().anyMatch(v -> "published".equals(v.status)); }
 
-    /** draft | reviewed | scheduled | in_use | superseded */
+    /** draft | reviewed | scheduled | in_use | ended | superseded */
     public static String versionState(Requirement r, RequirementVersion v) {
         if (DRAFT.equals(v.status)) return "draft";
         if (REVIEWED.equals(v.status)) return "reviewed";
-        if (v.effectiveFrom.compareTo(today()) > 0) return "scheduled";
-        return effectiveVersion(r).map(e -> e.no == v.no).orElse(false) ? "in_use" : "superseded";
+        String on = today();
+        if (v.effectiveFrom.compareTo(on) > 0) return "scheduled";
+        if (!currentVersion(r, on).map(e -> e.no == v.no).orElse(false)) return "superseded";
+        return ended(v, on) ? "ended" : "in_use";
     }
-    /** active | scheduled | unpublished */
+    /** active | scheduled | ended | unpublished */
     public static String requirementState(Requirement r) {
         if (effectiveVersion(r).isPresent()) return "active";
-        return hasPublished(r) ? "scheduled" : "unpublished";
+        if (r.versions.stream().anyMatch(v -> "scheduled".equals(versionState(r, v)))) return "scheduled";
+        return hasPublished(r) ? "ended" : "unpublished";
     }
 
     public record PublishCheck(List<String> errors, List<String> warnings) { }

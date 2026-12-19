@@ -1,0 +1,55 @@
+[{
+	"_id": "2dee210e-76d9-4d06-a76a-bed40555e8af",
+	"topicName": "มาตรฐานสินค้าเกษตร",
+	"topicNo": 11,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "2e7fbbd2-c043-46dd-b89c-802c8c894cb1",
+	"topicName": "การตรวจสอบลักษณะพันธุ์",
+	"topicNo": 4,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "73c10f4c-24a0-489c-8db6-5c96ad6ff01c",
+	"topicName": "สิทธิผู้ปรับปรุงพันธุ์",
+	"topicNo": 2,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "7eecb4ac-ce88-4251-91bf-ae3c8918c01b",
+	"topicName": "การคุ้มครองพันธุ์พืชใหม่",
+	"topicNo": 3,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "85da5028-b915-42ce-a81d-48933afbfca6",
+	"topicName": "การนำเข้าเมล็ดพันธุ์",
+	"topicNo": 6,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "968d1c17-2da2-40ef-b1c0-9977701c88d3",
+	"topicName": "การกักพืชและใบรับรองสุขอนามัยพืช",
+	"topicNo": 10,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "d3788b75-d82d-492a-b896-5ea7a5a4b25b",
+	"topicName": "เมล็ดพันธุ์ควบคุม",
+	"topicNo": 9,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "db71018d-a4e7-4b0a-b731-b9e369d34b8b",
+	"topicName": "การขึ้นทะเบียนพันธุ์",
+	"topicNo": 1,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+},
+{
+	"_id": "e7f4dd34-64a2-45df-92f5-b6a21f2a7fc6",
+	"topicName": "การผลิตที่ดี (GAP)",
+	"topicNo": 5,
+	"_class": "th.ac.ipm.auth.lawrepo.db.TopicRecord"
+}]
+

@@ -254,6 +254,7 @@ public class CheckService {
             if (variety.isPresent()) {
                 varietyStatus = new LinkedHashMap<>();
                 varietyStatus.put("varietyId", varietyId); varietyStatus.put("name", variety.get().name());
+                varietyStatus.put("registryStatus", variety.get().registryStatus());
                 varietyStatus.put("registered", variety.get().registered()); varietyStatus.put("protected", variety.get().isProtected());
             } else if (!plants.hasVarieties(plantId)) {
                 warnings.add("มีข้อกำหนดที่ขึ้นกับสถานะการขึ้นทะเบียนหรือการคุ้มครองพันธุ์ แต่ทะเบียนพันธุ์พืชยังไม่มีรายชื่อพันธุ์ของ" + plants.plantName(plantId)
@@ -343,7 +344,12 @@ public class CheckService {
                 .map(x -> item(x.requirement(), x.version(), plants.countryCode(rec.destinationCountryId), Map.of(), lawView)).toList();
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("checkedAt", rec.checkedAt);
-        result.put("input", input(rec.plantId, rec.activityType, variety, VARIETY_UNKNOWN.equals(rec.varietyId), plants.countryCode(rec.destinationCountryId)));
+        Map<String, Object> input = input(rec.plantId, rec.activityType, variety, VARIETY_UNKNOWN.equals(rec.varietyId), plants.countryCode(rec.destinationCountryId));
+        // the variety's name as it was when checked: the registry may have renamed or removed it since
+        if (variety != null && s.result() != null && s.result().varietyStatus != null && s.result().varietyStatus.get("name") != null) {
+            input.put("varietyName", s.result().varietyStatus.get("name"));
+        }
+        result.put("input", input);
         result.put("overall", s.result() == null ? "none" : s.result().overallStatus);
         result.put("items", items); result.put("documents", documents(items));
         result.put("varietyStatus", s.result() == null ? null : s.result().varietyStatus);

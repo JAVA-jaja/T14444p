@@ -6,7 +6,8 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 /** Table "RuleVersion". Diagram: RuleVersionId (PK), versionNumber, status, effectiveFrom, effectiveTo, changeNote, PublishedAt.
  *  Added: ruleId (FK of the Rule 1–1..* RuleVersion line), title, jurisdictionType, permit, conditions,
- *  checksVarietyStatus, createdAt, createdBy, publishedBy, lawsReviewedAt, lawsReviewedBy, plainSummary. */
+ *  checksVarietyStatus, createdAt, createdBy, publishedBy, lawsReviewedAt, lawsReviewedBy, plainSummary,
+ *  endsOn, endNote, endedAt, endedBy. */
 @Document("rule_versions")
 public class RuleVersion {
     @Id public String id;                // RuleVersionId (UUID)
@@ -14,7 +15,7 @@ public class RuleVersion {
     public int versionNumber;
     public String status;                // RuleStatus: DRAFT → REVIEWED → PUBLISHED (data dictionary; the API uses lowercase)
     public String effectiveFrom;         // yyyy-MM-dd ("" = not set yet)
-    public String effectiveTo;           // day before the next published version takes effect (null = open)
+    public String effectiveTo;           // last day in force: the day before the next published version, or endsOn when that is earlier (null = open)
     public String changeNote;
     public String publishedAt;
     public String title;                 // added
@@ -26,6 +27,10 @@ public class RuleVersion {
     public String createdAt;             // added
     public String createdBy;             // added
     public String publishedBy;           // added
+    public String endsOn;                // added: last day of use set by an Admin, without a replacing version (null = none)
+    public String endNote;               // added: why it ends
+    public String endedAt;               // added
+    public String endedBy;               // added
     public String lawsReviewedAt;        // added: Admin checked that a later change of a cited law does not affect this version
     public String lawsReviewedBy;        // added
 }

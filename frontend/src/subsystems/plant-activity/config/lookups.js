@@ -45,12 +45,14 @@ export const VERSION_STATE = {
   reviewed: { label: 'ตรวจทานแล้ว · รอเผยแพร่', badge: 'b-sage', help: 'ตรวจทานแล้ว เผยแพร่ได้ · ถ้าแก้ไขอีกจะกลับเป็นร่าง' },
   scheduled: { label: 'เผยแพร่แล้ว · รอวันมีผล', badge: 'b-olive', help: 'จะถูกใช้ตรวจสอบเมื่อถึงวันที่มีผลบังคับใช้' },
   in_use: { label: 'ใช้ตรวจสอบอยู่', badge: 'b-ok', help: 'ฉบับที่ระบบใช้ตรวจสอบในวันนี้' },
+  ended: { label: 'สิ้นสุดการใช้แล้ว', badge: 'b-err', help: 'พ้นวันสิ้นสุดแล้ว ไม่ใช้ตรวจสอบ · เก็บไว้ดูย้อนหลัง' },
   superseded: { label: 'ถูกแทนที่แล้ว', badge: 'b-neu', help: 'มีฉบับใหม่กว่าที่มีผลแล้ว · เก็บไว้ดูย้อนหลัง' }
 }
 /** Requirement state (Admin list and dashboard). */
 export const REQUIREMENT_STATE = {
   active: { label: 'ใช้ตรวจสอบอยู่', badge: 'b-ok' },
   scheduled: { label: 'รอวันมีผล', badge: 'b-olive' },
+  ended: { label: 'สิ้นสุดการใช้แล้ว', badge: 'b-err' },
   unpublished: { label: 'ยังไม่เคยเผยแพร่', badge: 'b-neu' }
 }
 

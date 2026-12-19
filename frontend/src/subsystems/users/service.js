@@ -1,4 +1,4 @@
-/* Prototype store. Replace these local demo records with authenticated API calls before production. */
+/* Accounts, role table and audit: the backend, or demo records kept in this browser when USERS_USE_MOCK. */
 import { reactive } from 'vue'
 import { http, USE_MOCK } from '@/shared/services/http'
 
@@ -32,7 +32,8 @@ function read () {
   try { return { ...seed, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { return seed }
 }
 
-export const demoStore = reactive(read())
+/* With the backend the store starts empty, so demo accounts never show while loading or when a request fails. */
+export const demoStore = reactive(USERS_USE_MOCK ? read() : { users: [], audit: [], access: {} })
 export const ROLE_OPTIONS = [
   { value: 'Admin', label: 'ผู้ดูแลระบบ' }, { value: 'Verifier', label: 'ผู้ตรวจสอบข้อมูล' },
   { value: 'Farmer', label: 'เกษตรกร' }, { value: 'Public', label: 'ผู้ใช้ทั่วไป' }
@@ -57,7 +58,7 @@ export async function loadUsers () {
 }
 export async function saveUser (data) {
   if (!USERS_USE_MOCK) {
-    const payload = { name: data.name, email: data.email, phone: data.phone || '', address: data.address || '', role: data.role }
+    const payload = { name: data.name, email: data.email, phone: data.phone || '', address: data.address || '', role: data.role, password: data.password || null }
     const saved = data.id ? await http.put(`/users/${encodeURIComponent(data.id)}`, payload) : await http.post('/users', payload)
     const index = demoStore.users.findIndex(user => user.id === saved.id)
     if (index < 0) demoStore.users.unshift(saved)
@@ -142,7 +143,17 @@ export async function saveProfile (changes, role, email) {
   persist()
 }
 
-export function registerLocalAccount ({ name, email, password, role }) {
+/** Sign-up page: creates a Farmer or Public account that can sign in at once. */
+export async function registerAccount (data) {
+  if (USE_MOCK && USERS_USE_MOCK) return registerLocalAccount(data)
+  await http.post('/auth/register', data, { skipAuth: true })
+}
+
+export async function changePassword (currentPassword, newPassword) {
+  await http.put('/users/me/password', { currentPassword, newPassword })
+}
+
+function registerLocalAccount ({ name, email, password, role }) {
   const normalizedEmail = email.trim().toLowerCase()
   if (demoStore.users.some(user => user.email.toLowerCase() === normalizedEmail)) {
     throw new Error('อีเมลนี้มีบัญชีผู้ใช้แล้ว')

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:unit": "node --test tests/unit/citations.test.mjs"
+    "test:unit": "node --test tests/unit/citations.test.mjs tests/unit/official-source.test.mjs"
   },
   "dependencies": {
     "lucide-vue-next": "^0.468.0",
