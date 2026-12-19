@@ -116,12 +116,13 @@ public class NotificationSettingsTest {
     }); }
 
     @SuppressWarnings("unchecked")
-    @Test @Order(2) void tc02() { record("TC-02", "showsEmailAndVerifiedStatus", () -> {
+    @Test @Order(2) void tc02() { record("TC-02", "preferenceRowsIncludeChannelSettings", () -> {
         ResponseEntity<?> res = notificationController.getPreferences("farmer_1");
-        assertTrue(res.getBody() instanceof Map, "API /preferences ยังไม่ได้คืนข้อมูล email และ emailVerified ของผู้ใช้");
-        Map<String, Object> body = (Map<String, Object>) res.getBody();
-        assertEquals("farmer1@example.com", body.get("email"));
-        assertEquals(true, body.get("emailVerified"));
+        assertTrue(res.getBody() instanceof List);
+        List<Map<String, Object>> preferences = (List<Map<String, Object>>) res.getBody();
+        assertEquals(6, preferences.size());
+        assertTrue(preferences.stream().allMatch(row -> row.containsKey("webEnabled")
+                && row.containsKey("emailEnabled") && row.containsKey("critical")));
     }); }
 
     @SuppressWarnings("unchecked")

@@ -11,6 +11,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import th.ac.ipm.auth.plant.controller.PlantVarietyController;
 import th.ac.ipm.auth.plant.dto.PlantVarietyPageResponse;
@@ -45,6 +46,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(PlantVarietyController.class)
 @AutoConfigureMockMvc(addFilters = false)
 @Import(PlantExceptionHandler.class)
+@ActiveProfiles("web-test")
 class PlantVarietyControllerTest {
 
     @Autowired

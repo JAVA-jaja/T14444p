@@ -117,6 +117,11 @@ public class EmailTemplateService {
     }
 
     public Map<String, Object> updateTemplate(String type, String subject, String bodyHtml, String updatedBy) {
+        String validationError = validateTemplate(type, subject, bodyHtml);
+        if (validationError != null) {
+            return Map.of("ok", false, "message", validationError);
+        }
+
         List<String> unknown = findUnknownVariables(subject, bodyHtml);
         if (!unknown.isEmpty()) {
             return Map.of(
@@ -189,6 +194,23 @@ public class EmailTemplateService {
     private List<String> findUnknownVariables(String subject, String bodyHtml) {
         List<String> used = extractVariables((subject != null ? subject : "") + " " + (bodyHtml != null ? bodyHtml : ""));
         return used.stream().filter(v -> !ALLOWED_VARIABLES.contains(v)).toList();
+    }
+
+    private String validateTemplate(String type, String subject, String bodyHtml) {
+        if (type == null || type.isBlank()) return "กรุณาระบุประเภทเทมเพลต";
+        if (subject == null || subject.isBlank()) return "กรุณาระบุหัวข้ออีเมล";
+        if (bodyHtml == null || bodyHtml.isBlank()) return "กรุณาระบุเนื้อหาอีเมล";
+
+        String content = subject + " " + bodyHtml;
+        if (content.matches("(?is).*<\\s*/?\\s*script\\b.*")) {
+            return "เนื้อหาอีเมลมีแท็ก script ที่ไม่อนุญาต";
+        }
+
+        String withoutVariables = VAR_PATTERN.matcher(content).replaceAll("");
+        if (withoutVariables.contains("{{") || withoutVariables.contains("}}")) {
+            return "รูปแบบตัวแปรในเทมเพลตไม่ถูกต้อง";
+        }
+        return null;
     }
 
     private String render(String template, Map<String, String> data) {

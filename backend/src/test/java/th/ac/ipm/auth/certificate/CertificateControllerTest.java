@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import th.ac.ipm.auth.certificate.controller.CertificateController;
 import th.ac.ipm.auth.certificate.controller.FileDownloadController;
@@ -49,6 +50,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest({CertificateController.class, FileDownloadController.class})
 @AutoConfigureMockMvc(addFilters = false)
 @Import(CertExceptionHandler.class)
+@ActiveProfiles("web-test")
 class CertificateControllerTest {
 
     @Autowired
