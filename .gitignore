@@ -7,3 +7,4 @@ frontend/.env.local
 frontend/.env.local
 uploads/
 e2e/
+.env
