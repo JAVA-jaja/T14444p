@@ -1,5 +1,7 @@
 package th.ac.ipm.auth.plant.service;
 
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -19,6 +21,7 @@ import th.ac.ipm.auth.plant.model.PlantVarietyHistory;
 import th.ac.ipm.auth.plant.repository.PlantVarietyHistoryRepository;
 import th.ac.ipm.auth.plant.repository.PlantVarietyRepository;
 import th.ac.ipm.auth.plant.security.PlantOfficerPrincipal;
+import th.ac.ipm.auth.platform.PlantDirectory;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -36,6 +39,7 @@ public class PlantVarietyService {
     private final PlantPhotoStorageService photoStorageService;
     private final PlantCodeGenerator codeGenerator;
     private final MongoTemplate mongoTemplate;
+    private final PlantDirectory plantDirectory;
 
     public PlantVarietyService(
             PlantVarietyRepository plantRepository,
@@ -44,11 +48,24 @@ public class PlantVarietyService {
             PlantCodeGenerator codeGenerator,
             MongoTemplate mongoTemplate
     ) {
+        this(plantRepository, historyRepository, photoStorageService, codeGenerator, mongoTemplate, null);
+    }
+
+    @Autowired
+    public PlantVarietyService(
+            PlantVarietyRepository plantRepository,
+            PlantVarietyHistoryRepository historyRepository,
+            PlantPhotoStorageService photoStorageService,
+            PlantCodeGenerator codeGenerator,
+            MongoTemplate mongoTemplate,
+            ObjectProvider<PlantDirectory> plantDirectoryProvider
+    ) {
         this.plantRepository = plantRepository;
         this.historyRepository = historyRepository;
         this.photoStorageService = photoStorageService;
         this.codeGenerator = codeGenerator;
         this.mongoTemplate = mongoTemplate;
+        this.plantDirectory = plantDirectoryProvider != null ? plantDirectoryProvider.getIfAvailable() : null;
     }
 
     public PlantVarietyPageResponse search(String search, PlantStatus status, String plantType, int page, int size) {
@@ -138,6 +155,9 @@ public class PlantVarietyService {
         history.setUpdatedAt(now);
         historyRepository.save(history);
 
+        if (plantDirectory != null) {
+            plantDirectory.reload();
+        }
         return saved;
     }
 
@@ -207,6 +227,9 @@ public class PlantVarietyService {
         history.setUpdatedAt(now);
         historyRepository.save(history);
 
+        if (plantDirectory != null) {
+            plantDirectory.reload();
+        }
         return saved;
     }
 
