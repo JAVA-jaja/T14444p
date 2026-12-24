@@ -51,8 +51,8 @@ npm run test:e2e:red
 ```
 
 คำสั่งนี้คืน exit code 1 เมื่อ RED ล้มเหลวตามที่ออกแบบไว้
-ผล RED จะเพิ่มท้ายรายงานระบบเช็กลิสต์และเอกสาร หลักฐานอยู่ใน
-`e2e/results/red-evidence/` มีข้อความ assertion ภาพหน้าจอ และ trace
+ผล RED จะเพิ่มท้ายรายงานของแต่ละระบบ หลักฐานอยู่ใน
+`e2e/results/red-evidence/` แยกโฟลเดอร์ตามระบบ มีข้อความ assertion ภาพหน้าจอ และ trace
 ชุดปกติจะไม่รวมไฟล์ `*.red.spec.js`
 
 หากใช้ Chrome ที่ติดตั้งในเครื่องแทน Chromium ของ Playwright ให้ตั้ง
