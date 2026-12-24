@@ -1,6 +1,13 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 
+const systemNames = {
+  users: 'ระบบจัดการผู้ใช้งาน',
+  'users management': 'ระบบจัดการผู้ใช้งาน',
+  checklist: 'ระบบเช็กลิสต์และเอกสาร',
+  'checklist and document': 'ระบบเช็กลิสต์และเอกสาร'
+}
+
 export default class SummaryReporter {
   constructor(options = {}) {
     this.red = options.red || false
@@ -36,10 +43,9 @@ export default class SummaryReporter {
       if (!systems.has(system)) systems.set(system, [])
       systems.get(system).push(section)
     }
-    const names = { users: 'ระบบจัดการผู้ใช้งาน', checklist: 'ระบบเช็กลิสต์และเอกสาร' }
     const marker = '====== RED ที่ตั้งใจให้ FAIL ======'
     for (const [system, sections] of systems) {
-      const name = names[system] || system
+      const name = systemNames[system] || system
       const path = resolve(`e2e/results/e2e-${name}.txt`)
       mkdirSync(dirname(path), { recursive: true })
       const previous = existsSync(path) ? readFileSync(path, 'utf8') : ''
@@ -52,12 +58,16 @@ export default class SummaryReporter {
       process.stdout.write(`\n====== ${name} ======\n\n${content}\n`)
     }
     if (this.evidenceDir) {
-      const dir = resolve(this.evidenceDir)
-      mkdirSync(dir, { recursive: true })
-      for (const [index, test] of (this.tests || []).entries()) {
+      const indices = new Map()
+      for (const test of this.tests || []) {
+        const system = relative(process.cwd(), test.location.file).replaceAll('\\', '/').split('/')[1]
+        const index = (indices.get(system) || 0) + 1
+        indices.set(system, index)
         const result = test.results.at(-1)
         if (!result || result.status !== 'failed') continue
-        const prefix = `TC-${String(index + 1).padStart(2, '0')}`
+        const dir = resolve(this.evidenceDir, system)
+        mkdirSync(dir, { recursive: true })
+        const prefix = `TC-${String(index).padStart(2, '0')}`
         const errors = result.errors.map(error => error.message || error.value || '').join('\n')
         writeFileSync(resolve(dir, `${prefix}-failure.txt`), String(errors).replace(/\x1b\[[0-9;]*m/g, '') + '\n', 'utf8')
         for (const attachment of result.attachments) {
