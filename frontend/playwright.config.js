@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
-  testIgnore: '**/*.red.spec.js',
+  grepInvert: /RED /,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: [['list'], ['./e2e/reporters/summary.js']],

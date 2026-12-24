@@ -11,8 +11,8 @@ npm run test:e2e
 เลือกไฟล์หรือเปิดหน้าต่าง Playwright:
 
 ```sh
-npm run test:e2e -- e2e/users
-npm run test:e2e -- e2e/checklist
+npm run test:e2e -- users-management.spec.js
+npm run test:e2e -- checklist.spec.js
 npm run test:e2e:ui
 ```
 
@@ -26,12 +26,8 @@ Playwright เปิด Vite ที่พอร์ต 4175 ให้อัตโ
 
 | ไฟล์ | พฤติกรรม |
 | --- | --- |
-| users/accounts.spec.js | ค้นหา กรอง เพิ่ม แก้ไข ยกเลิก และเปลี่ยนสถานะบัญชี |
-| users/profile.spec.js | แก้ไขข้อมูลส่วนตัวและโหลดข้อมูลกลับ |
-| users/history.spec.js | ค้นหา กรอง ล้างตัวกรอง และส่งออก CSV |
-| users/support.spec.js | ส่งรายงาน บันทึกผล ตรวจสอบ และส่งกลับคิว |
-| checklist/templates.spec.js | สร้างและจัดรายการ สร้างฉบับใหม่ เปลี่ยนสถานะ จัดการไฟล์ตัวอย่าง และลองโหลดใหม่ |
-| checklist/documents.spec.js | สร้างเช็กลิสต์ แนบ เปลี่ยน ดาวน์โหลด ลบไฟล์ ติ๊กความพร้อม และลองใหม่เมื่อ API ล้มเหลว |
+| users management/users-management.spec.js | บัญชี โปรไฟล์ ประวัติ และรายการแจ้งปัญหา |
+| checklist and document/checklist.spec.js | แม่แบบ เช็กลิสต์ และเอกสาร |
 
 ชุดนี้ตรวจพฤติกรรม UI กับข้อมูลจำลอง การบันทึกจริง การตรวจไฟล์ที่เซิร์ฟเวอร์
 และบริการภายนอกต้องทดสอบกับ backend แยกต่างหาก
@@ -53,7 +49,7 @@ npm run test:e2e:red
 คำสั่งนี้คืน exit code 1 เมื่อ RED ล้มเหลวตามที่ออกแบบไว้
 ผล RED จะเพิ่มท้ายรายงานของแต่ละระบบ หลักฐานอยู่ใน
 `e2e/results/red-evidence/` แยกโฟลเดอร์ตามระบบ มีข้อความ assertion ภาพหน้าจอ และ trace
-ชุดปกติจะไม่รวมไฟล์ `*.red.spec.js`
+ชุดปกติจะข้ามกรณีที่ชื่อมี `RED ` ส่วนคำสั่ง RED จะเลือกเฉพาะกรณีเหล่านี้
 
 หากใช้ Chrome ที่ติดตั้งในเครื่องแทน Chromium ของ Playwright ให้ตั้ง
 `E2E_BROWSER_CHANNEL=chrome` ก่อนรัน
