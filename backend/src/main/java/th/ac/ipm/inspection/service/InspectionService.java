@@ -139,7 +139,8 @@ public class InspectionService {
         }
 
         assignmentRepository.findByApplicationId(applicationId).ifPresent(assignment -> {
-            if ("ASSIGNED".equals(assignment.getAssignmentStatus())) {
+            if ("ASSIGNED".equals(assignment.getAssignmentStatus())
+                    || ("RESUBMITTED".equals(prevStatus) && "COMPLETED".equals(assignment.getAssignmentStatus()))) {
                 assignment.setAssignmentStatus("ACCEPTED");
                 assignment.setAcceptedAt(now);
                 assignmentRepository.save(assignment);

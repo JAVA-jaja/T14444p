@@ -7,8 +7,6 @@ services:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-T14DB}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-T14MongoDB}
       MONGO_INITDB_DATABASE: plant_rights
-    ports:
-      - "27017:27017"
     volumes:
       - mongodb_data:/data/db
     healthcheck:
@@ -17,6 +15,20 @@ services:
       timeout: 5s
       retries: 5
       start_period: 15s
+
+  backend:
+    build: .
+    environment:
+      PORT: 8080
+      MONGODB_URI: mongodb://T14DB:T14MongoDB@mongodb:27017/plant_rights_v2?authSource=admin
+      FRONTEND_ORIGIN: http://localhost:5173
+      AUTH_USERNAME: admin
+      AUTH_PASSWORD: adminT14
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
 
 volumes:
   mongodb_data:

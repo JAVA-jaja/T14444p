@@ -1,0 +1,14 @@
+target
+.mvn/wrapper/maven-wrapper.jar
+.idea
+.vscode
+*.iml
+.env
+.env.*
+!.env.example
+.git
+*.log
+Dockerfile
+.dockerignore
+compose.yaml
+uploads

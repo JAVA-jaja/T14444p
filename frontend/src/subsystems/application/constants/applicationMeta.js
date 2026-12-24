@@ -56,6 +56,7 @@ export const APPLICATION_STATUS_META = {
 export const DOCUMENT_VERIFY_META = {
   PENDING: { label: 'รอตรวจสอบ', vsClass: 'pending', icon: 'clock' },
   VERIFIED: { label: 'ตรวจสอบแล้ว', vsClass: 'pass', icon: 'check-circle' },
+  PASSED: { label: 'ผ่านการตรวจสอบ', vsClass: 'pass', icon: 'check-circle' },
   REJECTED: { label: 'ไม่ผ่านการตรวจสอบ', vsClass: 'fail', icon: 'x-circle' },
   NONE: { label: 'ยังไม่ได้ตรวจสอบ', vsClass: 'none', icon: 'minus-circle' }
 }

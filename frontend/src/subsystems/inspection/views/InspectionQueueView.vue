@@ -37,6 +37,10 @@ const loading = ref(true)
 const error = ref('')
 const items = ref([])
 
+const queueStatusOptions = Object.entries(APPLICATION_STATUSES).filter(
+  ([key]) => key !== 'DRAFT' && key !== 'CANCELLED'
+)
+
 const q = ref('')
 const filterType = ref('')
 const filterStatus = ref('')
@@ -216,7 +220,7 @@ function handleResetMock () {
         <select id="insp-status" v-model="filterStatus" class="select">
           <option value="">ทุกสถานะ</option>
           <option
-            v-for="(s, key) in APPLICATION_STATUSES"
+            v-for="[key, s] in queueStatusOptions"
             :key="key"
             :value="key"
           >

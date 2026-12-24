@@ -4,8 +4,14 @@ import { ApiError, USE_MOCK, http } from '@/shared/services/http'
 import { sessionState } from '@/shared/auth/session'
 import { INITIAL_APPLICATIONS } from '../mocks/applications'
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ||
-  `${String(import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '')}/api`
+const API_ORIGIN = String(import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '')
+const API_BASE = import.meta.env.VITE_API_BASE_URL || `${API_ORIGIN}/api`
+
+export function resolveApplicationFileUrl (fileUrl) {
+  if (!fileUrl || fileUrl.startsWith('#') || fileUrl.startsWith('http') || fileUrl.startsWith('blob:')) return fileUrl
+  if (import.meta.env.VITE_API_BASE_URL) return fileUrl
+  return fileUrl.startsWith('/') ? `${API_ORIGIN}${fileUrl}` : fileUrl
+}
 
 const clone = v => JSON.parse(JSON.stringify(v))
 let mockRows = clone(INITIAL_APPLICATIONS)

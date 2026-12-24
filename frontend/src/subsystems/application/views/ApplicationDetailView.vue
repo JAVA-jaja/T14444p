@@ -18,7 +18,7 @@ import {
   DOCUMENT_VERIFY_META,
   EDITABLE_STATUSES
 } from '../constants/applicationMeta'
-import { cancelApplication, getApplication } from '../services/applicationApi'
+import { cancelApplication, getApplication, resolveApplicationFileUrl } from '../services/applicationApi'
 
 const route = useRoute()
 const { can } = useSession()
@@ -72,7 +72,7 @@ function openFile (doc) {
     toast('info', 'ไฟล์ตัวอย่าง (โหมดสาธิต)', `ไฟล์ "${doc.FileName}" เป็นข้อมูลสาธิตในเบราว์เซอร์`)
     return
   }
-  window.open(doc.FileUrl, '_blank', 'noopener')
+  window.open(resolveApplicationFileUrl(doc.FileUrl), '_blank', 'noopener,noreferrer')
 }
 
 async function handleCancelConfirm (reason) {
