@@ -176,3 +176,25 @@ backend ตรวจบทบาทจาก token ที่ออกตอน�
 > ค่าบัญชี MongoDB เริ่มต้นมีไว้เพื่อพัฒนาในเครื่องเท่านั้น ห้ามใช้ค่าเหล่านี้ในระบบจริง ควรกำหนด `MONGO_ROOT_USERNAME`, `MONGO_ROOT_PASSWORD` และ `MONGODB_URI` ให้ตรงกันผ่าน environment ที่ปลอดภัย
 >
 > ก่อนนำขึ้นใช้งานจริง ต้องปิดบัญชีทดสอบ (`AUTH_TEST_ACCOUNTS_ENABLED=false`) และตั้ง `AUTH_USERNAME` / `AUTH_PASSWORD` ใหม่หรือเลิกใช้บัญชีสำรองนี้
+> จุดเชื่อมต่อยืนยันตัวตนใน backend เป็นโครงเริ่มต้นและออก token ชั่วคราวเมื่อกำหนดบัญชีผ่าน environment variables แล้ว ควรเปลี่ยนเป็น identity store และ signed session token ก่อนนำขึ้นใช้งานจริง
+
+
+## การตั้งค่าส่งอีเมลแจ้งเตือน (ระบบย่อยที่ 9)
+
+### ทดสอบในเครื่อง (dev - Mailpit)
+1. รัน Mailpit: `docker compose up -d mailpit`
+2. เปิดดูอีเมลได้ที่ `http://localhost:8025`
+
+### ใช้งานจริง (prod - SMTP เช่น Gmail App Password)
+ตั้งค่า environment variables ก่อนรัน backend ด้วย profile `prod`:
+```powershell
+$env:SPRING_PROFILES_ACTIVE="prod"
+$env:MAIL_HOST="smtp.gmail.com"
+$env:MAIL_PORT="587"
+$env:MAIL_USERNAME="your-email@gmail.com"
+$env:MAIL_PASSWORD="your-16-char-app-password"
+$env:MAIL_FROM="your-email@gmail.com"
+$env:MAIL_SMTP_AUTH="true"
+$env:MAIL_SMTP_STARTTLS="true"
+mvn spring-boot:run
+```

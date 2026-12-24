@@ -19,6 +19,10 @@ export default defineConfig(({ mode }) => {
           // Through the proxy the browser call is same-origin, so drop Origin: otherwise Spring treats it as a
           // cross-origin call and its CORS rule (one origin, GET/POST only) rejects PUT/DELETE and other ports.
           configure: proxy => proxy.on('proxyReq', req => req.removeHeader('origin'))
+        },
+        '/uploads': {
+          target: env.VITE_API_PROXY_TARGET || 'http://localhost:8080',
+          changeOrigin: true
         }
       }
     }

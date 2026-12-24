@@ -5,4 +5,7 @@ frontend/node_modules/
 frontend/dist/
 frontend/.env.local
 uploads/
-e2e/
+.env
+/e2e/
+frontend/playwright-report/
+frontend/test-results/

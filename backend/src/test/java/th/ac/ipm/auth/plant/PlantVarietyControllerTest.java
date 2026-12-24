@@ -1,13 +1,17 @@
 package th.ac.ipm.auth.plant;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import th.ac.ipm.auth.plant.controller.PlantVarietyController;
 import th.ac.ipm.auth.plant.dto.PlantVarietyPageResponse;
@@ -21,6 +25,7 @@ import th.ac.ipm.auth.plant.security.DefaultPlantAuthResolver;
 import th.ac.ipm.auth.plant.security.PlantAuthResolver;
 import th.ac.ipm.auth.plant.security.PlantOfficerPrincipal;
 import th.ac.ipm.auth.plant.service.PlantVarietyService;
+import th.ac.ipm.auth.service.TokenSessionStore;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -39,7 +44,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(PlantVarietyController.class)
+@AutoConfigureMockMvc(addFilters = false)
 @Import(PlantExceptionHandler.class)
+@ActiveProfiles("web-test")
 class PlantVarietyControllerTest {
 
     @Autowired
@@ -204,13 +211,26 @@ class PlantVarietyControllerTest {
     }
 
     @Test
-    void defaultAuthResolver_rejectsMissingWith401AndUnverifiedTokenWith403() {
-        DefaultPlantAuthResolver resolver = new DefaultPlantAuthResolver();
+    void defaultAuthResolver_validatesSessionAndRole() {
+        ObjectProvider<MongoTemplate> emptyProvider = org.mockito.Mockito.mock(ObjectProvider.class);
+        TokenSessionStore store = new TokenSessionStore(emptyProvider);
+        store.create("verifier-tok", "U-0002", "วิภา ตรวจดี", "Verifier", false);
+        store.create("farmer-tok", "U-0003", "ประยูร ทำนาดี", "Farmer", false);
+
+        DefaultPlantAuthResolver resolver = new DefaultPlantAuthResolver(store);
 
         PlantException noHeader = assertThrows(PlantException.class, () -> resolver.requireVerifier(null));
         assertEquals(HttpStatus.UNAUTHORIZED, noHeader.getStatus());
 
-        PlantException unverified = assertThrows(PlantException.class, () -> resolver.requireVerifier("Bearer some-token"));
-        assertEquals(HttpStatus.FORBIDDEN, unverified.getStatus());
+        PlantException unknownToken = assertThrows(PlantException.class, () -> resolver.requireVerifier("Bearer unknown-token"));
+        assertEquals(HttpStatus.UNAUTHORIZED, unknownToken.getStatus());
+
+        PlantException farmerForbidden = assertThrows(PlantException.class, () -> resolver.requireVerifier("Bearer farmer-tok"));
+        assertEquals(HttpStatus.FORBIDDEN, farmerForbidden.getStatus());
+
+        PlantOfficerPrincipal principal = resolver.requireVerifier("Bearer verifier-tok");
+        assertEquals("U-0002", principal.userId());
+        assertEquals("วิภา ตรวจดี", principal.name());
+        assertEquals("Verifier", principal.role());
     }
 }

@@ -24,6 +24,9 @@ import * as registryPermissions from './plant-registry/permissions'
 import * as analyticsRoutes from './analytics/routes'
 import * as analyticsNav from './analytics/navigation'
 import * as analyticsPermissions from './analytics/permissions'
+import * as notifRoutes from './notifications/routes'
+import * as notifNav from './notifications/navigation'
+import * as notifPermissions from './notifications/permissions'
 
 import * as lawRoutes from './law-repository/routes'
 import * as lawNav from './law-repository/navigation'
@@ -32,6 +35,9 @@ import * as lawPermissions from './law-repository/permissions'
 import * as inspectionRoutes from './inspection/routes'
 import * as inspectionNav from './inspection/navigation'
 import * as inspectionPermissions from './inspection/permissions'
+import * as certRoutes from './certificates/routes'
+import * as certNav from './certificates/navigation'
+import * as certPermissions from './certificates/permissions'
 
 const MODULES = [
   {
@@ -66,6 +72,11 @@ const MODULES = [
     parentRoute: usersNav.PARENT_ROUTE, permissions: usersPermissions
   },
   {
+    index: certRoutes.CERT_SUBSYSTEM, home: 'cert.home',
+    routes: certRoutes.routes, nav: certNav.NAV,
+    parentRoute: certNav.PARENT_ROUTE, permissions: certPermissions
+  },
+  {
     index: checklistRoutes.CHECKLIST_SUBSYSTEM, home: 'checklist.home',
     routes: checklistRoutes.routes, nav: checklistNav.NAV,
     parentRoute: checklistNav.PARENT_ROUTE, permissions: checklistPermissions
@@ -79,6 +90,14 @@ const MODULES = [
     index: analyticsRoutes.ANALYTICS_SUBSYSTEM, home: 'analytics.home',
     routes: analyticsRoutes.routes, nav: analyticsNav.NAV,
     parentRoute: analyticsNav.PARENT_ROUTE, permissions: analyticsPermissions
+  },
+  {
+    index: notifRoutes.NOTIFICATIONS_SUBSYSTEM,
+    home: 'notifications.settings',
+    routes: notifRoutes.routes,
+    nav: notifNav.NAV,
+    parentRoute: notifNav.PARENT_ROUTE,
+    permissions: notifPermissions
   }
 ]
 

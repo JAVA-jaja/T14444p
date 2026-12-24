@@ -16,19 +16,13 @@ services:
       retries: 5
       start_period: 15s
 
-  backend:
-    build: .
-    environment:
-      PORT: 8080
-      MONGODB_URI: mongodb://T14DB:T14MongoDB@mongodb:27017/plant_rights_v2?authSource=admin
-      FRONTEND_ORIGIN: http://localhost:5173
-      AUTH_USERNAME: admin
-      AUTH_PASSWORD: adminT14
+  mailpit:
+    image: axllent/mailpit
+    container_name: plant-rights-mailpit
+    restart: unless-stopped
     ports:
-      - "8080:8080"
-    depends_on:
-      mongodb:
-        condition: service_healthy
+      - "1025:1025"
+      - "8025:8025"
 
 volumes:
   mongodb_data:

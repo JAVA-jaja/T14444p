@@ -49,8 +49,7 @@ async function saveDraftAndAdvance (nextStatus) {
     {
       targetCategory: editDraft.value.targetCategory,
       oldText: editDraft.value.oldText,
-      newText: editDraft.value.newText,
-      reviewer: editDraft.value.reviewer
+      newText: editDraft.value.newText, 
     }
   )
   toast('ok', `บันทึกและอัปเดตสถานะ ${editingItem.value.id} เป็น "${nextStatus}" แล้ว`)
