@@ -1,7 +1,14 @@
 /* ข้อมูลจำลองสำหรับระบบที่ 4 (ทำงานร่วมกับ applicationApi ของระบบที่ 3) */
 import { nowISO } from '@/shared/utils/format'
+import { ApiError } from '@/shared/services/http'
 import { sessionState } from '@/shared/auth/session'
-import { getApplication, listApplications } from '@/subsystems/application/services/applicationApi'
+import {
+  applyMockDocumentVerification,
+  applyMockStatusTransition,
+  getApplication,
+  listApplications
+} from '@/subsystems/application/services/applicationApi'
+import { isInspectableStatus } from '../constants/inspectionMeta'
 
 const INSP_STORAGE_KEY = 'plant-rights-mock-inspections-v1'
 const wait = ms => new Promise(r => setTimeout(r, ms))
@@ -71,6 +78,17 @@ export async function assignTask (applicationId, payload) {
 export async function startReview (applicationId) {
   await wait(150)
   const numId = Number(applicationId)
+  const app = await getApplication(numId)
+  if (app.CurrentStatus === 'SUBMITTED' || app.CurrentStatus === 'RESUBMITTED') {
+    applyMockStatusTransition(
+      numId,
+      'UNDER_REVIEW',
+      'เจ้าหน้าที่รับเรื่องเข้าสู่การตรวจสอบเอกสาร',
+      { changedByUserId: Number(sessionState.user?.id || 2001) }
+    )
+  } else if (app.CurrentStatus !== 'UNDER_REVIEW') {
+    throw new ApiError('ไม่สามารถรับเรื่องคำขอในสถานะปัจจุบันได้', 400, null)
+  }
   const store = readInspectionStore()
   const rec = store[numId] || {}
   if (rec.Assignment && rec.Assignment.AssignmentStatus === 'ASSIGNED') {
@@ -84,20 +102,31 @@ export async function startReview (applicationId) {
 
 export async function verifyDocument (applicationId, documentId, payload) {
   await wait(120)
-  return {
-    Document_Id: Number(documentId),
-    VerifyStatus: payload.VerifyStatus,
-    OfficerRemark: payload.OfficerRemark || '',
-    RejectionType_Id: payload.RejectionType_Id || null
-  }
+  return applyMockDocumentVerification(applicationId, documentId, payload)
 }
 
 export async function submitInspectionDecision (applicationId, payload) {
   await wait(200)
   const numId = Number(applicationId)
+  const app = await getApplication(numId)
+  if (!isInspectableStatus(app.CurrentStatus)) {
+    throw new ApiError('ไม่สามารถบันทึกผลการพิจารณาคำขอที่ปิดรายการแล้วได้', 400, null)
+  }
   const now = nowISO()
   const nextStatus = payload.action
+  if (!['NEED_REVISION', 'PENDING_APPROVAL', 'APPROVED', 'REJECTED'].includes(nextStatus)) {
+    throw new ApiError('สถานะการพิจารณาไม่ถูกต้อง', 400, null)
+  }
   const officerId = Number(sessionState.user?.id || 2001)
+  const remark = payload.remark || ''
+
+  applyMockStatusTransition(
+    numId,
+    nextStatus,
+    remark,
+    { changedByUserId: officerId, setApprovedAt: nextStatus === 'APPROVED' }
+  )
+
   const store = readInspectionStore()
   const existing = store[numId] || {}
 
@@ -109,7 +138,7 @@ export async function submitInspectionDecision (applicationId, payload) {
     IsQualificationPassed: Boolean(payload.isQualificationPassed),
     InspectionResult: nextStatus === 'NEED_REVISION' ? 'NEED_REVISION' : (nextStatus === 'REJECTED' ? 'FAILED' : 'PASSED'),
     AdditionalDocRequest: payload.additionalDocRequest || '',
-    OfficerComment: payload.remark || '',
+    OfficerComment: remark,
     InspectedAt: now
   }
 
@@ -120,7 +149,7 @@ export async function submitInspectionDecision (applicationId, payload) {
       Application_Id: numId,
       Officer_Id: officerId,
       Decision: nextStatus,
-      DecisionReason: payload.remark || '',
+      DecisionReason: remark,
       DecidedAt: now
     }
   }

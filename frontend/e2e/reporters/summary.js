@@ -8,6 +8,10 @@ const systemNames = {
   'checklist and document': 'ระบบเช็กลิสต์และเอกสาร'
 }
 
+const zeroWidth = /[\p{Mn}\p{Me}\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/gu
+const displayWidth = str => [...String(str).replace(zeroWidth, '')].length
+const padEndWidth = (str, width) => `${str}${' '.repeat(Math.max(0, width - displayWidth(str)))}`
+
 export default class SummaryReporter {
   constructor(options = {}) {
     this.red = options.red || false
@@ -33,9 +37,9 @@ export default class SummaryReporter {
         return [`TC-${String(index + 1).padStart(2, '0')}`, test.title,
           status === 'passed' ? 'PASS' : status === 'skipped' || !status ? 'SKIP' : 'FAIL']
       })
-      const width = Math.max(9, ...rows.map(row => row[1].length))
+      const width = Math.max(9, ...rows.map(row => displayWidth(row[1])))
       const border = `+-------+${'-'.repeat(width + 2)}+--------+`
-      const row = ([id, name, result]) => `| ${id.padEnd(5)} | ${name.padEnd(width)} | ${result.padEnd(6)} |`
+      const row = ([id, name, result]) => `| ${padEndWidth(id, 5)} | ${padEndWidth(name, width)} | ${padEndWidth(result, 6)} |`
       const count = status => rows.filter(r => r[2] === status).length
       const section = [`====== ${file} ======`, border, row(['TC', 'Test Case', 'Result']), border,
         ...rows.map(row), border, `PASS ${count('PASS')} / FAIL ${count('FAIL')} / SKIP ${count('SKIP')} / TOTAL ${rows.length}`, border].join('\n')
