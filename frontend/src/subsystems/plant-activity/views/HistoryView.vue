@@ -8,8 +8,10 @@ import DemoDataNotice from '@/subsystems/plant-activity/components/PlantDataNoti
 import PermitBadge from '@/subsystems/plant-activity/components/PermitBadge.vue'
 import { plantCheckApi } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { activityLabel } from '@/subsystems/plant-activity/config/lookups'
+import { useDetailQuery } from '@/shared/composables/useDetailQuery'
 import { fmtDT } from '@/shared/utils/format'
 
+const { link: openRecord } = useDetailQuery('record')
 const rows = ref(null)
 const failed = ref(false)
 async function load () {
@@ -42,11 +44,11 @@ onMounted(load)
           <tr v-for="h in rows" :key="h.id">
             <td data-label="วันที่เรียกดูผล" class="num strong">{{ fmtDT(h.result.checkedAt) }}</td>
             <td class="name" data-label="ชนิดพืช">{{ h.result.input.plantName }}<div v-if="h.result.input.varietyName" class="cap t2" style="font-weight:400">{{ h.result.input.varietyName }}</div></td>
-            <td data-label="กิจกรรม">{{ activityLabel(h.result.input.activity) }}<span v-if="h.result.input.countryName" class="cap t2"> · {{ h.result.input.countryName }}</span></td>
+            <td data-label="กิจกรรม"><div class="tags"><span class="tag">{{ activityLabel(h.result.input.activity) }}</span><span v-if="h.result.input.countryName" class="tag">{{ h.result.input.countryName }}</span></div></td>
             <td data-label="ผลการตรวจสอบ"><PermitBadge :value="h.result.overall" /></td>
             <td>
               <div class="row" style="gap:4px;flex-wrap:nowrap">
-                <BaseButton variant="ghost" icon="eye" :to="{ name: 'plant.history-detail', params: { id: h.id } }">ดูรายละเอียด</BaseButton>
+                <BaseButton variant="outline" icon="eye" :to="openRecord(h.id)">ดูรายละเอียด</BaseButton>
                 <BaseButton variant="ghost" icon="file-text" :to="{ name: 'plant.print', params: { id: h.id } }">พิมพ์</BaseButton>
               </div>
             </td>

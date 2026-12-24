@@ -102,7 +102,7 @@ async function unlink (l) {
           <tbody>
             <tr v-for="l in linked" :key="l.id">
               <td class="name" data-label="ชื่อกฎหมาย">{{ l.name }}</td>
-              <td data-label="ประเภท">{{ l.type }}</td>
+              <td data-label="ประเภท"><span class="tag">{{ l.type }}</span></td>
               <td data-label="หัวข้ออื่นของกฎหมายนี้"><TopicTags :ids="l.topicIds.filter(x => x !== topic.id)" /></td>
               <td><BaseButton variant="ghost" icon="x" @click="unlink(l)">นำออก</BaseButton></td>
             </tr>

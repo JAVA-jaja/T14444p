@@ -13,10 +13,12 @@ import PermitBadge from '@/subsystems/plant-activity/components/PermitBadge.vue'
 import { plantAdminApi } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { plantRegistryApi } from '@/shared/services/plantRegistryApi'
 import { JURISDICTION, REQUIREMENT_STATE, activityLabel } from '@/subsystems/plant-activity/config/lookups'
+import { useDetailQuery } from '@/shared/composables/useDetailQuery'
 import { fmtD } from '@/shared/utils/format'
 
 const route = useRoute()
 const router = useRouter()
+const { link: openReq } = useDetailQuery('req')
 const rows = ref(null)
 const error = ref('')
 const q = ref('')
@@ -31,6 +33,7 @@ async function load () {
 }
 onMounted(() => { load(); plantRegistryApi.listPlants().catch(() => {}) }) // names for nameOf(); on failure the plantId is shown
 
+const SHOWN = 4 // plants listed as tags; the rest are in the pop-up
 const plantName = id => plantRegistryApi.nameOf(id)
 const shown = computed(() => (rows.value || []).filter(r =>
   (!q.value.trim() || `${r.code} ${r.title} ${r.plantIds.map(plantName).join(' ')}`.toLowerCase().includes(q.value.trim().toLowerCase())) &&
@@ -64,20 +67,21 @@ const shown = computed(() => (rows.value || []).filter(r =>
       <thead><tr><th>ข้อกำหนด</th><th>ใช้กับ</th><th>ผลด้านการขออนุญาต</th><th>สถานะ</th><th>ฉบับที่ใช้อยู่</th><th>การดำเนินการ</th></tr></thead>
       <tbody>
         <tr v-for="r in shown" :key="r.id">
-          <td class="name" data-label="ข้อกำหนด">{{ r.code }} · {{ r.title }}<div class="cap t2" style="font-weight:400">{{ JURISDICTION[r.jurisdiction] }}</div></td>
+          <td class="name" data-label="ข้อกำหนด">{{ r.code }} · {{ r.title }}<div><span class="tag">{{ JURISDICTION[r.jurisdiction] }}</span></div></td>
           <td data-label="ใช้กับ">
-            <span v-if="!r.plantIds.length" class="t2">ยังไม่ได้กำหนด</span>
-            <template v-else>{{ r.plantIds.map(plantName).join(', ') }}<div class="cap t2">{{ r.activities.map(activityLabel).join(', ') }}</div></template>
+            <span v-if="!r.plantIds.length" class="nil">ยังไม่ได้กำหนด</span>
+            <template v-else><div class="stack s8"><div class="tags"><span v-for="p in r.plantIds.slice(0, SHOWN)" :key="p" class="tag plant">{{ plantName(p) }}</span><span v-if="r.plantIds.length > SHOWN" class="tag plant" :title="r.plantIds.map(plantName).join(', ')">+{{ r.plantIds.length - SHOWN }}</span></div>
+              <div class="tags"><span v-for="a in r.activities" :key="a" class="tag">{{ activityLabel(a) }}</span></div></div></template>
           </td>
           <td data-label="ผลด้านการขออนุญาต"><PermitBadge :value="r.permit" /></td>
           <td data-label="สถานะ">
             <div class="stack" style="gap:4px;align-items:flex-start"><StateBadge kind="requirement" :value="r.state" /><span v-if="r.draftNo" class="badge b-warn">มีร่างฉบับที่ {{ r.draftNo }}</span><span v-if="r.lawAlerts?.length" class="badge b-err" :title="r.lawAlerts.map(a => `${a.lawId} ${a.message}`).join('\n')">กฎหมายที่อ้างอิงเปลี่ยน · ต้องตรวจทาน</span></div>
           </td>
-          <td data-label="ฉบับที่ใช้อยู่" class="num">{{ r.inUseNo ? `ฉบับที่ ${r.inUseNo} · ${fmtD(r.inUseFrom)}` : '–' }}</td>
+          <td data-label="ฉบับที่ใช้อยู่" class="num"><template v-if="r.inUseNo">ฉบับที่ {{ r.inUseNo }} · {{ fmtD(r.inUseFrom) }}</template><span v-else class="nil">ไม่มี</span></td>
           <td>
             <div class="row" style="gap:4px;flex-wrap:nowrap">
               <BaseButton variant="ghost" icon="pencil" :to="{ name: 'plant.requirement-form', params: { id: r.id } }">แก้ไข</BaseButton>
-              <BaseButton variant="ghost" icon="eye" :to="{ name: 'plant.requirement', params: { id: r.id } }">ดู</BaseButton>
+              <BaseButton variant="outline" icon="eye" :to="openReq(r.id)">ดู</BaseButton>
             </div>
           </td>
         </tr>

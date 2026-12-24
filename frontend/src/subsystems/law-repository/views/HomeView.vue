@@ -14,9 +14,11 @@ import { toast } from '@/shared/composables/useFeedback'
 import { repo, currentVersion, verificationStatus } from '@/subsystems/law-repository/store/repository'
 import { byEffectiveDesc } from '@/subsystems/law-repository/lib/officialSource'
 import OfficialSourceBadge from '@/subsystems/law-repository/components/OfficialSourceBadge.vue'
+import { useLawReader } from '@/subsystems/law-repository/composables/useLawReader'
 import { fmtD } from '@/shared/utils/format'
 
 const router = useRouter()
+const { readLaw } = useLawReader()
 const { state, can } = useSession()
 breadcrumbs.value = [{ label: 'หน้าหลัก' }]
 
@@ -74,7 +76,7 @@ function searchFor (kw) {
         <tbody>
           <tr v-for="l in recent" :key="l.id">
             <td class="name" data-label="ชื่อกฎหมาย">{{ l.name }}<div><OfficialSourceBadge :law="l" /></div></td>
-            <td data-label="ประเภท">{{ l.type }}</td>
+            <td data-label="ประเภท"><span class="tag">{{ l.type }}</span></td>
             <td data-label="สถานะ"><LawStatusBadge :status="l.status" /></td>
             <td data-label="มีผลใช้บังคับ (ฉบับปัจจุบัน)" class="num">{{ rowCheck(l).c.effectiveOn ? fmtD(rowCheck(l).c.effectiveOn) : '–' }}</td>
             <td data-label="ตรวจสอบความถูกต้องล่าสุด (ฉบับปัจจุบัน)">
@@ -83,7 +85,7 @@ function searchFor (kw) {
                 <span class="cap t2">{{ rowCheck(l).s.last ? `${fmtD(rowCheck(l).s.last.verifiedAt)} · ฉบับที่ ${rowCheck(l).c.no}` : 'ยังไม่มีผลการตรวจสอบฉบับนี้' }}</span>
               </div>
             </td>
-            <td><BaseButton variant="outline" :to="{ name: 'law', params: { id: l.id } }">ดูรายละเอียด</BaseButton></td>
+            <td><BaseButton variant="outline" :to="readLaw(l.id)">ดูรายละเอียด</BaseButton></td>
           </tr>
         </tbody>
       </table>

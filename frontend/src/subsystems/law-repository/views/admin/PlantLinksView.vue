@@ -68,7 +68,7 @@ async function unlink (p) {
             <tr v-for="p in law.plants" :key="p.plantId">
               <td data-label="plantId" class="strong num">{{ p.plantId }}</td>
               <td data-label="ชื่อพืช (จากทะเบียนพืช)">{{ p.plantName || '(ไม่พบในทะเบียนพืช)' }}</td>
-              <td data-label="ความสัมพันธ์">{{ p.relation }}</td>
+              <td data-label="ความสัมพันธ์"><span class="tag plant">{{ p.relation }}</span></td>
               <td><BaseButton variant="ghost" icon="trash" @click="unlink(p)">ยกเลิกการเชื่อมโยง</BaseButton></td>
             </tr>
           </tbody>
@@ -79,7 +79,7 @@ async function unlink (p) {
 
     <form class="card" novalidate aria-labelledby="h-pla" @submit.prevent="save">
       <h3 id="h-pla">เพิ่มการเชื่อมโยง</h3>
-      <FormField id="pl-id" label="plantId" required help="ตัวอย่างที่มีในทะเบียนจำลอง: PLT-000450, PLT-000615, PLT-000720">
+      <FormField id="pl-id" label="plantId" required help="ตัวอย่าง: PLT-000450, PLT-000615, PLT-000720">
         <div class="row" style="gap:8px;flex-wrap:nowrap">
           <input id="pl-id" v-model="input" class="input" placeholder="เช่น PLT-000450" autocomplete="off" style="flex:1">
           <BaseButton variant="outline" :icon="checking ? 'loader' : 'search'" :icon-spin="checking" :disabled="checking" @click="lookup">ตรวจสอบ</BaseButton>

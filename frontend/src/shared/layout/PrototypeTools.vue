@@ -1,10 +1,11 @@
 <script setup>
-/* Prototype-only tools: switch the role and simulate failures.
+/* Prototype-only tools: switch the role and simulate failures. Hidden with the backend, where they do nothing.
    The role switch works in demo sign-in only: with a real login the backend decides the role. */
 import { useRoute } from 'vue-router'
 import AppIcon from '@/shared/ui/AppIcon.vue'
 import { DEMO_USERS, useSession } from '@/shared/auth/session'
 import { canOpen, FORBIDDEN } from '@/shared/auth/guard'
+import { USE_MOCK } from '@/shared/services/http'
 import { layout } from '@/shared/composables/useLayout'
 import { toast } from '@/shared/composables/useFeedback'
 
@@ -18,7 +19,7 @@ const changeRole = e => {
 </script>
 
 <template>
-  <details class="simbox" :open="layout.toolsOpen" @toggle="layout.toolsOpen = $event.target.open">
+  <details v-if="USE_MOCK || canSwitchRole" class="simbox" :open="layout.toolsOpen" @toggle="layout.toolsOpen = $event.target.open">
     <summary>เครื่องมือของต้นแบบ <AppIcon name="chevron-down" :size="16" class="chev" /></summary>
     <div class="sim-body">
       <label v-if="canSwitchRole" for="role" style="display:block">มุมมองตามบทบาท

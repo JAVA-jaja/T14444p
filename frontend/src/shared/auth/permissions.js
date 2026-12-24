@@ -9,7 +9,7 @@
 export const ROLES = ['Admin', 'Verifier', 'Farmer', 'Public']
 
 export const PERMISSIONS = {
-  'platform.view': 'หน้าระดับแพลตฟอร์ม (หน้าแรก, Design System, หน้าของระบบที่ยังไม่มีเมนู)'
+  'platform.view': 'หน้าระดับแพลตฟอร์ม (หน้าแรก, หน้าของระบบที่ยังไม่มีเมนู)'
 }
 
 export const ROLE_PERMISSIONS = {

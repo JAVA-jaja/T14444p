@@ -194,13 +194,23 @@ class PlantActivityTest {
     /* ================================ U1 ================================ */
     @Nested @Order(1) @TestMethodOrder(MethodOrderer.DisplayName.class) @DisplayName("U1 เลือกชนิดพืชและกิจกรรมที่ต้องการตรวจสอบ")
     class U1 {
-        // Input: เกษตรกรเปิดหน้าตรวจสอบ | Expected: ได้รายการพืช 6 ชนิด พร้อมรหัสและชื่อ
+        // Input: เกษตรกรเปิดหน้าตรวจสอบ | Expected: ได้รายการพืช 7 ชนิด พร้อมรหัสและชื่อ
         @Test @DisplayName("TC-01 แสดงรายการชนิดพืชที่เลือกได้")
         void listsPlants() {
             var list = registry.plants(FARMER);
-            assertEquals(6, list.size());
+            assertEquals(7, list.size());
             assertTrue(list.contains(Map.of("plantId", RICE, "name", "ข้าว")));
             assertTrue(list.contains(Map.of("plantId", DURIAN, "name", "ทุเรียน")));
+            assertTrue(list.contains(Map.of("plantId", "PLT-000810", "name", "กัญชง")));
+        }
+        // Input: เกษตรกรเปิดรายการพืชให้เลือก | Expected: เฉพาะพืชที่มีพันธุ์ในทะเบียนพันธุ์พืช
+        @Test @DisplayName("TC-09 รายการพืชให้เลือกมีเฉพาะพืชที่มีพันธุ์ในทะเบียน")
+        void listsOnlyPlantsWithVarieties() {
+            var all = registry.plants(FARMER);
+            var shown = check.plants(FARMER);
+            assertEquals(all.stream().filter(p -> plants.hasVarieties(p.get("plantId"))).toList(), shown);
+            assertTrue(shown.contains(Map.of("plantId", RICE, "name", "ข้าว")));
+            assertTrue(shown.size() < all.size());
         }
         // Input: พืช=ข้าว กับกิจกรรมทั้ง 4 | Expected: รายการกิจกรรมครบ 4 และรับได้ทุกกิจกรรม
         @Test @DisplayName("TC-02 เลือกกิจกรรมได้ครบ 4 กิจกรรม")

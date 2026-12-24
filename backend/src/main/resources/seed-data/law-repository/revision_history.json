@@ -54,6 +54,20 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "0a639018-6103-49f0-86ff-835cf03995e9",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขเนื้อหา",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "บันทึกเนื้อหาฉบับเต็มและวันที่",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"versionId": "6adc8ab2-bd04-460c-a72a-c7be089382ff",
+	"revisionNo": 114,
+	"before": "(ยังไม่ได้บันทึกเนื้อหากฎหมายฉบับเต็ม)",
+	"after": "ประกาศกระทรวงเกษตรและสหกรณ์\nเรื่อง กำหนดชนิดและชื่อพันธุ์ของเมล็ดพันธุ์ให้เป็นเม…",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "1225a7e5-83db-4f47-b6ab-6a2d979844f3",
 	"targetType": "Law",
 	"changeType": "เชื่อมโยงพืช",
@@ -133,6 +147,20 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "23288ef0-d723-49ea-b14c-918f5006bd22",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขสรุป",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T22:37:12+07:00",
+	"changeDetails": "แก้ไขสรุป 4 หัวข้อ",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"versionId": "e69afc8d-1db4-4fd4-9974-20a5fd27a095",
+	"revisionNo": 130,
+	"before": "4 หัวข้อ",
+	"after": "4 หัวข้อ",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "2adfd457-2577-4eb6-813d-d23f2f572a7c",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -183,6 +211,20 @@
 	"revisionNo": 85,
 	"before": "–",
 	"after": "PLT-000615 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "3711a9a9-6286-419a-a45e-9f01a3f7014b",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขสรุป",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่มสรุป 3 หัวข้อ",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"versionId": "4999bd35-a987-4866-bf4c-ba28a81023fa",
+	"revisionNo": 118,
+	"before": "–",
+	"after": "3 หัวข้อ",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -241,6 +283,20 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "439bdb9e-971d-4bbd-9aab-61d5edd2a0b9",
+	"targetType": "LawVersion",
+	"changeType": "เพิ่มกฎหมาย",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่ม ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดคุณสมบัติอื่นของผู้ขอรับใบอนุญาตรวบรวมเมล็ดพันธุ์ควบคุมเพื่อการค้าสำหรับเมล็ดพันธุ์กัญชา กัญชง พ.ศ. 2564",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"versionId": "a1269685-4ec2-4581-b713-5ce02734ed3f",
+	"revisionNo": 119,
+	"before": "–",
+	"after": "เพิ่มข้อมูลหลัก",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "44a4bf9d-a00b-4c25-b131-332830ca1ff3",
 	"targetType": "LawVersion",
 	"changeType": "เพิ่มกฎหมาย",
@@ -295,6 +351,20 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "4e503aee-9ec8-4c3a-8ce1-2d2cbc47ae77",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขสรุป",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่มสรุป 3 หัวข้อ",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"versionId": "6adc8ab2-bd04-460c-a72a-c7be089382ff",
+	"revisionNo": 115,
+	"before": "–",
+	"after": "3 หัวข้อ",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "5058bd9d-0a0f-4cf7-914a-ee2130f185eb",
 	"targetType": "Law",
 	"changeType": "เชื่อมโยงพืช",
@@ -318,6 +388,19 @@
 	"revisionNo": 79,
 	"before": "หัวข้อรวม “เมล็ดพันธุ์ควบคุม”",
 	"after": "ไม่มีหัวข้อ “เมล็ดพันธุ์ควบคุม”",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "53000974-a271-47bd-b925-528a1d8b87b1",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000810",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"revisionNo": 125,
+	"before": "–",
+	"after": "PLT-000810 · ใช้บังคับกับพันธุ์พืชนี้",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -704,6 +787,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "90d14a15-b6ef-4290-819a-3f2bf5d9adaf",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:49+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000810",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"revisionNo": 129,
+	"before": "–",
+	"after": "PLT-000810 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "92f59aee-b6f2-4d5c-bfeb-51ac7619ff82",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -758,6 +854,32 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "9a5d2967-51cf-4329-902d-81b014bba8ae",
+	"targetType": "Law",
+	"changeType": "แก้ไขข้อมูลหลัก",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เชื่อมโยงกับหัวข้อ “เมล็ดพันธุ์ควบคุม”",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"revisionNo": 126,
+	"before": "–",
+	"after": "เมล็ดพันธุ์ควบคุม",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "9cde50fd-9ba3-4b8f-97a9-a2966e620630",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000810",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"revisionNo": 123,
+	"before": "–",
+	"after": "PLT-000810 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "9ddaf151-7ad5-4d75-903a-0b6b6ad31b8f",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -785,6 +907,20 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "9ef1059b-c652-4d80-8564-ac5b71e6dfc1",
+	"targetType": "LawVersion",
+	"changeType": "เพิ่มกฎหมาย",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:47+07:00",
+	"changeDetails": "เพิ่ม ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดและชื่อพันธุ์ของเมล็ดพันธุ์ให้เป็นเมล็ดพันธุ์ควบคุม (ฉบับที่ 2) พ.ศ. 2564",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"versionId": "6adc8ab2-bd04-460c-a72a-c7be089382ff",
+	"revisionNo": 113,
+	"before": "–",
+	"after": "เพิ่มข้อมูลหลัก",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "a0efa1bd-5fb2-4d5d-b097-bd8d5b93cf8e",
 	"targetType": "Law",
 	"changeType": "เชื่อมโยงพืช",
@@ -795,6 +931,20 @@
 	"revisionNo": 86,
 	"before": "–",
 	"after": "PLT-000720 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "a2027946-cf90-498a-9acb-e865aa2a270e",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขเนื้อหา",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "บันทึกเนื้อหาฉบับเต็มและวันที่",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"versionId": "4999bd35-a987-4866-bf4c-ba28a81023fa",
+	"revisionNo": 117,
+	"before": "(ยังไม่ได้บันทึกเนื้อหากฎหมายฉบับเต็ม)",
+	"after": "ประกาศกระทรวงเกษตรและสหกรณ์\nเรื่อง กำหนดมาตรฐาน คุณภาพ และวิธีเก็บรักษาเมล็ดพันธ…",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -878,6 +1028,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "b2cf95f4-3737-4f1c-be62-d6d18a98aa32",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000810",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"revisionNo": 127,
+	"before": "–",
+	"after": "PLT-000810 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "b480f8ce-ed04-41d3-a73c-c952ed55ed4f",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -901,6 +1064,19 @@
 	"revisionNo": 78,
 	"before": "–",
 	"after": "PLT-000502 · มาตรฐานการผลิตพืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "b5d009a2-72d3-4b5e-9b9c-ad32ecbe6a85",
+	"targetType": "Law",
+	"changeType": "แก้ไขข้อมูลหลัก",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เชื่อมโยงกับหัวข้อ “เมล็ดพันธุ์ควบคุม”",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"revisionNo": 128,
+	"before": "–",
+	"after": "เมล็ดพันธุ์ควบคุม",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -971,6 +1147,20 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "cccb2b0f-e0f4-4874-8f15-d7b42a2e5d7a",
+	"targetType": "LawVersion",
+	"changeType": "เพิ่มกฎหมาย",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่ม ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดมาตรฐาน คุณภาพ และวิธีเก็บรักษาเมล็ดพันธุ์ควบคุม (ฉบับที่ 3) พ.ศ. 2564",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"versionId": "4999bd35-a987-4866-bf4c-ba28a81023fa",
+	"revisionNo": 116,
+	"before": "–",
+	"after": "เพิ่มข้อมูลหลัก",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "d0d4ff19-c4e2-4ff3-a8d0-a684e40b0e3d",
 	"targetType": "Law",
 	"changeType": "แก้ไขข้อมูลหลัก",
@@ -1022,6 +1212,20 @@
 	"revisionNo": 29,
 	"before": "–",
 	"after": "ข้อมูลหลักและเนื้อหาฉบับที่ 1 (37791 ตัวอักษร)",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "d5af342f-aad2-4093-b910-3d746648d46f",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขเนื้อหา",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "บันทึกเนื้อหาฉบับเต็มและวันที่",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"versionId": "a1269685-4ec2-4581-b713-5ce02734ed3f",
+	"revisionNo": 120,
+	"before": "(ยังไม่ได้บันทึกเนื้อหากฎหมายฉบับเต็ม)",
+	"after": "ประกาศกระทรวงเกษตรและสหกรณ์\nเรื่อง กำหนดคุณสมบัติอื่นของผู้ขอรับใบอนุญาตรวบรวมเม…",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
@@ -1094,6 +1298,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 },
 {
+	"_id": "f0740d47-53c5-4d7a-945d-c91ba08fe763",
+	"targetType": "Law",
+	"changeType": "แก้ไขข้อมูลหลัก",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เชื่อมโยงกับหัวข้อ “เมล็ดพันธุ์ควบคุม”",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"revisionNo": 124,
+	"before": "–",
+	"after": "เมล็ดพันธุ์ควบคุม",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
 	"_id": "f870931a-8184-41c7-b765-e64147673f0b",
 	"targetType": "Law",
 	"changeType": "เชื่อมโยงพืช",
@@ -1118,6 +1335,33 @@
 	"revisionNo": 58,
 	"before": "–",
 	"after": "2 หัวข้อ",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "f9862318-245a-4fa2-a5fa-346ff0f37d92",
+	"targetType": "Law",
+	"changeType": "เชื่อมโยงพืช",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่มการเชื่อมโยง plantId PLT-000810",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"revisionNo": 122,
+	"before": "–",
+	"after": "PLT-000810 · ใช้บังคับกับพันธุ์พืชนี้",
+	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
+},
+{
+	"_id": "fe49d379-9d18-4bba-95fd-f015173f503d",
+	"targetType": "LawVersion",
+	"changeType": "แก้ไขสรุป",
+	"changedBy": "สมชาย ใจดี",
+	"changedAt": "2026-12-24T03:00:48+07:00",
+	"changeDetails": "เพิ่มสรุป 4 หัวข้อ",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"versionId": "a1269685-4ec2-4581-b713-5ce02734ed3f",
+	"revisionNo": 121,
+	"before": "–",
+	"after": "4 หัวข้อ",
 	"_class": "th.ac.ipm.auth.lawrepo.db.RevisionHistory"
 }]
 

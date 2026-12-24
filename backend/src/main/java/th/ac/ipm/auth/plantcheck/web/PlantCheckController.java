@@ -43,6 +43,14 @@ public class PlantCheckController {
                 .toList();
     }
 
+    /** The plants a farmer can choose to check: only those that ระบบทะเบียนพันธุ์พืช has a variety of. */
+    @GetMapping("/plants")
+    public List<Map<String, String>> plants(HttpServletRequest request) {
+        farmer(request);
+        return plants.plants().entrySet().stream().filter(p -> plants.hasVarieties(p.getKey()))
+                .map(p -> Map.of("plantId", p.getKey(), "name", p.getValue())).toList();
+    }
+
     @GetMapping("/variety-dependence")
     public Map<String, Object> varietyDependence(@RequestParam String plantId, @RequestParam String activity, HttpServletRequest request) {
         farmer(request);

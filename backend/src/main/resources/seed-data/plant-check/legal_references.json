@@ -49,6 +49,15 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
+	"_id": "10a5d333-8d92-44b7-994c-74ca4c45acc7",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดคุณสมบัติอื่นของผู้ขอรับใบอนุญาตรวบรวมเมล็ดพันธุ์ควบคุมเพื่อการค้าสำหรับเมล็ดพันธุ์กัญชา กัญชง พ.ศ. 2564",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"code": "REF-25",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "14251170-c240-4d54-bcb0-67348b708aac",
 	"lawName": "กฎกระทรวงกำหนดมาตรฐานสินค้าเกษตรสำหรับหลักปฏิบัติในการตรวจและรับผลทุเรียนสำหรับโรงรวบรวมและโรงคัดบรรจุเป็นมาตรฐานบังคับ พ.ศ. 2567",
 	"ruleVersionId": "8bf84de6-0743-48de-838f-e8acf3f84d20",
@@ -68,6 +77,16 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
+	"_id": "1723a9ac-497a-4a3a-abf9-164824d40176",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดและชื่อพันธุ์ของเมล็ดพันธุ์ให้เป็นเมล็ดพันธุ์ควบคุม (ฉบับที่ 2) พ.ศ. 2564",
+	"ruleVersionId": "cfe9da11-0298-4a2c-9fa9-222e0494578f",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"kind": "law",
+	"sourceCode": "REF-23",
+	"sortOrder": 2,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "2248cd34-937f-46aa-ac35-bc36b51df4b3",
 	"lawName": "พระราชบัญญัติมาตรฐานสินค้าเกษตร พ.ศ. 2551 มาตรา 20 และมาตรา 27",
 	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
@@ -75,6 +94,15 @@
 	"kind": "law",
 	"sourceCode": "REF-14",
 	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "24416e13-cc98-4370-a523-22df3780dfef",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดมาตรฐาน คุณภาพ และวิธีเก็บรักษาเมล็ดพันธุ์ควบคุม (ฉบับที่ 3) พ.ศ. 2564",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"code": "REF-24",
+	"kind": "law",
+	"sortOrder": 0,
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
@@ -225,6 +253,16 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
+	"_id": "458a3d43-d172-48ca-910c-726575650401",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"ruleVersionId": "be465ffd-0df9-44f0-ba3c-b067ceb3b3b3",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "4634cac6-c999-43d1-b859-b6f2d376d3b1",
 	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการ และเงื่อนไขการขอและการออกใบรับรองปลอดศัตรูพืช พ.ศ. 2550",
 	"ruleVersionId": "012006a5-9c6b-4d6b-ade3-58fc4e2cb854",
@@ -259,6 +297,16 @@
 	"code": "REF-7",
 	"kind": "law",
 	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "518195ee-5fcb-4d86-8950-57cc22c2c3d5",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดและชื่อพันธุ์ของเมล็ดพันธุ์ให้เป็นเมล็ดพันธุ์ควบคุม (ฉบับที่ 2) พ.ศ. 2564",
+	"ruleVersionId": "be465ffd-0df9-44f0-ba3c-b067ceb3b3b3",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"kind": "law",
+	"sourceCode": "REF-23",
+	"sortOrder": 1,
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
@@ -329,6 +377,16 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
+	"_id": "757a8867-a573-4611-8ca1-2455fbe5338e",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"ruleVersionId": "cfe9da11-0298-4a2c-9fa9-222e0494578f",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "7e7d5a6c-5c4e-45c1-9426-97bc90686410",
 	"lawName": "กฎกระทรวงกำหนดมาตรฐานสินค้าเกษตรสำหรับหลักปฏิบัติในการตรวจและรับผลทุเรียนสำหรับโรงรวบรวมและโรงคัดบรรจุเป็นมาตรฐานบังคับ พ.ศ. 2567",
 	"lawId": "6e777c13-1cd4-467f-94b7-309088a58995",
@@ -345,6 +403,26 @@
 	"kind": "law",
 	"sourceCode": "REF-1",
 	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "7f21a612-e731-49f2-a106-74bff7765b36",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดมาตรฐาน คุณภาพ และวิธีเก็บรักษาเมล็ดพันธุ์ควบคุม (ฉบับที่ 3) พ.ศ. 2564",
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"kind": "law",
+	"sourceCode": "REF-24",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "8094a0b2-ce85-44e6-93d5-8418027e5f01",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดและชื่อพันธุ์ของเมล็ดพันธุ์ให้เป็นเมล็ดพันธุ์ควบคุม (ฉบับที่ 2) พ.ศ. 2564",
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"kind": "law",
+	"sourceCode": "REF-23",
+	"sortOrder": 2,
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
@@ -445,6 +523,36 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
+	"_id": "93a12ad6-1b5f-4d8b-85c8-452edc6c6dec",
+	"lawName": "พระราชบัญญัติพันธุ์พืช พ.ศ. 2518 มาตรา 12 และมาตรา 14",
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
+	"kind": "law",
+	"sourceCode": "REF-2",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "993d151c-f290-401e-85aa-24c3cca3cf1e",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาต การออกใบอนุญาต การต่ออายุใบอนุญาต และการออกใบแทนใบอนุญาตเกี่ยวกับเมล็ดพันธุ์ควบคุม พ.ศ. 2549",
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"kind": "law",
+	"sourceCode": "REF-3",
+	"sortOrder": 1,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "a1788e92-56b8-49a1-af17-592468662368",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดคุณสมบัติอื่นของผู้ขอรับใบอนุญาตรวบรวมเมล็ดพันธุ์ควบคุมเพื่อการค้าสำหรับเมล็ดพันธุ์กัญชา กัญชง พ.ศ. 2564",
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"kind": "law",
+	"sourceCode": "REF-25",
+	"sortOrder": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "a364b0e6-2ab7-45a2-9a91-1a7391cac775",
 	"lawName": "ประกาศกรมวิชาการเกษตร เรื่องเดียวกัน (ฉบับที่ 2) พ.ศ. 2553 แก้ไขแบบคำขอและแบบใบรับรอง (ราชกิจจานุเบกษา เล่ม 127 ตอนพิเศษ 78 ง, 23 มิ.ย. 2553)",
 	"sourceUrl": "https://www.doa.go.th/ard/wp-content/uploads/2025/08/การขอใบรับรองสุขอนามัยพืชและใบรับรองสุขอนามัยพืชเพื่อส่งต่อ-ฉบับ-2-พ.ศ.2553.pdf",
@@ -471,6 +579,16 @@
 	"lawId": "db663bcc-4908-4e95-bfb0-a752d30b0be2",
 	"kind": "law",
 	"sourceCode": "REF-15",
+	"sortOrder": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "aac7d3bd-2079-488d-b158-b9bc0b2793c3",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดมาตรฐาน คุณภาพ และวิธีเก็บรักษาเมล็ดพันธุ์ควบคุม (ฉบับที่ 3) พ.ศ. 2564",
+	"ruleVersionId": "cfe9da11-0298-4a2c-9fa9-222e0494578f",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"kind": "law",
+	"sourceCode": "REF-24",
 	"sortOrder": 3,
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
@@ -554,6 +672,15 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {
+	"_id": "d8b7a258-8717-4b18-a293-7bea0ce8a374",
+	"lawName": "ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดและชื่อพันธุ์ของเมล็ดพันธุ์ให้เป็นเมล็ดพันธุ์ควบคุม (ฉบับที่ 2) พ.ศ. 2564",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"code": "REF-23",
+	"kind": "law",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
 	"_id": "dce6d68b-6417-494b-9ca0-c958d5432360",
 	"lawName": "กฎกระทรวงการขออนุญาตและการอนุญาตเป็นผู้ผลิต ผู้ส่งออก หรือผู้นำเข้าสินค้าเกษตรตามมาตรฐานบังคับ พ.ศ. 2563",
 	"ruleVersionId": "2365b393-c525-480d-8235-7b36a94493f9",
@@ -618,6 +745,16 @@
 	"kind": "law",
 	"sourceCode": "REF-7",
 	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
+},
+{
+	"_id": "efa7d159-def5-4e63-8f82-215ebd0eac89",
+	"lawName": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการและเงื่อนไขการขออนุญาต การออกใบอนุญาต การต่ออายุใบอนุญาต และการออกใบแทนใบอนุญาตเกี่ยวกับเมล็ดพันธุ์ควบคุม พ.ศ. 2549",
+	"ruleVersionId": "cfe9da11-0298-4a2c-9fa9-222e0494578f",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"kind": "law",
+	"sourceCode": "REF-3",
+	"sortOrder": 1,
 	"_class": "th.ac.ipm.auth.plantcheck.db.LegalReferenceRecord"
 },
 {

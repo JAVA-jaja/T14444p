@@ -9,18 +9,32 @@ export const repo = reactive({
   loading: false, loaded: false, error: null
 })
 
+/* Whose data is in `repo`. The backend leaves out what a role may not see (e.g. summaries for ผู้ใช้ทั่วไป),
+   so the data of one sign-in is never shown to the next one. */
+let loadedFor = null
+
+/** Loads the data unless it is already here (or on its way) for this sign-in. */
+export function ensureLoaded (owner) {
+  if (loadedFor === owner && (repo.loaded || repo.loading)) return
+  if (loadedFor !== owner) Object.assign(repo, { laws: [], topics: [], summaries: [], verifications: [], edits: [], searchLog: [], loaded: false })
+  loadedFor = owner
+  return loadAll()
+}
+
 export async function loadAll () {
+  const owner = loadedFor
   repo.loading = true
   repo.error = null
   try {
     const [laws, topics, summaries, verifications, edits, searchLog] = await Promise.all([
       api.listLaws(), api.listTopics(), api.listSummaries(), api.listVerifications(), api.listEdits(), api.listMySearchLog()
     ])
+    if (owner !== loadedFor) return // someone else signed in meanwhile: their own load fills the pages
     Object.assign(repo, { laws, topics, summaries, verifications, edits, searchLog, loaded: true })
   } catch (e) {
-    repo.error = e
+    if (owner === loadedFor) repo.error = e
   } finally {
-    repo.loading = false
+    if (owner === loadedFor) repo.loading = false
   }
 }
 

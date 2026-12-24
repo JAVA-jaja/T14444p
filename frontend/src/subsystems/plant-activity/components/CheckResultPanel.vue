@@ -2,37 +2,28 @@
 /* U4: the result of a requirement check — used on the result step, the history detail and the print page.
    Shows the overall verdict (strictest wins), every requirement used with its version, documents,
    legal references, variety status and warnings. When nothing matches it says so, never "no permit needed". */
-import { computed, onBeforeUnmount, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref } from 'vue'
 import AppIcon from '@/shared/ui/AppIcon.vue'
+import BaseButton from '@/shared/ui/BaseButton.vue'
+import DetailDialog from '@/shared/ui/DetailDialog.vue'
 import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import PermitBadge from './PermitBadge.vue'
 import CitedSummary from './CitedSummary.vue'
-import { activityLabel, PERMIT, VERDICT, JURISDICTION, DISCLAIMER, SUMMARY_LABEL, EXPERT_REVIEW, PLAIN_LABEL, TODO_LEAD } from '@/subsystems/plant-activity/config/lookups'
+import ItemLawDetails from './ItemLawDetails.vue'
+import { activityLabel, PERMIT, VERDICT, DISCLAIMER, SUMMARY_LABEL, PLAIN_LABEL, TODO_LEAD } from '@/subsystems/plant-activity/config/lookups'
 import { hostOf, isGovernmentHost, isOfficialText, latestEffectiveOn } from '@/subsystems/plant-activity/lib/citations'
 import { fmtD, fmtDT } from '@/shared/utils/format'
 
 const props = defineProps({ result: { type: Object, required: true } })
-/* Law references open ระบบคลังกฎหมายและมาตรฐาน only when that subsystem is installed in this app. */
-const hasLawPage = useRouter().hasRoute('law')
+const lawOf = ref(null) // the requirement whose legal details are open
 const r = computed(() => props.result)
 const hasDocs = computed(() => r.value.documents.length > 0)
-/* Where a reference can be read in its official form: the law's source (Office of the Council of State) or the link. */
-const officialLink = ref => ref.law?.sourceUrl || ref.url || null
 /** A document's form link, only when it points to a government (.go.th) page. */
 const formLink = d => (d?.formUrl && /^https?:\/\//i.test(d.formUrl) && isGovernmentHost(hostOf(d.formUrl)) ? d.formUrl : null)
-const officialHost = ref => hostOf(officialLink(ref))
 /* One line per requirement that asks for the document, with that requirement's note on it (for example "เฉพาะการแลกเปลี่ยนเพื่อการค้า"); older saved results have only "from". */
 const docUses = d => d.uses?.length ? d.uses : (d.from || []).map(code => ({ code, note: d.from.length === 1 ? (d.note || '') : null })) // null = not known
-/* Folded legal summaries are opened for printing, then put back. */
-let reopened = []
-const openForPrint = () => { reopened = [...document.querySelectorAll('details.legal-summary:not([open])')]; reopened.forEach(d => { d.open = true }) }
-const closeAfterPrint = () => { reopened.forEach(d => { d.open = false }); reopened = [] }
-onMounted(() => { window.addEventListener('beforeprint', openForPrint); window.addEventListener('afterprint', closeAfterPrint) })
-onBeforeUnmount(() => { window.removeEventListener('beforeprint', openForPrint); window.removeEventListener('afterprint', closeAfterPrint) })
 const lawRefs = it => it.references.filter(x => x.kind === 'law')
 const otherRefs = it => it.references.filter(x => x.kind !== 'law')
-const sectionLabels = ref => (ref.sections || []).map(s => s.label).join(', ')
 /* null = the registry does not say; never shown as "no" */
 const statusText = (v, yes, no, unknown) => (v == null ? unknown : v ? yes : no)
 </script>
@@ -116,61 +107,9 @@ const statusText = (v, yes, no, unknown) => (v == null ? unknown : v ? yes : no)
         <span>อ้างอิงกฎหมาย {{ lawRefs(it).length }} ฉบับ<template v-if="lawRefs(it).some(x => isOfficialText(x.law))"> · ตัวบทจากสำนักงานคณะกรรมการกฤษฎีกา</template><template v-if="latestEffectiveOn(it.references)"> · กฎหมายที่อ้างอิงมีผลใช้บังคับ {{ fmtD(latestEffectiveOn(it.references)) }}</template><template v-if="otherRefs(it).length"> · เอกสารประกอบ {{ otherRefs(it).length }} รายการ</template></span>
       </p>
 
-      <!-- 4. everything else, folded (opened when printing) -->
-      <details class="law-details legal-summary item-more">
-        <summary>ที่มาและรายละเอียดตามกฎหมาย</summary>
-        <div class="stack s12">
-          <div class="row cap t2 num" style="gap:16px">
-            <span class="tag">{{ JURISDICTION[it.jurisdiction] }}{{ it.countryName ? ` · ${it.countryName}` : '' }}</span>
-            <span>รหัส {{ it.code }}</span><span>ฉบับที่ {{ it.versionNo }}</span><span title="วันที่ผู้ดูแลระบบกำหนดให้ข้อกำหนดฉบับนี้เริ่มใช้ในระบบ ไม่ใช่วันที่กฎหมายมีผล">ข้อกำหนดฉบับนี้ใช้ตั้งแต่ {{ fmtD(it.effectiveFrom) }}</span>
-          </div>
-          <div v-if="it.plainSummary" class="stack s8">
-            <div class="row" style="gap:8px"><span class="cap muted">สรุปเงื่อนไขจากตัวบท</span><span class="badge b-neu">{{ SUMMARY_LABEL }}</span></div>
-            <CitedSummary :text="it.conditions" :references="it.references" :terms="it.terms" :id-prefix="`law-${it.requirementId}`" />
-          </div>
-          <p v-if="it.references.some(x => x.sections?.length) || it.terms?.length" class="cap t2">กดที่เลขมาตราหรือคำที่ขีดเส้นประ เพื่อดูถ้อยคำและความหมายในกฎหมาย ถ้าข้อความสรุปต่างจากตัวบท ให้ยึดตัวบท</p>
-          <div class="stack s8">
-            <span class="cap muted">แหล่งอ้างอิงกฎหมาย</span>
-            <ul v-if="it.references.length" class="doclist">
-              <li v-for="ref in it.references" :key="ref.title" class="ref-li">
-                <RouterLink v-if="ref.kind === 'law' && ref.lawId && hasLawPage" :to="{ name: 'law', params: { id: ref.lawId } }">{{ ref.title }}</RouterLink>
-                <a v-else-if="ref.url" :href="ref.url" target="_blank" rel="noopener">{{ ref.title }} <AppIcon name="external-link" :size="14" /></a>
-                <span v-else>{{ ref.title }}</span>
-                <span v-if="ref.section"> · {{ ref.section }}</span>
-                <span class="cap t2"> · {{ ref.kind === 'law' ? 'ระบบคลังกฎหมายและมาตรฐาน' : 'แหล่งภายนอก' }}</span>
-                <div v-if="ref.law" class="cap t2 ref-meta">
-                  <span v-if="ref.law.versionNo">ฉบับที่ {{ ref.law.versionNo }} ในคลังกฎหมาย</span>
-                  <span v-if="ref.law.effectiveOn"> · ถ้อยคำมีผลใช้บังคับ {{ fmtD(ref.law.effectiveOn) }}</span>
-                  <span v-if="ref.law.status"> · สถานะ {{ ref.law.status }}</span>
-                  <span v-if="ref.law.changeNote" class="ref-note">ที่มาของฉบับนี้: {{ ref.law.changeNote }}</span>
-                </div>
-                <div v-if="officialLink(ref)" class="cap t2 ref-meta">
-                  ต้นฉบับทางราชการ:
-                  <a :href="officialLink(ref)" target="_blank" rel="noopener">{{ ref.law?.source || officialHost(ref) }} <AppIcon name="external-link" :size="14" /></a>
-                  <span v-if="isOfficialText(ref.law)" class="badge b-sage" style="margin-left:6px" :title="`ข้อความตัวบทนำเข้าจาก ${officialHost(ref)}`">ตัวบทจากแหล่งทางราชการ</span>
-                  <span v-else-if="isGovernmentHost(officialHost(ref))" class="badge b-sage" style="margin-left:6px">เว็บไซต์หน่วยงานรัฐ ({{ officialHost(ref) }})</span>
-                </div>
-                <details v-if="ref.sections?.length" class="law-details">
-                  <summary>ดูถ้อยคำในกฎหมาย ({{ sectionLabels(ref) }})</summary>
-                  <div v-for="s in ref.sections" :key="s.key" class="stack s8">
-                    <span class="cap strong">{{ s.label }}</span>
-                    <blockquote>{{ s.text }}</blockquote>
-                  </div>
-                </details>
-              </li>
-            </ul>
-            <p v-else class="cap t2">ไม่มีข้อมูลแหล่งอ้างอิงกฎหมายที่เกี่ยวข้อง</p>
-          </div>
-          <div class="provenance cap t2">
-            <span class="cap muted">ที่มาและการตรวจทานของข้อมูลนี้</span>
-            <ul class="doclist">
-              <li v-if="it.publishedAt">เรียบเรียงและเผยแพร่โดยผู้ดูแลระบบ{{ it.publishedBy ? ` (${it.publishedBy})` : '' }} เมื่อ {{ fmtD(it.publishedAt) }}</li>
-              <li v-if="it.lawsReviewedAt">ทบทวนการเปลี่ยนแปลงของกฎหมายที่อ้างอิงล่าสุด {{ fmtD(it.lawsReviewedAt) }}</li>
-              <li>{{ EXPERT_REVIEW }}</li>
-            </ul>
-          </div>
-        </div>
-      </details>
+      <!-- 4. everything else: a pop-up on screen, in full on paper -->
+      <div class="no-print"><BaseButton variant="outline" icon="scale" @click="lawOf = it">ที่มาและรายละเอียดตามกฎหมาย</BaseButton></div>
+      <div class="print-only"><ItemLawDetails :it="it" id-prefix="print" /></div>
     </article>
   </section>
 
@@ -192,4 +131,9 @@ const statusText = (v, yes, no, unknown) => (v == null ? unknown : v ? yes : no)
   <p class="cap t2 row" style="gap:8px;background:var(--subtle);border-radius:8px;padding:12px;flex-wrap:nowrap;align-items:flex-start">
     <AppIcon name="info" :size="16" /><span>{{ DISCLAIMER }}</span>
   </p>
+
+  <DetailDialog v-if="lawOf" title="ที่มาและรายละเอียดตามกฎหมาย" :sub="lawOf.title" @close="lawOf = null">
+    <template #tags><PermitBadge :value="lawOf.permit" /></template>
+    <ItemLawDetails :it="lawOf" id-prefix="law" />
+  </DetailDialog>
 </template>
