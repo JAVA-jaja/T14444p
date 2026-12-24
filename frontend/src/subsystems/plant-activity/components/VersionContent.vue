@@ -31,16 +31,16 @@ const edit = name => ({ name, query: { id: props.editFor } })
       <dl class="kv">
         <div><dt>สถานะเวอร์ชัน</dt><dd><StateBadge :value="version.state" /></dd></div>
         <div><dt>ผลด้านการขออนุญาต</dt><dd><PermitBadge :value="version.permit" /></dd></div>
-        <div><dt>เขตอำนาจ</dt><dd>{{ JURISDICTION[version.jurisdiction] }}</dd></div>
+        <div><dt>เขตอำนาจ</dt><dd><span class="tag">{{ JURISDICTION[version.jurisdiction] }}</span></dd></div>
         <div><dt>วันที่มีผลบังคับใช้</dt><dd>{{ version.effectiveFrom ? fmtD(version.effectiveFrom) : 'ยังไม่ได้กำหนด' }}</dd></div>
         <div v-if="version.endsOn"><dt>ใช้ถึงวันที่</dt><dd>{{ fmtD(version.endsOn) }} · {{ version.endNote }}<div class="cap t2">กำหนดเมื่อ {{ fmtDT(version.endedAt) }} · {{ version.endedBy }}</div></dd></div>
         <div><dt>แสดงสถานะพันธุ์จากทะเบียน</dt><dd>{{ version.checksVarietyStatus ? 'แสดง' : 'ไม่แสดง' }}</dd></div>
-        <div><dt>หมายเหตุการเปลี่ยนแปลง</dt><dd>{{ version.note || '–' }}</dd></div>
+        <div><dt>หมายเหตุการเปลี่ยนแปลง</dt><dd><template v-if="version.note">{{ version.note }}</template><span v-else class="nil">ไม่มี</span></dd></div>
         <div><dt>สร้างเมื่อ</dt><dd>{{ fmtDT(version.createdAt) }} · {{ version.createdBy }}</dd></div>
         <div><dt>เผยแพร่เมื่อ</dt><dd>{{ version.publishedAt ? `${fmtDT(version.publishedAt)} · ${version.publishedBy}` : 'ยังไม่เผยแพร่' }}</dd></div>
       </dl>
-      <div><span class="cap t2">รายละเอียดเงื่อนไข</span><p style="white-space:pre-wrap;margin:4px 0 0">{{ version.conditions }}</p></div>
-      <div><span class="cap t2">สรุปง่าย ๆ สำหรับเกษตรกร</span><p style="white-space:pre-wrap;margin:4px 0 0">{{ version.plainSummary || '–' }}</p></div>
+      <div><span class="ftag">รายละเอียดเงื่อนไข</span><p style="white-space:pre-wrap;margin:6px 0 0;padding-left:12px">{{ version.conditions }}</p></div>
+      <div><span class="ftag">สรุปง่าย ๆ สำหรับเกษตรกร</span><p style="white-space:pre-wrap;margin:6px 0 0;padding-left:12px">{{ version.plainSummary || '–' }}</p></div>
     </section>
 
     <section class="card" aria-label="ชนิดพืชและกิจกรรม">
@@ -53,9 +53,9 @@ const edit = name => ({ name, query: { id: props.editFor } })
           <tbody>
             <tr v-for="a in version.applicability" :key="a.plantId">
               <td class="name" data-label="ชนิดพืช">{{ plantName(a.plantId) }}<div class="cap t2" style="font-weight:400">{{ a.plantId }}</div></td>
-              <td data-label="พันธุ์">{{ a.varietyIds ? a.varietyIds.map(v => varietyName(a.plantId, v)).join(', ') : 'ทุกพันธุ์' }}</td>
-              <td data-label="กิจกรรม">{{ a.activities.map(activityLabel).join(', ') }}</td>
-              <td v-if="version.jurisdiction === 'DEST'" data-label="ประเทศปลายทาง">{{ (a.countries || []).map(countryName).join(', ') }}</td>
+              <td data-label="พันธุ์"><div class="tags"><template v-if="a.varietyIds"><span v-for="v in a.varietyIds" :key="v" class="tag plant">{{ varietyName(a.plantId, v) }}</span></template><span v-else class="tag plant">ทุกพันธุ์</span></div></td>
+              <td data-label="กิจกรรม"><div class="tags"><span v-for="x in a.activities" :key="x" class="tag">{{ activityLabel(x) }}</span></div></td>
+              <td v-if="version.jurisdiction === 'DEST'" data-label="ประเทศปลายทาง"><div class="tags"><span v-for="c in a.countries || []" :key="c" class="tag">{{ countryName(c) }}</span></div></td>
             </tr>
           </tbody>
         </table>

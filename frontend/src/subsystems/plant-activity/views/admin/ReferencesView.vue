@@ -16,8 +16,10 @@ import DraftGate from '@/subsystems/plant-activity/components/DraftGate.vue'
 import { toast, saveFailed } from '@/shared/composables/useFeedback'
 import { plantAdminApi } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { lawCatalogAvailable, listLaws } from '@/subsystems/plant-activity/services/lawCatalog'
+import { useDetailQuery } from '@/shared/composables/useDetailQuery'
 import { useAdminRequirement } from '@/subsystems/plant-activity/composables/useAdminRequirement'
 
+const { link: readLaw } = useDetailQuery('read')
 const route = useRoute()
 const router = useRouter()
 const tab = computed({
@@ -122,13 +124,14 @@ const refTitle = rid => refs.value?.find(r => r.id === rid)?.title || rid
         <thead><tr><th>ชื่อแหล่งอ้างอิง</th><th>ประเภท</th><th>ที่มา</th><th>ใช้ในข้อกำหนด</th><th>การดำเนินการ</th></tr></thead>
         <tbody>
           <tr v-for="r in refs" :key="r.id">
-            <td class="name" data-label="ชื่อแหล่งอ้างอิง">{{ r.title }}<span v-if="r.section" class="cap t2"> · {{ r.section }}</span></td>
+            <td class="name" data-label="ชื่อแหล่งอ้างอิง">{{ r.title }}<div v-if="r.section"><span class="tag">{{ r.section }}</span></div></td>
             <td data-label="ประเภท"><span :class="['badge', r.kind === 'law' ? 'b-sage' : 'b-neu']">{{ r.kind === 'law' ? 'ระบบคลังกฎหมาย' : 'ลิงก์ภายนอก' }}</span></td>
             <td data-label="ที่มา">
-              <template v-if="r.kind === 'law'">{{ lawName(r.lawId) }}</template>
+              <RouterLink v-if="r.kind === 'law' && lawCatalogAvailable" :to="readLaw(r.lawId)">{{ lawName(r.lawId) }}</RouterLink>
+              <template v-else-if="r.kind === 'law'">{{ lawName(r.lawId) }}</template>
               <a v-else :href="r.url" target="_blank" rel="noopener">{{ r.url }} <AppIcon name="external-link" :size="14" /></a>
             </td>
-            <td data-label="ใช้ในข้อกำหนด">{{ r.usedBy.length ? r.usedBy.join(', ') : '–' }}</td>
+            <td data-label="ใช้ในข้อกำหนด"><div v-if="r.usedBy.length" class="tags"><span v-for="c in r.usedBy" :key="c" class="tag">{{ c }}</span></div><span v-else class="nil">ไม่มี</span></td>
             <td><BaseButton variant="ghost" icon="pencil" :disabled="!!editing" @click="openForm(r)">แก้ไข</BaseButton></td>
           </tr>
         </tbody>

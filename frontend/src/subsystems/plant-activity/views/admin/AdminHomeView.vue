@@ -11,9 +11,11 @@ import DemoDataNotice from '@/subsystems/plant-activity/components/PlantDataNoti
 import StateBadge from '@/subsystems/plant-activity/components/StateBadge.vue'
 import { plantAdminApi } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { useSession } from '@/shared/auth/session'
+import { useDetailQuery } from '@/shared/composables/useDetailQuery'
 import { fmtD } from '@/shared/utils/format'
 
 const { user } = useSession()
+const { link: openReq } = useDetailQuery('req')
 const data = ref(null)
 const error = ref('')
 async function load () {
@@ -52,7 +54,7 @@ const LINKS = [
       <p class="cap t2">กฎหมายเหล่านี้มีฉบับใหม่หรือถูกยกเลิกในคลังกฎหมาย หลังจากเผยแพร่ข้อกำหนด ควรตรวจว่าข้อกำหนดยังถูกต้องหรือไม่</p>
       <ul class="pa-law-list">
         <li v-for="r in data.lawChanged" :key="r.id">
-          <RouterLink :to="{ name: 'plant.requirement', params: { id: r.id } }"><strong>{{ r.code }} · {{ r.title }}</strong></RouterLink>
+          <RouterLink :to="openReq(r.id)"><strong>{{ r.code }} · {{ r.title }}</strong></RouterLink>
           <ul class="cap"><li v-for="a in r.lawAlerts" :key="a.lawId">{{ a.lawId }} {{ a.lawName }} — {{ a.message }}</li></ul>
         </li>
       </ul>
@@ -114,7 +116,7 @@ const LINKS = [
           <thead><tr><th>ข้อกำหนด</th><th>ฉบับที่</th><th>วันที่มีผลบังคับใช้</th><th>เผยแพร่เมื่อ</th><th>สถานะ</th></tr></thead>
           <tbody>
             <tr v-for="v in data.latestPublished" :key="`${v.id}-${v.no}`">
-              <td class="name" data-label="ข้อกำหนด"><RouterLink :to="{ name: 'plant.requirement', params: { id: v.id } }">{{ v.code }} · {{ v.title }}</RouterLink></td>
+              <td class="name" data-label="ข้อกำหนด"><RouterLink :to="openReq(v.id)">{{ v.code }} · {{ v.title }}</RouterLink></td>
               <td data-label="ฉบับที่" class="num">{{ v.no }}</td>
               <td data-label="วันที่มีผลบังคับใช้" class="num">{{ fmtD(v.effectiveFrom) }}</td>
               <td data-label="เผยแพร่เมื่อ" class="num">{{ fmtD(v.publishedAt) }}</td>
@@ -128,7 +130,7 @@ const LINKS = [
 </template>
 
 <style scoped>
-.pa-stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.pa-stats{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .pa-stat{color:inherit;text-decoration:none}
 .pa-stat:hover{border-color:var(--olive)}
 .pa-law{border-color:var(--err, #c0392b);margin-bottom:16px}

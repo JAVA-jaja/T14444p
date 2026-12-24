@@ -13,10 +13,12 @@ import AdminHomeView from './admin/AdminHomeView.vue'
 import { useSession } from '@/shared/auth/session'
 import { plantCheckApi } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { activityLabel, DISCLAIMER } from '@/subsystems/plant-activity/config/lookups'
+import { useDetailQuery } from '@/shared/composables/useDetailQuery'
 import { fmtD } from '@/shared/utils/format'
 
 const { can, user } = useSession()
 const isFarmer = computed(() => can('plant.check'))
+const { link: openRecord } = useDetailQuery('record')
 const recent = ref(null)
 onMounted(async () => {
   if (!isFarmer.value) return
@@ -61,7 +63,7 @@ const howTo = [
       <StateBlock v-if="!recent" kind="loading" title="กำลังโหลด…" />
       <StateBlock v-else-if="!recent.length" title="ยังไม่มีข้อมูลประวัติการตรวจสอบ" message="ผลที่คุณบันทึกไว้จะแสดงที่นี่" />
       <div v-else class="stack s8">
-        <RouterLink v-for="h in recent" :key="h.id" class="list-btn" :to="{ name: 'plant.history-detail', params: { id: h.id } }">
+        <RouterLink v-for="h in recent" :key="h.id" class="list-btn" :to="openRecord(h.id)">
           <AppIcon name="leaf" :size="16" />
           <span>{{ h.result.input.plantName }} · {{ activityLabel(h.result.input.activity) }}<template v-if="h.result.input.countryName"> · {{ h.result.input.countryName }}</template></span>
           <span class="cnt row" style="gap:8px"><PermitBadge :value="h.result.overall" /><span class="num">{{ fmtD(h.result.checkedAt) }}</span></span>

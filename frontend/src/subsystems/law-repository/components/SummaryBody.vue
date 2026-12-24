@@ -5,6 +5,7 @@ import AppIcon from '@/shared/ui/AppIcon.vue'
 import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import VersionBadge from '@/subsystems/law-repository/components/VersionBadge.vue'
 import VerificationBadge from '@/subsystems/law-repository/components/VerificationBadge.vue'
+import { LAW_USE_MOCK } from '@/subsystems/law-repository/services/lawRepositoryApi'
 import { fmtD } from '@/shared/utils/format'
 
 defineProps({
@@ -26,7 +27,7 @@ defineProps({
       <p class="big" style="white-space:pre-line;max-width:68ch">{{ s.body }}</p>
     </section>
     <p class="cap t2 row" style="gap:8px;background:var(--subtle);border-radius:8px;padding:12px;flex-wrap:nowrap;align-items:flex-start">
-      <AppIcon name="info" :size="16" /><span>ข้อความนี้เป็นข้อมูลสาธิต ไม่ใช่สรุปกฎหมายทางการ หากต้องการข้อความที่ถูกต้องตามกฎหมาย โปรดอ่านจากแหล่งที่มาต้นฉบับ</span>
+      <AppIcon name="info" :size="16" /><span>{{ LAW_USE_MOCK ? 'ข้อความนี้เป็นข้อมูลสาธิต' : 'ข้อความนี้เป็นสรุปที่ทีมจัดทำ' }} ไม่ใช่สรุปกฎหมายทางการ หากต้องการข้อความที่ถูกต้องตามกฎหมาย โปรดอ่านจากแหล่งที่มาต้นฉบับ</span>
     </p>
   </article>
 </template>

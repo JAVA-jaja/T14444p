@@ -10,9 +10,11 @@ import VerificationBadge from '@/subsystems/law-repository/components/Verificati
 import VersionBadge from '@/subsystems/law-repository/components/VersionBadge.vue'
 import { verificationItems } from '@/subsystems/law-repository/store/repository'
 import { TARGET_LABEL } from '@/subsystems/law-repository/config/lookups'
+import { useLawReader } from '@/subsystems/law-repository/composables/useLawReader'
 import { fmtD } from '@/shared/utils/format'
 
 const PER_PAGE = 8
+const { readLaw } = useLawReader()
 const ORDER = { fail: 0, pending: 1, none: 2, pass: 3 }
 const type = ref('')
 const status = ref('todo')
@@ -59,11 +61,11 @@ const stats = [['none', 'ข้อมูลที่ยังไม่เคย�
         <tbody>
           <tr v-for="x in pageRows" :key="`${x.law.id}-${x.target}-${x.versionNo}`">
             <td class="name" data-label="ชื่อกฎหมาย">{{ x.law.name }}</td>
-            <td data-label="เวอร์ชัน"><VersionBadge v-if="x.versionNo" :law="x.law" :no="x.versionNo" /><span v-else class="cap t2">–</span></td>
-            <td data-label="ประเภทข้อมูล">{{ TARGET_LABEL[x.target] }}</td>
+            <td data-label="เวอร์ชัน"><VersionBadge v-if="x.versionNo" :law="x.law" :no="x.versionNo" /><span v-else class="nil">–</span></td>
+            <td data-label="ประเภทข้อมูล"><span class="tag">{{ TARGET_LABEL[x.target] }}</span></td>
             <td data-label="สถานะการตรวจสอบ"><VerificationBadge :status="x.check.status" /></td>
-            <td data-label="ตรวจสอบล่าสุด" class="num"><template v-if="x.check.last">{{ fmtD(x.check.last.verifiedAt) }}</template><span v-else class="t2">ยังไม่มี</span></td>
-            <td><BaseButton icon="clipboard-check" :to="{ name: 'verify', query: { law: x.law.id, target: x.target, ver: x.versionNo ?? undefined } }">ตรวจสอบ</BaseButton></td>
+            <td data-label="ตรวจสอบล่าสุด" class="num"><template v-if="x.check.last">{{ fmtD(x.check.last.verifiedAt) }}</template><span v-else class="nil">ยังไม่มี</span></td>
+            <td><div class="row" style="gap:8px"><BaseButton variant="outline" icon="eye" :to="readLaw(x.law.id, x.target === 'main' ? undefined : x.versionNo)">ดูรายละเอียด</BaseButton><BaseButton icon="clipboard-check" :to="{ name: 'verify', query: { law: x.law.id, target: x.target, ver: x.versionNo ?? undefined } }">ตรวจสอบ</BaseButton></div></td>
           </tr>
         </tbody>
       </table>

@@ -1,14 +1,15 @@
 <script setup>
-/* Parent of every page of ระบบคลังกฎหมายและมาตรฐาน: loads the shared law data once
+/* Parent of every page of ระบบคลังกฎหมายและมาตรฐาน: loads the shared law data once per sign-in
    (moved here from App.vue so the platform shell does not depend on this subsystem). */
-import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import StateBlock from '@/shared/ui/StateBlock.vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
+import LawDetailDialog from '@/subsystems/law-repository/components/LawDetailDialog.vue'
+import { useLawData } from '@/subsystems/law-repository/composables/useLawData'
 import { repo, loadAll } from '@/subsystems/law-repository/store/repository'
 
 const route = useRoute()
-onMounted(() => { if (!repo.loaded && !repo.loading) loadAll() })
+useLawData()
 </script>
 
 <template>
@@ -17,4 +18,5 @@ onMounted(() => { if (!repo.loaded && !repo.loading) loadAll() })
   </StateBlock>
   <StateBlock v-else-if="!repo.loaded" kind="loading" title="กำลังโหลดข้อมูล…" message="กรุณารอสักครู่" />
   <RouterView v-else :key="route.name" />
+  <LawDetailDialog />
 </template>

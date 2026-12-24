@@ -6,6 +6,6 @@ defineProps({ plants: { type: Array, required: true } })
 <template>
   <div class="tags">
     <template v-if="plants.length"><span v-for="p in plants" :key="p.plantId" class="tag plant">{{ p.plantName || '(ไม่พบในทะเบียนพืช)' }} · {{ p.plantId }}</span></template>
-    <span v-else class="muted cap">ไม่มีข้อมูลพืชที่เชื่อมโยง</span>
+    <span v-else class="nil">ไม่มีข้อมูลพืชที่เชื่อมโยง</span>
   </div>
 </template>

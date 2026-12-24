@@ -19,10 +19,10 @@
   const ok = async () => { await wait(120); $('.modal .btn-primary, .modal .btn-danger').click(); await wait(800) }
   const go = async (name, extra = {}) => { await router.push({ name, ...extra }); await wait(350) }
   const R = { roles: {}, flows: {} }
-  const names = ['home', 'search', 'summary', 'laws', 'law-form', 'content', 'versions', 'edits', 'topics', 'plants', 'worklist', 'verify', 'latest', 'vhistory', 'design-system']
+  const names = ['home', 'search', 'summary', 'laws', 'law-form', 'content', 'versions', 'edits', 'topics', 'plants', 'worklist', 'verify', 'latest', 'vhistory']
   for (const role of ['Admin', 'Verifier', 'Farmer', 'Public']) {
     await setRole(role)
-    const menu = $$('#sidebar .subnav a.nav').map(a => a.textContent.trim()); const denied = []; const broken = []
+    const menu = $$('#sidebar .subnav.is-current a.nav').map(a => a.textContent.trim()); const denied = []; const broken = []
     for (const n of names) {
       try { await go(n) } catch (e) { broken.push(`${n}(${e.message})`); continue }
       if (/ไม่มีสิทธิ์/.test($('main').innerText.slice(0, 300))) denied.push(n)
@@ -35,7 +35,7 @@
   await go('home'); type($('#hero-q'), 'ข้าว'); $('.hero form').dispatchEvent(new Event('submit', { cancelable: true })); await wait(1000)
   F.search = `${router.currentRoute.value.name} · ${$('main h2')?.textContent} · ${$$('.result h3').length}`
   mbtn('ดูรายละเอียด').click(); await wait(400); F.sidebarActiveOnLaw = $('#sidebar .nav[aria-current="page"]')?.textContent
-  const tabs = []; for (const t of $$('.tab')) { t.click(); await wait(150); tabs.push(router.currentRoute.value.query.tab) } F.tabs = tabs.join(',')
+  const tabs = []; for (const t of $$('.tab')) { t.click(); await wait(150); tabs.push($('.tab[aria-selected="true"]').textContent) } F.tabs = tabs.join(',')
   await go('law-form'); $('main form').dispatchEvent(new Event('submit', { cancelable: true })); await wait(150); F.formValidation = $('.banner.err .bt')?.textContent
   type($('#lw-name'), 'ประกาศทดสอบระบบ (ตัวอย่าง)'); type($('#lw-type'), 'ประกาศ'); type($('#lw-status'), 'ใช้บังคับ'); type($('#lw-source'), 'ทดสอบ')
   $('main form').dispatchEvent(new Event('submit', { cancelable: true })); await wait(800); F.createLaw = `${router.currentRoute.value.name} · ${$$('main tbody tr').length} · ${lastToast()}`

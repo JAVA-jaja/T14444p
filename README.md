@@ -149,7 +149,7 @@ backend ตรวจบทบาทจาก token ที่ออกตอน�
 ## ดีไซน์กลาง
 
 ฟอนต์ **Sarabun** ทั้งระบบ · สีหลัก: Cream `#FFF5D1` · Olive `#B4BD62` · Sage `#8EBD9D` · Navy `#0D3243` · พื้นหลัง `#F7F8F3`
-ตัวอย่างสี ปุ่ม การ์ด ป้ายสถานะทั้งหมด: เปิดหน้า `/design-system` · ตัวแปร CSS อยู่ใน `frontend/src/assets/styles/main.css`
+สี ปุ่ม การ์ด ป้ายสถานะ และตัวแปร CSS ทั้งหมดอยู่ใน `frontend/src/assets/styles/main.css`
 
 ## ทีมที่จะเพิ่มระบบย่อย
 

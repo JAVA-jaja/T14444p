@@ -17,6 +17,9 @@ import { toast, confirmDialog, saveFailed } from '@/shared/composables/useFeedba
 import { lawById, actions } from '@/subsystems/law-repository/store/repository'
 import { LAW_TYPES, LAW_STATUSES } from '@/subsystems/law-repository/config/lookups'
 import { fmtD } from '@/shared/utils/format'
+import { useLawReader } from '@/subsystems/law-repository/composables/useLawReader'
+
+const { readLaw } = useLawReader()
 
 const router = useRouter()
 const STATE = { '01': 'ใช้บังคับ', '02': 'ยังไม่มีผลใช้บังคับ' }
@@ -144,7 +147,7 @@ async function submit () {
             <td data-label="วันที่ประกาศ" class="num">{{ fmtD(it.publishedOn) }}</td>
             <td data-label="สถานะ"><LawStatusBadge v-if="STATE[it.state]" :status="STATE[it.state]" /><span v-else class="t2">–</span></td>
             <td data-label="ในคลังของเรา">
-              <RouterLink v-if="it.existingLawId" :to="{ name: 'law', params: { id: it.existingLawId } }">มีแล้ว ({{ it.existingLawId }})</RouterLink>
+              <RouterLink v-if="it.existingLawId" :to="readLaw(it.existingLawId)">มีแล้ว ({{ it.existingLawId }})</RouterLink>
               <span v-else class="t2">ยังไม่มี</span>
             </td>
             <td>
@@ -162,7 +165,7 @@ async function submit () {
                 <ul class="oc-subs">
                   <li v-for="r in it.regulations" :key="r.timelineId" :class="{ sel: doc?.timelineId === r.timelineId }">
                     <div class="oc-subname">{{ r.name }}<div class="cap t2">{{ r.kind }} · ประกาศ {{ fmtD(r.publishedOn) }}<template v-if="STATE[r.state]"> · {{ STATE[r.state] }}</template> ·
-                      <RouterLink v-if="r.existingLawId" :to="{ name: 'law', params: { id: r.existingLawId } }">มีในคลังแล้ว ({{ r.existingLawId }})</RouterLink><span v-else>ยังไม่มีในคลัง</span></div>
+                      <RouterLink v-if="r.existingLawId" :to="readLaw(r.existingLawId)">มีในคลังแล้ว ({{ r.existingLawId }})</RouterLink><span v-else>ยังไม่มีในคลัง</span></div>
                     </div>
                     <div class="row" style="gap:4px;flex-wrap:nowrap">
                       <BaseButton variant="ghost" :icon="loadingId === r.timelineId ? 'loader' : 'eye'" :icon-spin="loadingId === r.timelineId" :disabled="!!loadingId" @click="open(r)">ดูเนื้อหา</BaseButton>

@@ -13,9 +13,11 @@ import VerificationBadge from '@/subsystems/law-repository/components/Verificati
 import { useLawQuery } from '@/subsystems/law-repository/composables/useLawQuery'
 import { currentVersion, versionsDesc, summaryOf, verificationStatus } from '@/subsystems/law-repository/store/repository'
 import OfficialSourceBadge from '@/subsystems/law-repository/components/OfficialSourceBadge.vue'
+import { useLawReader } from '@/subsystems/law-repository/composables/useLawReader'
 import { fmtD, fmtDL } from '@/shared/utils/format'
 
 const { lawId, law, setQuery, route } = useLawQuery()
+const { readLaw } = useLawReader()
 const cur = computed(() => currentVersion(law.value))
 const selNo = computed(() => { const n = Number(route.query.ver); return law.value.versions.some(v => v.no === n) ? n : cur.value.no })
 const isCurrent = computed(() => selNo.value === cur.value.no)
@@ -51,7 +53,7 @@ const pickLaw = id => setQuery({ law: id, ver: undefined })
           <InfoBanner tone="neu" icon="minus-circle" title="ยังไม่มีสรุปฉบับล่าสุดที่ผ่านการตรวจสอบ"
                       :message="summary ? `สรุปของฉบับที่ ${cur.no} มีแล้วแต่ยังไม่ผ่านการตรวจสอบ ระบบจึงยังไม่แสดงเป็นสรุปที่ตรวจสอบแล้ว` : `กฎหมายฉบับที่ ${cur.no} ยังไม่มีสรุป`" />
           <StateBlock kind="waiting" title="สรุปฉบับล่าสุดยังไม่พร้อมให้อ่าน" :message="`เมื่อผู้ตรวจสอบยืนยันความถูกต้องแล้ว สรุปจะแสดงที่นี่พร้อมวันที่ตรวจสอบ ระหว่างนี้คุณอ่านเนื้อหาฉบับเต็มได้${verifiedOld ? ' หรือเลือกอ่านสรุปฉบับเก่า' : ''}`">
-            <BaseButton icon="file-text" :to="{ name: 'law', params: { id: law.id }, query: { tab: 'content', ver: cur.no } }">อ่านเนื้อหาฉบับเต็ม</BaseButton>
+            <BaseButton icon="file-text" :to="readLaw(law.id, cur.no)">อ่านเนื้อหาฉบับเต็ม</BaseButton>
             <BaseButton v-if="verifiedOld" variant="outline" icon="history" @click="pickVersion(verifiedOld.no)">อ่านสรุปฉบับเก่า (ฉบับที่ {{ verifiedOld.no }})</BaseButton>
           </StateBlock>
         </template>

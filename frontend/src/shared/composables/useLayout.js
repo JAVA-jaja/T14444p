@@ -9,11 +9,18 @@ export const layout = reactive({
   rail: read('sb-rail', false), // collapsed 76px sidebar (desktop only)
   navOpen: false, // off-canvas sidebar (below 1024px)
   activeSubsystem: CURRENT_SUBSYSTEM,
-  subsystemExpanded: true,
+  closedSubsystems: read('sb-closed', []), // systems whose menu the user folded (every menu starts open)
   toolsOpen: false
 })
 
 export const toggleRail = () => { layout.rail = !layout.rail; write('sb-rail', layout.rail) }
+
+/** Fold or open the menu of one system in the sidebar; the choice is remembered. */
+export function setSubsystemOpen (i, open) {
+  layout.closedSubsystems = open ? layout.closedSubsystems.filter(x => x !== i) : [...new Set([...layout.closedSubsystems, i])]
+  write('sb-closed', layout.closedSubsystems)
+}
+export function setAllSubsystemsOpen (indexes, open) { layout.closedSubsystems = open ? [] : [...indexes]; write('sb-closed', layout.closedSubsystems) }
 
 /** true at 1024px and wider (sidebar is docked; below that it slides in). */
 const mq = typeof window !== 'undefined' ? window.matchMedia('(min-width:1024px)') : null

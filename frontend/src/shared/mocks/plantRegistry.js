@@ -5,7 +5,8 @@
 /** plantId → plant name */
 export const PLANT_REGISTRY = {
   'PLT-000123': 'ข้าว', 'PLT-000311': 'ข้าวโพด', 'PLT-000450': 'มันสำปะหลัง',
-  'PLT-000502': 'ทุเรียน', 'PLT-000615': 'ถั่วเหลือง', 'PLT-000720': 'อ้อย'
+  'PLT-000502': 'ทุเรียน', 'PLT-000615': 'ถั่วเหลือง', 'PLT-000720': 'อ้อย',
+  'PLT-000810': 'กัญชง'
 }
 
 /** Varieties per plant with their registration / protection status (demo). */

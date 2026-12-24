@@ -181,3 +181,47 @@ html[data-ui="roomy"] .toast p{font-size:15px}
   html[data-ui="roomy"] .content .badge,
   html[data-ui="roomy"] .content .tag{font-size:11px}
 }
+
+/* =====================================================================
+   TAGS & CARDS — the same two systems (ui: 'roomy').
+   Field names are tags with an amber bar, values sit under them, and each table row reads as a card:
+   name and buttons on the first line, fields side by side below. The table markup stays, for screen readers.
+   ===================================================================== */
+html[data-ui="roomy"]{--ftag:#B7791F}
+html[data-ui="roomy"] .content .ftag,
+html[data-ui="roomy"] .content .kv dt,
+html[data-ui="roomy"] .content .tbl.cards td[data-label]::before{display:block;width:fit-content;border-left:3px solid var(--ftag);padding-left:9px;font-size:15px;font-weight:600;line-height:1.35;color:var(--text)}
+html[data-ui="roomy"] .content .kv dd{margin-top:6px;padding-left:12px;font-weight:400}
+html[data-ui="roomy"] .content .nil{color:var(--muted);font-size:15px}
+html[data-ui="roomy"] .content .tag{background:var(--cream);line-height:1.6}
+html[data-ui="roomy"] .content .tag.plant{background:var(--sage-bg)}
+html[data-ui="roomy"] .dlg-tags .tag{background:var(--cream)}
+html[data-ui="roomy"] .dlg-tags :is(.tag,.badge,.vs,.ver){font-size:14px;padding:3px 12px}
+
+@media screen{
+  html[data-ui="roomy"] .content .tbl.cards td[data-label]::before{content:attr(data-label);margin-bottom:8px}
+  html[data-ui="roomy"] .content .tbl.cards td.name[data-label]::before{display:none}
+  html[data-ui="roomy"] .content .tbl.cards .name{font-size:18px;line-height:1.5}
+}
+@media screen and (min-width:761px){
+  html[data-ui="roomy"] .content .tbl-wrap.cards{background:none;border:0;border-radius:0;overflow:visible}
+  html[data-ui="roomy"] .content .tbl.cards{display:block;position:relative;min-width:0}
+  html[data-ui="roomy"] .content .tbl.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html[data-ui="roomy"] .content .tbl.cards tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  html[data-ui="roomy"] .content .tbl.cards tbody tr{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px 0;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px 24px}
+  html[data-ui="roomy"] .content .tbl.cards tbody tr:is(:hover,:focus-within,.sel,[aria-current="true"]){border-color:var(--ftag)}
+  html[data-ui="roomy"] .content .tbl.cards tbody td{display:block;order:3;flex:1 1 150px;min-width:0;border:0;border-left:1px solid var(--border);padding:0 18px;background:none;overflow-wrap:anywhere}
+  /* first line: name, then the buttons; a dashed line closes it */
+  html[data-ui="roomy"] .content .tbl.cards tbody tr:has(>.name)::before{content:"";order:2;flex:0 0 100%;border-top:1px dashed var(--border-s)}
+  html[data-ui="roomy"] .content .tbl.cards tbody td.name{order:0;flex:1 1 55%;border:0;padding:0}
+  html[data-ui="roomy"] .content .tbl.cards tbody td:not([data-label]){flex:0 0 auto;border:0;padding-right:0;align-self:center}
+  html[data-ui="roomy"] .content .tbl.cards tbody tr:has(>.name) td:not([data-label]){order:1;align-self:flex-start}
+  html[data-ui="roomy"] .content .tbl.cards tbody td.name:first-child+td,
+  html[data-ui="roomy"] .content .tbl.cards tbody td[data-label]:not(.name):first-child{border-left:0;padding-left:0}
+  /* a full-width row that belongs to the card above it */
+  html[data-ui="roomy"] .content .tbl.cards tbody td[colspan]{flex:1 1 100%;padding:0}
+}
+@media screen and (max-width:760px){
+  html[data-ui="roomy"] .content .tbl.cards td{padding:0;overflow-wrap:anywhere}
+  html[data-ui="roomy"] .content .tbl.cards td.name{order:-1}
+}
