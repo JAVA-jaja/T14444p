@@ -1,10 +1,10 @@
 [
 	{
 		"_id": "plant.reference",
-		"value": 21
+		"value": 25
 	},
 	{
 		"_id": "plant.requirement",
-		"value": 10
+		"value": 14
 	}
 ]

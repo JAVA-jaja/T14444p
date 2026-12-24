@@ -12,7 +12,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 import th.ac.ipm.auth.platform.PlantDirectory;
 
-/** Fills the shared tables Plant and ProtectionType when they are empty, and adds to table Country every ISO 3166-1 country it does not have yet (real reference data, see
+/** Adds the demo plants that table Plant does not have yet, fills ProtectionType when it is empty, and adds to table Country every ISO 3166-1 country it does not have yet (real reference data, see
  *  CountryReference) — before the two systems' demo data, which point to them. Runs after the indexes (MongoIndexes). */
 @Component
 @Order(10)
@@ -26,7 +26,11 @@ public class MasterDataSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         boolean added = false;
-        if (mongo.count(new Query(), PlantRecord.class) == 0) { mongo.insertAll(MasterDemoData.plants()); added = true; }
+        // Plant: adds the demo plants that are missing (by Plant_Id); rows already there are not changed.
+        java.util.Set<String> havePlants = new java.util.HashSet<>();
+        mongo.findAll(PlantRecord.class).forEach(p -> havePlants.add(p.id));
+        List<PlantRecord> missingPlants = MasterDemoData.plants().stream().filter(p -> !havePlants.contains(p.id)).toList();
+        if (!missingPlants.isEmpty()) { mongo.insertAll(missingPlants); added = true; }
         if (mongo.count(new Query(), ProtectionTypeRecord.class) == 0) { mongo.insertAll(MasterDemoData.types()); added = true; }
         removeDemoVarieties();
         // Country: real reference data. Adds the countries that are missing (by CountryCode); rows already there are not changed.

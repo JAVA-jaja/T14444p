@@ -5,6 +5,12 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawTopic"
 },
 {
+	"_id": "15872339-5527-4ee2-9eb0-4b9b460635ca",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"topicId": "d3788b75-d82d-492a-b896-5ea7a5a4b25b",
+	"_class": "th.ac.ipm.auth.lawrepo.db.LawTopic"
+},
+{
 	"_id": "25ee8077-122d-4271-bc79-a0e628642faf",
 	"lawId": "d0638d69-6270-4c87-9005-2ca666fc12f6",
 	"topicId": "d3788b75-d82d-492a-b896-5ea7a5a4b25b",
@@ -50,6 +56,12 @@
 	"_id": "7c04763f-81e2-4bc5-aa8e-f677580ead9c",
 	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
 	"topicId": "7eecb4ac-ce88-4251-91bf-ae3c8918c01b",
+	"_class": "th.ac.ipm.auth.lawrepo.db.LawTopic"
+},
+{
+	"_id": "84ca61b6-6450-4d84-b5ad-ff75475ef212",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"topicId": "d3788b75-d82d-492a-b896-5ea7a5a4b25b",
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawTopic"
 },
 {
@@ -104,6 +116,12 @@
 	"_id": "fb770759-8066-462e-9ede-1363873de8f4",
 	"lawId": "ce94ee25-a150-4033-8d77-f4e861ea9a83",
 	"topicId": "968d1c17-2da2-40ef-b1c0-9977701c88d3",
+	"_class": "th.ac.ipm.auth.lawrepo.db.LawTopic"
+},
+{
+	"_id": "fc4db1ee-bb04-422c-b889-e1655b7f10b4",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"topicId": "d3788b75-d82d-492a-b896-5ea7a5a4b25b",
 	"_class": "th.ac.ipm.auth.lawrepo.db.LawTopic"
 }]
 

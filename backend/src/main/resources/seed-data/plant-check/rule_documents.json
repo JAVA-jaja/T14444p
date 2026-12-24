@@ -98,6 +98,15 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
 },
 {
+	"_id": "33a7b0b7-0e1e-4448-acba-cb0c8e58b49f",
+	"conditionNote": "ไม่ต้องใช้ถ้าเข้าข้อยกเว้นตามมาตรา 14 วรรคสาม",
+	"isMandatory": true,
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"documentId": "e01f4a44-f584-48f2-8ee6-be65a9c8e341",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
 	"_id": "44eb7240-d184-4ca3-980e-620499807a56",
 	"conditionNote": "เฉพาะสินค้าที่อธิบดีกำหนดให้ใช้มาตรการควบคุมพิเศษ",
 	"isMandatory": true,
@@ -202,6 +211,15 @@
 	"isMandatory": true,
 	"ruleVersionId": "d2969a87-5076-4854-b430-5199af643013",
 	"documentId": "83ab5a78-f808-42fd-920e-7e1a1f51180b",
+	"sortOrder": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
+},
+{
+	"_id": "825ed72f-8964-422e-99d7-c0e2f21a1197",
+	"conditionNote": "",
+	"isMandatory": true,
+	"ruleVersionId": "cfe9da11-0298-4a2c-9fa9-222e0494578f",
+	"documentId": "485f4b63-8aed-415f-9794-bfa839073832",
 	"sortOrder": 0,
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleDocument"
 },
