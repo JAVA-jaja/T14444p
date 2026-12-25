@@ -3,14 +3,14 @@ import { test, expect } from '@playwright/test';
 const BASE_URL = process.env.BASE_URL || 'http://localhost:5173';
 
 test.describe('System 8: Certificate and Renewal E2E', () => {
-  test('TC-01 ตรวจสอบสถานะใบรับรองสาธารณะทั้งเลขที่ถูกต้องและไม่พบในระบบ', async ({ page }) => {
+  test('Public can verify valid and invalid certificate numbers without login', async ({ page }) => {
     await page.goto(`${BASE_URL}/verify`);
 
     const input = page.locator('input[placeholder*="CERT"], input[type="search"], input[type="text"]').first();
     await input.fill('CERT-2569-00124');
     await page.getByRole('button', { name: 'ตรวจสอบ', exact: true }).click();
 
-    await expect(page.getByText('CERT-555555555555').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('CERT-2569-00124').first()).toBeVisible({ timeout: 10000 });
     await expect(page.getByText(/ใช้งานได้ปกติ/).first()).toBeVisible();
 
     // ทดสอบเลขที่ไม่มีในระบบ
@@ -19,7 +19,7 @@ test.describe('System 8: Certificate and Renewal E2E', () => {
     await expect(page.getByText(/ไม่พบข้อมูลใบรับรอง/)).toBeVisible({ timeout: 10000 });
   });
 
-  test('TC-02 เกษตรกรเข้าสู่ระบบและดูคลังใบรับรองของฉัน', async ({ page }) => {
+  test('Farmer can sign in and view My Certificates', async ({ page }) => {
     await page.goto(`${BASE_URL}/login`);
 
     await page.locator('input:not([type="checkbox"]):not([type="password"]):visible').first().fill('farmer@t14.test');
