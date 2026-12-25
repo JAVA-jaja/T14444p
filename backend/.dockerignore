@@ -3,3 +3,14 @@ uploads
 *.log
 .env
 unit test
+.idea
+.vscode
+*.iml
+.env
+.env.*
+!.env.example
+.git
+*.log
+Dockerfile
+.dockerignore
+compose.yaml
