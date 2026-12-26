@@ -8,6 +8,15 @@
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
 },
 {
+	"_id": "053a65e9-e7c5-4e83-a948-03fc87ededbb",
+	"activityType": "sell",
+	"jurisdictionType": "TH",
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"plantId": "PLT-000810",
+	"rowNo": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
+},
+{
 	"_id": "08937491-533c-4e0b-bae4-e96374de7639",
 	"activityType": "export",
 	"jurisdictionType": "DEST",
@@ -166,6 +175,15 @@
 	"ruleVersionId": "266a517c-b694-42aa-b9aa-8d8072958c68",
 	"plantId": "PLT-000502",
 	"countryId": "ded352c7-fa7f-30ec-8d19-2cb76e5afe4d",
+	"rowNo": 0,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
+},
+{
+	"_id": "1f8561a6-5c49-497e-993e-a6c57585ea7d",
+	"activityType": "keep_seed",
+	"jurisdictionType": "TH",
+	"ruleVersionId": "be465ffd-0df9-44f0-ba3c-b067ceb3b3b3",
+	"plantId": "PLT-000810",
 	"rowNo": 0,
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
 },
@@ -430,6 +448,15 @@
 	"ruleVersionId": "c8db73b7-e200-4140-91e1-a7218a95ef3b",
 	"plantId": "PLT-000615",
 	"rowNo": 4,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
+},
+{
+	"_id": "4b293f1c-c30f-4f4d-b344-d03ce9cd9ad3",
+	"activityType": "exchange",
+	"jurisdictionType": "TH",
+	"ruleVersionId": "49b32adc-367b-4958-93bc-987c4e99d5f2",
+	"plantId": "PLT-000810",
+	"rowNo": 0,
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
 },
 {
@@ -1233,6 +1260,15 @@
 	"ruleVersionId": "a43d767a-c3a0-4903-a027-59dfc4f6dca0",
 	"plantId": "PLT-000502",
 	"rowNo": 3,
+	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
+},
+{
+	"_id": "c3f8ef97-9f58-48b1-bb89-8819048fcdad",
+	"activityType": "export",
+	"jurisdictionType": "TH",
+	"ruleVersionId": "cfe9da11-0298-4a2c-9fa9-222e0494578f",
+	"plantId": "PLT-000810",
+	"rowNo": 0,
 	"_class": "th.ac.ipm.auth.plantcheck.db.RuleScope"
 },
 {

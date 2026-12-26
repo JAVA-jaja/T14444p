@@ -10,8 +10,10 @@ import LawStatusBadge from '@/subsystems/law-repository/components/LawStatusBadg
 import OfficialSourceBadge from '@/subsystems/law-repository/components/OfficialSourceBadge.vue'
 import { repo, currentVersion } from '@/subsystems/law-repository/store/repository'
 import { LAW_TYPES } from '@/subsystems/law-repository/config/lookups'
+import { useLawReader } from '@/subsystems/law-repository/composables/useLawReader'
 import { fmtD } from '@/shared/utils/format'
 
+const { readLaw } = useLawReader()
 const q = ref('')
 const type = ref('')
 const rows = computed(() => repo.laws.filter(l => (!q.value || l.name.includes(q.value.trim())) && (!type.value || l.type === type.value)))
@@ -36,15 +38,15 @@ const rows = computed(() => repo.laws.filter(l => (!q.value || l.name.includes(q
       <thead><tr><th>ชื่อกฎหมาย</th><th>ประเภท</th><th>สถานะ</th><th>แหล่งที่มา</th><th>มีผลใช้บังคับ (ฉบับปัจจุบัน)</th><th>การดำเนินการ</th></tr></thead>
       <tbody>
         <tr v-for="l in rows" :key="l.id">
-          <td class="name" data-label="ชื่อกฎหมาย">{{ l.name }}<div class="cap t2" style="font-weight:400">ฉบับปัจจุบัน: ฉบับที่ {{ currentVersion(l).no }}</div></td>
-          <td data-label="ประเภท">{{ l.type }}</td>
+          <td class="name" data-label="ชื่อกฎหมาย">{{ l.name }}<div><span class="tag">ฉบับปัจจุบัน · ฉบับที่ {{ currentVersion(l).no }}</span></div></td>
+          <td data-label="ประเภท"><span class="tag">{{ l.type }}</span></td>
           <td data-label="สถานะ"><LawStatusBadge :status="l.status" /></td>
           <td data-label="แหล่งที่มา">{{ l.source }}<div><OfficialSourceBadge :law="l" /></div></td>
           <td data-label="มีผลใช้บังคับ (ฉบับปัจจุบัน)" class="num">{{ currentVersion(l).effectiveOn ? fmtD(currentVersion(l).effectiveOn) : '–' }}</td>
           <td>
             <div class="row" style="gap:4px;flex-wrap:nowrap">
               <BaseButton variant="ghost" icon="pencil" :to="{ name: 'law-form', params: { id: l.id } }">แก้ไข</BaseButton>
-              <BaseButton variant="ghost" icon="eye" :to="{ name: 'law', params: { id: l.id } }">ดู</BaseButton>
+              <BaseButton variant="outline" icon="eye" :to="readLaw(l.id)">ดู</BaseButton>
             </div>
           </td>
         </tr>

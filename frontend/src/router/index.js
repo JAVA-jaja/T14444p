@@ -13,7 +13,6 @@ const routes = [
   { path: '/platform', name: 'platform-home', component: () => import('@/shared/views/PlatformHomeView.vue'), meta: { permission: 'platform.view' } },
   ...subsystemRoutes,
   { path: '/403', name: FORBIDDEN, component: () => import('@/shared/views/ForbiddenView.vue') },
-  { path: '/design-system', name: 'design-system', component: () => import('@/shared/views/DesignSystemView.vue'), meta: { permission: 'platform.view' } },
   { path: '/platform/:index(\\d+)', name: 'subsystem', component: () => import('@/shared/views/SubsystemPlaceholderView.vue'), meta: { permission: 'platform.view' } },
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]

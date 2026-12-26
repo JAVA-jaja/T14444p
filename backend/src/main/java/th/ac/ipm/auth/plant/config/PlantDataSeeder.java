@@ -1,9 +1,11 @@
 package th.ac.ipm.auth.plant.config;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
+import th.ac.ipm.auth.platform.PlantDirectory;
 import th.ac.ipm.auth.plant.model.FieldChange;
 import th.ac.ipm.auth.plant.model.PlantStatus;
 import th.ac.ipm.auth.plant.model.PlantVariety;
@@ -26,20 +28,23 @@ public class PlantDataSeeder implements CommandLineRunner {
     private final PlantVarietyRepository plantRepository;
     private final PlantVarietyHistoryRepository historyRepository;
     private final PlantCodeGenerator codeGenerator;
+    private final PlantDirectory plantDirectory;
 
     public PlantDataSeeder(
             PlantVarietyRepository plantRepository,
             PlantVarietyHistoryRepository historyRepository,
-            PlantCodeGenerator codeGenerator
+            PlantCodeGenerator codeGenerator,
+            ObjectProvider<PlantDirectory> plantDirectoryProvider
     ) {
         this.plantRepository = plantRepository;
         this.historyRepository = historyRepository;
         this.codeGenerator = codeGenerator;
+        this.plantDirectory = plantDirectoryProvider.getIfAvailable();
     }
 
     @Override
     public void run(String... args) {
-        if (plantRepository.count() > 0) {
+        if (plantRepository.existsByCode("PV-001")) {
             codeGenerator.ensureAtLeast(maxExistingCodeNumber());
             return;
         }
@@ -131,6 +136,9 @@ public class PlantDataSeeder implements CommandLineRunner {
         }
 
         codeGenerator.ensureAtLeast(5L);
+        if (plantDirectory != null) {
+            plantDirectory.reload();
+        }
     }
 
     private long maxExistingCodeNumber() {

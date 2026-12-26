@@ -27,7 +27,8 @@ public final class MasterDemoData {
 
     public static List<PlantRecord> plants() {
         return List.of(plant("PLT-000123", "ข้าว"), plant("PLT-000311", "ข้าวโพด"), plant("PLT-000450", "มันสำปะหลัง"),
-                plant("PLT-000502", "ทุเรียน"), plant("PLT-000615", "ถั่วเหลือง"), plant("PLT-000720", "อ้อย"));
+                plant("PLT-000502", "ทุเรียน"), plant("PLT-000615", "ถั่วเหลือง"), plant("PLT-000720", "อ้อย"),
+                plant("PLT-000810", "กัญชง"));
     }
     public static List<PlantVarietyRecord> varieties() {
         return List.of(variety("VAR-123-01", "PLT-000123", "ข้าวพันธุ์ตัวอย่าง ก"), variety("VAR-123-02", "PLT-000123", "ข้าวพันธุ์ตัวอย่าง ข"),

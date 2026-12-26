@@ -35,7 +35,7 @@ const monthYear = d => new Date(d).toLocaleDateString('th-TH', { month: 'short',
 
   <template v-if="last">
     <section class="card" aria-labelledby="h-ld">
-      <span class="cap muted">วันที่ตรวจสอบความถูกต้องล่าสุด</span>
+      <span class="ftag">วันที่ตรวจสอบความถูกต้องล่าสุด</span>
       <div class="datebig">
         <div class="cal" aria-hidden="true"><b class="num">{{ day(last.verifiedAt) }}</b><span>{{ monthYear(last.verifiedAt) }}</span></div>
         <div class="stack s8">
@@ -47,8 +47,8 @@ const monthYear = d => new Date(d).toLocaleDateString('th-TH', { month: 'short',
         </div>
       </div>
       <div class="grid2">
-        <div class="card tight" style="background:var(--subtle)"><span class="cap muted">วันที่ปรับปรุงข้อมูลล่าสุด (ไม่ใช่วันที่ตรวจสอบ)</span><span class="strong num">{{ fmtDT(law.updatedAt) }}</span></div>
-        <div class="card tight" style="background:var(--subtle)"><span class="cap muted">ฉบับปัจจุบัน</span><span class="strong">ฉบับที่ {{ cur.no }} · มีผลใช้บังคับ {{ fmtD(cur.effectiveOn) }}</span></div>
+        <div class="card tight" style="background:var(--subtle)"><span class="ftag">วันที่ปรับปรุงข้อมูลล่าสุด (ไม่ใช่วันที่ตรวจสอบ)</span><span class="strong num">{{ fmtDT(law.updatedAt) }}</span></div>
+        <div class="card tight" style="background:var(--subtle)"><span class="ftag">ฉบับปัจจุบัน</span><span class="strong">ฉบับที่ {{ cur.no }} · มีผลใช้บังคับ {{ fmtD(cur.effectiveOn) }}</span></div>
       </div>
       <InfoBanner v-if="new Date(law.updatedAt) > new Date(last.verifiedAt)" tone="warn" icon="clock" title="ข้อมูลถูกปรับปรุงหลังการตรวจสอบครั้งล่าสุด" message="ส่วนที่แก้ไขอยู่ระหว่างรอตรวจสอบซ้ำ ดูสถานะแต่ละส่วนในตารางด้านล่าง" />
     </section>

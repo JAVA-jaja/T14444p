@@ -1,11 +1,11 @@
 [
 	{
 		"_id": "law.edit",
-		"value": 112
+		"value": 130
 	},
 	{
 		"_id": "law.law",
-		"value": 22
+		"value": 25
 	},
 	{
 		"_id": "law.topic",
@@ -13,6 +13,6 @@
 	},
 	{
 		"_id": "law.verification",
-		"value": 35
+		"value": 64
 	}
 ]

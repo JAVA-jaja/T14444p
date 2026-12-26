@@ -11,6 +11,7 @@ import InfoBanner from '@/shared/ui/InfoBanner.vue'
 import DemoDataNotice from '@/subsystems/plant-activity/components/PlantDataNotice.vue'
 import RequirementPicker from '@/subsystems/plant-activity/components/RequirementPicker.vue'
 import StateBadge from '@/subsystems/plant-activity/components/StateBadge.vue'
+import DetailDialog from '@/shared/ui/DetailDialog.vue'
 import VersionContent from '@/subsystems/plant-activity/components/VersionContent.vue'
 import { toast, saveFailed, confirmDialog } from '@/shared/composables/useFeedback'
 import { plantAdminApi } from '@/subsystems/plant-activity/services/plantCheckApi'
@@ -22,7 +23,7 @@ const { id, detail, loading, error, draft, inUse, latest } = useAdminRequirement
 const references = ref([])
 onMounted(async () => { references.value = await plantAdminApi.listReferences().catch(() => []) })
 
-const open = ref(null) // version no shown in full
+const open = ref(null) // version shown in full, in a pop-up
 watch(detail, () => { open.value = null })
 const form = reactive({ effectiveFrom: '', note: '' })
 const ferr = ref('')
@@ -90,8 +91,8 @@ const canDiscard = computed(() => draft.value && detail.value.versions.length > 
   <StateBlock v-else-if="error" kind="error" title="ไม่พบข้อมูลข้อกำหนด" :message="error" />
   <StateBlock v-else-if="loading || !detail" kind="loading" title="กำลังโหลด…" />
   <template v-else>
-    <div class="card tight row" style="gap:24px;flex-wrap:wrap">
-      <div><span class="cap t2">ฉบับที่ใช้ตรวจสอบวันนี้</span><div><strong>{{ inUse ? `ฉบับที่ ${inUse.no} · มีผล ${fmtD(inUse.effectiveFrom)}` : 'ยังไม่มี (เกษตรกรจะไม่เห็นข้อกำหนดนี้)' }}</strong></div></div>
+    <div class="card tight" style="flex-flow:row wrap;align-items:center;gap:16px 24px">
+      <div><span class="ftag">ฉบับที่ใช้ตรวจสอบวันนี้</span><div><strong>{{ inUse ? `ฉบับที่ ${inUse.no} · มีผล ${fmtD(inUse.effectiveFrom)}` : 'ยังไม่มี (เกษตรกรจะไม่เห็นข้อกำหนดนี้)' }}</strong></div></div>
       <span class="spacer" />
       <BaseButton v-if="!draft" :icon="busy === 'create' ? 'loader' : 'file-plus'" :icon-spin="busy === 'create'" :disabled="!!busy" @click="createDraft">สร้างร่างฉบับที่ {{ latest.no + 1 }} จากฉบับล่าสุด</BaseButton>
       <BaseButton v-else icon="check-square" :to="{ name: 'plant.publish', query: { id } }">เผยแพร่ร่างฉบับที่ {{ draft.no }}</BaseButton>
@@ -125,11 +126,14 @@ const canDiscard = computed(() => draft.value && detail.value.versions.length > 
               {{ v.publishedAt ? `เผยแพร่ ${fmtDT(v.publishedAt)} โดย ${v.publishedBy}` : `สร้างเมื่อ ${fmtDT(v.createdAt)}` }}<template v-if="v.note"> · {{ v.note }}</template></span>
             <span class="cap t2">{{ VERSION_STATE[v.state].help }}</span>
           </div>
-          <BaseButton variant="ghost" size="sm" icon="eye" :aria-expanded="open === v.no" @click="open = open === v.no ? null : v.no">{{ open === v.no ? 'ซ่อน' : 'ดูทั้งหมด' }}</BaseButton>
-          <div v-if="open === v.no" style="grid-column:2/-1"><VersionContent :version="v" :references="references" :edit-for="['draft', 'reviewed'].includes(v.state) ? id : ''" /></div>
+          <BaseButton variant="ghost" size="sm" icon="eye" @click="open = v">ดูรายละเอียด</BaseButton>
         </li>
       </ol>
     </section>
+    <DetailDialog v-if="open" :title="`${detail.code} · ฉบับที่ ${open.no}`" @close="open = null">
+      <template #tags><StateBadge :value="open.state" /></template>
+      <VersionContent :version="open" :references="references" :edit-for="['draft', 'reviewed'].includes(open.state) ? id : ''" />
+    </DetailDialog>
 
     <section v-if="current" class="card" aria-labelledby="h-ver-end" style="max-width:880px">
       <h2 id="h-ver-end">สิ้นสุดการใช้ข้อกำหนดนี้</h2>

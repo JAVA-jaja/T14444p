@@ -82,11 +82,21 @@ public class PlantDirectory {
     private static final Map<String, String> STATUS_LABEL = Map.of("NATIVE", "พันธุ์พื้นเมือง",
             "NEW_REGISTERED", "พันธุ์ใหม่ที่จดทะเบียน", "CONTROLLED", "พันธุ์ควบคุม");
 
-    /** The variety's plant: its Plant_Id, or the plant with the same name as its plantType (the registry form has no Plant_Id field). */
+    /** Registry plantType values that name a group, not one plant. */
+    private static final Set<String> GROUP_TYPES = Set.of("ผลไม้", "พืชควบคุม");
+
+    /** The variety's plant: its Plant_Id, or the plant with the same name as its plantType (the registry form has no Plant_Id
+     *  field and saving it clears the id). When plantType is only a group, the plant whose name starts the variety's name
+     *  (ทุเรียนหมอนทอง → ทุเรียน). Not done for other types: ข้าวฟ่าง must not become ข้าว. */
     private static String plantIdOf(PlantVarietyRecord x, Map<String, String> plants) {
         if (x.plantId != null && !x.plantId.isBlank()) return x.plantId;
         if (x.plantType == null) return null;
-        return plants.entrySet().stream().filter(e -> x.plantType.trim().equals(e.getValue())).map(Map.Entry::getKey).findFirst().orElse(null);
+        String type = x.plantType.trim();
+        Optional<String> sameName = plants.entrySet().stream().filter(e -> type.equals(e.getValue())).map(Map.Entry::getKey).findFirst();
+        if (sameName.isPresent()) return sameName.get();
+        if (!GROUP_TYPES.contains(type) || x.name == null) return null;
+        return plants.entrySet().stream().filter(e -> x.name.trim().startsWith(e.getValue()))
+                .max(java.util.Comparator.comparingInt(e -> e.getValue().length())).map(Map.Entry::getKey).orElse(null);
     }
 
     public boolean plantExists(String plantId) { return plantId != null && data().plants().containsKey(plantId); }

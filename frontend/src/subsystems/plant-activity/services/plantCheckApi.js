@@ -6,6 +6,7 @@
    systems (plant registry, countries, law repository) still use their demo data.
    Plants/varieties come from plantRegistryApi and countries from countryApi (both in src/shared/services). */
 import { http, USE_MOCK } from '@/shared/services/http'
+import { plantRegistryApi, PLANT_REGISTRY_USE_MOCK } from '@/shared/services/plantRegistryApi'
 import * as mock from '@/subsystems/plant-activity/mocks/mockServer'
 import * as adminMock from '@/subsystems/plant-activity/mocks/adminMockServer'
 
@@ -18,6 +19,8 @@ const pick = (mockFn, realFn) => (...args) => (PLANT_CHECK_USE_MOCK ? mockFn(...
 const q = o => new URLSearchParams(o).toString()
 
 export const plantCheckApi = {
+  /** U1: the plants to choose from: those the registry has a variety of (demo registry: every plant) → [{ plantId, name }] */
+  listPlants: () => (PLANT_CHECK_USE_MOCK || PLANT_REGISTRY_USE_MOCK ? plantRegistryApi.listPlants() : http.get('/plant-check/plants')),
   /** FR4 / U2: do requirements for this plant + activity differ by variety? → { needsVariety } */
   needsVariety: pick(mock.needsVariety, (plantId, activity) => http.get(`/plant-check/variety-dependence?${q({ plantId, activity })}`)),
   /** U3–U4: { plantId, activity, varietyId?, countryCode? } → result (overall, items with versions, documents, warnings) */

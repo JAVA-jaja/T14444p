@@ -2,9 +2,12 @@
    Route names are used by the sidebar (navigation.js); meta.permission is checked by the route guard
    (src/shared/auth/guard.js) against src/shared/auth/permissions.js. */
 
+import { LAW_USE_MOCK } from './services/lawRepositoryApi'
+
 export const LAW_BASE = '/law'
 export const LAW_SUBSYSTEM = 9 // index in src/shared/config/platform.js
-const m = permission => ({ subsystem: LAW_SUBSYSTEM, permission })
+/* realData: the pages use the backend, so the header and sidebar do not call them demo data. */
+const m = permission => ({ subsystem: LAW_SUBSYSTEM, permission, realData: !LAW_USE_MOCK })
 
 /* Every page is a child of LawDataGate, which loads the law data once before the first page shows.
    Child paths are relative to /law; meta (subsystem + permission) is merged from parent and child. */

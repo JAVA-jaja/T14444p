@@ -6,7 +6,9 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-T14DB}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-T14MongoDB}
-      MONGO_INITDB_DATABASE: plant_rights
+      MONGO_INITDB_DATABASE: plant_rights_v2
+    ports:
+      - "27017:27017"
     volumes:
       - mongodb_data:/data/db
     healthcheck:
@@ -23,6 +25,25 @@ services:
     ports:
       - "1025:1025"
       - "8025:8025"
+
+  backend:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME:-T14DB}:${MONGO_ROOT_PASSWORD:-T14MongoDB}@mongodb:27017/plant_rights_v2?authSource=admin
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5174}
+      AUTH_USERNAME: ${AUTH_USERNAME:-admin}
+      AUTH_PASSWORD: ${AUTH_PASSWORD:-adminT14}
+      AUTH_TEST_ACCOUNTS_ENABLED: ${AUTH_TEST_ACCOUNTS_ENABLED:-true}
+      GOOGLE_OAUTH_ENABLED: ${GOOGLE_OAUTH_ENABLED:-false}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
 
 volumes:
   mongodb_data:

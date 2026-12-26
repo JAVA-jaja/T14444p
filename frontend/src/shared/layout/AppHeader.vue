@@ -40,7 +40,7 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
     <span class="divider" aria-hidden="true" />
     <span class="subsys"><AppIcon :name="current.icon" :size="18" /><span>{{ current.name }}</span></span>
     <span class="grow" />
-    <span class="demo-tag" title="ข้อมูลสาธิต"><AppIcon name="alert-circle" :size="14" /><span class="dt-txt">ข้อมูลสาธิต</span></span>
+    <span v-if="!route.meta.realData" class="demo-tag" title="ข้อมูลสาธิต"><AppIcon name="alert-circle" :size="14" /><span class="dt-txt">ข้อมูลสาธิต</span></span>
     <div ref="wrap" class="profile-wrap">
       <button type="button" class="profile" aria-haspopup="true" :aria-expanded="menuOpen" :aria-label="`เมนูผู้ใช้: ${user.name}`" @click="toggleMenu">
         <span class="avatar">{{ user.name.charAt(0) }}</span>
@@ -58,10 +58,6 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
             <AppIcon name="user" :size="18" />ข้อมูลบัญชีของฉัน
           </button>
           <button type="button" class="pm-link" role="menuitem" @click="logout"><AppIcon name="arrow-left" :size="18" />ออกจากระบบ</button>
-        </div>
-        <div class="pm-sec">
-          <span class="lbl">สำหรับทีมพัฒนา</span>
-          <button type="button" class="pm-link" role="menuitem" @click="go({ name: 'design-system' })"><AppIcon name="grid" :size="18" />Design System ของแพลตฟอร์ม</button>
         </div>
       </div>
     </div>

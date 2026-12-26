@@ -35,7 +35,7 @@ src/
     layout/      AppSidebar, AppHeader, BreadcrumbBar, UserProfile, PrototypeTools, useShell
     ui/          BaseButton, AppIcon, FormField, PageHeader, InfoBanner, StateBlock, PaginationBar,
                  ConfirmDialog, ToastHost, StepIndicator, ChoiceCardGroup, DemoDataNotice, PrintLayout
-    views/       LoginView, PlatformHomeView, ForbiddenView (403), DesignSystemView, SubsystemPlaceholderView
+    views/       LoginView, PlatformHomeView, ForbiddenView (403), SubsystemPlaceholderView
     services/    http.js (เรียก API + แนบ token), plantRegistryApi.js, countryApi.js
     mocks/       ทะเบียนพืชจำลอง, รายชื่อประเทศจำลอง
     composables/ useFeedback (toast / confirm dialog), useLayout
@@ -116,7 +116,7 @@ const { can, user } = useSession()
 </template>
 ```
 
-- ตัวอย่างทุก component และ class ดูได้ที่หน้า **Design System** (`/design-system`)
+- component กลางอยู่ใน `src/shared/ui` และ class กลางอยู่ใน `src/assets/styles/main.css`
 - ปุ่ม/ข้อมูลที่ขึ้นกับสิทธิ์ ใช้ `can('<permission>')` — ห้ามเช็กชื่อ Role ตรง ๆ
 - ข้อมูลจำลอง: แสดง `<DemoDataNotice />` ในทุกหน้าที่ใช้ mock
 - เรียก API ผ่าน service ของระบบเองที่ใช้ `http` จาก `@/shared/services/http` (แนบ token ให้อัตโนมัติ)
@@ -171,7 +171,7 @@ const { can, user } = useSession()
 | `index.html` | ฟอนต์ Sarabun โหลดที่นี่ครั้งเดียว |
 
 **ที่เพิ่มใหม่ (`src/shared/`)**
-- Sidebar, Header, Breadcrumb, หน้า 403, หน้าแรกแพลตฟอร์ม (การ์ด 10 ระบบ), หน้าดีไซน์ `/design-system`
+- Sidebar, Header, Breadcrumb, หน้า 403, หน้าแรกแพลตฟอร์ม (การ์ด 10 ระบบ)
 - Route guard: ยังไม่ login → `/login` · ไม่มีสิทธิ์ → `/403`
 - Role กลาง: Admin, Verifier, Farmer, Public · แต่ละระบบย่อยประกาศสิทธิ์ของตัวเอง (ดู "เพิ่มระบบย่อยของทีม")
 - `http.js` ส่ง `Authorization: Bearer <token>` ให้ทุก API · ได้ 401 → ออกจากระบบ
@@ -189,7 +189,7 @@ const { can, user } = useSession()
 | ตัวอักษร | `#272C29` / `#545C57` / `#6B736E` | หลัก / รอง / จาง |
 | สถานะ | `#2E6B45` / `#8A5A00` / `#B42318` | สำเร็จ / เตือน / ผิดพลาด |
 
-ใช้ผ่านตัวแปร CSS เช่น `var(--olive)` (กำหนดใน `src/assets/styles/main.css`) — ดูตัวอย่างทั้งหมดที่หน้า `/design-system`
+ใช้ผ่านตัวแปร CSS เช่น `var(--olive)` (กำหนดใน `src/assets/styles/main.css`)
 
 **สิ่งที่ backend ต้องเพิ่มภายหลัง** — ผล login ยังไม่มี `role` ทุกคนที่ login จริงจึงเป็น `Public`
 ถ้าต้องการให้เข้าหน้าของ Admin / Verifier / Farmer ได้ ให้ส่ง `role` (และ `name` ถ้ามี) มาด้วย เช่น `{ token, tokenType, message, role: "Farmer", name: "…" }`

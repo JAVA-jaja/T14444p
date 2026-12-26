@@ -13,6 +13,7 @@ import VersionTimeline from '@/subsystems/law-repository/components/VersionTimel
 import { useLawQuery } from '@/subsystems/law-repository/composables/useLawQuery'
 import { toast, confirmDialog, saveFailed } from '@/shared/composables/useFeedback'
 import { currentVersion, actions } from '@/subsystems/law-repository/store/repository'
+import { useLawReader } from '@/subsystems/law-repository/composables/useLawReader'
 import { fmtD, fmtNum } from '@/shared/utils/format'
 
 const { lawId, law, setQuery, router } = useLawQuery()
@@ -67,7 +68,8 @@ async function submit () {
     try { const r = await actions.createVersion(l.id, data); toast('ok', `สร้างฉบับที่ ${r?.no ?? c.no + 1} แล้ว`, 'เวอร์ชันใหม่อยู่ในรายการที่ต้องตรวจสอบ และยังไม่มีสรุปที่ตรวจสอบแล้ว'); close() } catch (e) { saveFailed(e) }
   }
 }
-const readVersion = no => router.push({ name: 'law', params: { id: law.value.id }, query: { tab: 'content', ver: no } })
+const { readLaw } = useLawReader()
+const readVersion = no => router.push(readLaw(law.value.id, no))
 </script>
 
 <template>

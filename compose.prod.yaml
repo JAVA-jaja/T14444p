@@ -24,6 +24,7 @@ services:
       AUTH_PASSWORD: ${AUTH_PASSWORD}
       AUTH_TEST_ACCOUNTS_ENABLED: ${AUTH_TEST_ACCOUNTS_ENABLED}
       UPLOAD_DIR: /data/uploads
+      APP_UPLOAD_DIR: /data/uploads
     volumes:
       - uploads:/data/uploads
     depends_on:

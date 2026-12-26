@@ -26,8 +26,9 @@
 {
 	"_id": "485f4b63-8aed-415f-9794-bfa839073832",
 	"documentName": "ใบอนุญาตส่งออกเมล็ดพันธุ์ควบคุม",
-	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord",
-	"formUrl": "https://www.doa.go.th/ard/?page_id=255"
+	"issuingAgency": "กรมวิชาการเกษตร",
+	"formUrl": "https://www.doa.go.th/ard/?page_id=255",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
 },
 {
 	"_id": "5040344b-35e2-4a6c-86d1-8e9dc2a68d06",
@@ -104,8 +105,9 @@
 {
 	"_id": "e01f4a44-f584-48f2-8ee6-be65a9c8e341",
 	"documentName": "ใบอนุญาตขายเมล็ดพันธุ์ควบคุม",
-	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord",
-	"formUrl": "https://www.doa.go.th/ard/?page_id=255"
+	"issuingAgency": "กรมวิชาการเกษตร",
+	"formUrl": "https://www.doa.go.th/ard/?page_id=255",
+	"_class": "th.ac.ipm.auth.plantcheck.db.RequiredDocumentRecord"
 },
 {
 	"_id": "e107df3b-553a-4b2b-beb0-f4b105c1a8de",

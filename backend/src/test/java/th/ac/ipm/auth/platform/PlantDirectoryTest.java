@@ -38,6 +38,16 @@ class PlantDirectoryTest {
         assertTrue(directory.variety("c").isEmpty()); // its plant is not in table Plant
     }
 
+    @Test void usesTheVarietyNameOnlyWhenTheTypeIsAGroup() {
+        PlantVarietyRecord hemp = variety("h", "PV-005", "พืชควบคุม", null, "CONTROLLED"), durian = variety("d", "PV-004", "ผลไม้", null, "CONTROLLED"),
+                sorghum = variety("s", "PV-006", "ข้าวฟ่าง", null, "NATIVE");
+        hemp.name = "กัญชงพันธุ์อาร์พีเอฟ 3"; durian.name = "ทุเรียนหมอนทองคัดพิเศษ"; sorghum.name = "ข้าวฟ่างแดง";
+        when(mongo.findAll(PlantVarietyRecord.class)).thenReturn(List.of(hemp, durian, sorghum));
+        assertTrue(directory.varietyOfPlant("PLT-000810", "h"));
+        assertTrue(directory.varietyOfPlant("PLT-000502", "d"));
+        assertTrue(directory.variety("s").isEmpty()); // another plant, not ข้าว
+    }
+
     @Test void saysUnknownInsteadOfNo() {
         PlantDirectory.Variety registered = directory.variety("b").orElseThrow(), nativeOne = directory.variety("a").orElseThrow();
         assertEquals(Boolean.TRUE, registered.isProtected());

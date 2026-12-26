@@ -7,6 +7,6 @@ defineProps({ ids: { type: Array, required: true } })
 <template>
   <div class="tags">
     <template v-if="ids.length"><span v-for="t in ids" :key="t" class="tag">{{ topicName(t) }}</span></template>
-    <span v-else class="muted cap">ไม่มี</span>
+    <span v-else class="nil">ไม่มี</span>
   </div>
 </template>

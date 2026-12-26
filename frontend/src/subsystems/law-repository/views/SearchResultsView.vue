@@ -12,9 +12,11 @@ import TopicTags from '@/subsystems/law-repository/components/TopicTags.vue'
 import PlantTags from '@/subsystems/law-repository/components/PlantTags.vue'
 import { search, conditionList, removeCondition, resetCriteria, runSearch, NEED_CONDITION_MSG } from '@/subsystems/law-repository/composables/useSearch'
 import { lawById, currentVersion, verificationStatus } from '@/subsystems/law-repository/store/repository'
+import { useLawReader } from '@/subsystems/law-repository/composables/useLawReader'
 import { fmtD } from '@/shared/utils/format'
 
 const PER_PAGE = 5
+const { readLaw } = useLawReader()
 const conds = computed(() => conditionList(search.criteria))
 const laws = computed(() => (search.resultIds || []).map(lawById).filter(Boolean))
 const pageItems = computed(() => laws.value.slice((search.page - 1) * PER_PAGE, search.page * PER_PAGE))
@@ -61,15 +63,15 @@ const setPage = p => { search.page = p; window.scrollTo(0, 0) }
         <div class="row top">
           <div class="stack s8" style="flex:1 1 300px">
             <h3>{{ l.name }}</h3>
-            <div class="row" style="gap:8px"><AppIcon name="file-text" :size="16" /><span class="cap t2">{{ l.type }}</span><LawStatusBadge :status="l.status" /><VersionBadge :law="l" :no="info(l).c.no" /></div>
+            <div class="row" style="gap:8px"><span class="tag">{{ l.type }}</span><LawStatusBadge :status="l.status" /><VersionBadge :law="l" :no="info(l).c.no" /></div>
           </div>
-          <BaseButton variant="outline" icon="chevron-right" :to="{ name: 'law', params: { id: l.id } }">ดูรายละเอียด</BaseButton>
+          <BaseButton variant="outline" icon="chevron-right" :to="readLaw(l.id)">ดูรายละเอียด</BaseButton>
         </div>
         <div class="rmeta">
-          <div class="stack s8"><span class="cap muted">หัวข้อที่เกี่ยวข้อง</span><TopicTags :ids="l.topicIds" /></div>
-          <div class="stack s8"><span class="cap muted">พืชที่เกี่ยวข้อง (อ้างอิง plantId)</span><PlantTags :plants="l.plants" /></div>
+          <div class="stack s8"><span class="ftag">หัวข้อที่เกี่ยวข้อง</span><TopicTags :ids="l.topicIds" /></div>
+          <div class="stack s8"><span class="ftag">พืชที่เกี่ยวข้อง (อ้างอิง plantId)</span><PlantTags :plants="l.plants" /></div>
           <div class="stack s8">
-            <span class="cap muted">ตรวจสอบความถูกต้องล่าสุด</span>
+            <span class="ftag">ตรวจสอบความถูกต้องล่าสุด</span>
             <div><VerificationBadge :status="info(l).s.status" /></div>
             <span class="cap t2">{{ info(l).s.last ? `${fmtD(info(l).s.last.verifiedAt)} · ฉบับที่ ${info(l).c.no}` : 'ยังไม่มีผลการตรวจสอบฉบับปัจจุบัน' }}</span>
           </div>

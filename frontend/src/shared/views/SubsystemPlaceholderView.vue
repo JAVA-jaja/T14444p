@@ -19,7 +19,6 @@ const s = computed(() => SUBSYSTEMS[index.value] || SUBSYSTEMS[0])
     <p>ทีมของระบบนี้จะแสดงหน้าและเมนูภายในของตนเองที่นี่ โดยใช้ header, sidebar และคอมโพเนนต์ชุดเดียวกันของแพลตฟอร์ม ทีมอื่นไม่ได้สร้างหน้าหรือขั้นตอนการทำงานแทนระบบนี้</p>
     <div class="actions">
       <BaseButton to="/" icon="home">กลับหน้าแรก</BaseButton>
-      <BaseButton :to="{ name: 'design-system' }" variant="outline" icon="grid">ดู Design System ที่ใช้ร่วมกัน</BaseButton>
     </div>
   </div>
 </template>

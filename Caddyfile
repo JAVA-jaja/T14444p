@@ -2,6 +2,9 @@
   handle /api/* {
     reverse_proxy backend:8080
   }
+  handle /uploads/plants/* {
+    reverse_proxy backend:8080
+  }
   handle /oauth2/* {
     reverse_proxy backend:8080
   }

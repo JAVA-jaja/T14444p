@@ -1,14 +1,14 @@
 /* Loads one requirement (all versions) for an Admin page.
-   id comes from the route (params.id) or from ?id= (pages with a requirement picker). */
+   id comes from the route (params.id), from ?id= (pages with a requirement picker), or from a ref given as `of` (pop-up). */
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { plantAdminApi } from '@/subsystems/plant-activity/services/plantCheckApi'
 
-export function useAdminRequirement ({ fromParams = false } = {}) {
+export function useAdminRequirement ({ fromParams = false, of = null } = {}) {
   const route = useRoute()
   const router = useRouter()
   const id = computed({
-    get: () => String((fromParams ? route.params.id : route.query.id) || ''),
+    get: () => String((of ? of.value : fromParams ? route.params.id : route.query.id) || ''),
     set: v => { const query = { ...route.query }; if (v) query.id = v; else delete query.id; router.replace({ query }) }
   })
   const detail = ref(null)

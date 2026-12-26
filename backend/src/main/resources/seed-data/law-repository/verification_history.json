@@ -21,6 +21,71 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
 },
 {
+	"_id": "0439e309-b7c2-44e6-bcad-8fc3bb31f47b",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย · ยังไม่ได้ยืนยันว่าข้อใดยังใช้บังคับหลังการแก้ไขมาตรา 15 เมื่อ พ.ศ. 2551",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "427243dc-a018-4820-9f89-29f56444e55a",
+	"versionId": "279b7807-1769-44d9-a40b-81ffee20e2fd",
+	"summaryId": "4ee526d4-ea9c-4c84-9183-eb0db04cfed0",
+	"verificationNo": 59,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "0f449641-00d4-4cd3-b3f8-a124b140df3f",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "d6f927c9-d51a-4279-8ad5-a4725b892eb4",
+	"versionId": "4999bd35-a987-4866-bf4c-ba28a81023fa",
+	"summaryId": "c95b3fee-173d-4fc6-a79e-b91fbd78f76d",
+	"verificationNo": 62,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "10d439e8-0f15-4239-a40e-554a0ab06af0",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "f0284762-2152-4b91-ab4d-9943bd8ce267",
+	"versionId": "a1269685-4ec2-4581-b713-5ce02734ed3f",
+	"summaryId": "50ca241d-4104-453f-8209-ce1eeb72a658",
+	"verificationNo": 63,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "253e041e-15b7-47d4-bce3-7aea1ed3644f",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-18T05:51:50+07:00",
+	"lawId": "4b232e49-b868-4457-bcf7-8abb054a6707",
+	"versionId": "4dbb61d4-bdff-444c-9976-6cc85c97b31c",
+	"summaryId": "c92b9bd0-ea7d-48b2-a51f-9ff13a0fbc34",
+	"verificationNo": 46,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "26f7d771-f90a-4c34-b274-549a11350fa8",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "5ef6a1ae-594a-44c6-a297-468515444c7e",
+	"versionId": "976325c7-fc57-472f-94c5-efa786afa3f6",
+	"summaryId": "ead32d1d-8b26-4c68-a91d-bc28a043d451",
+	"verificationNo": 57,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
 	"_id": "33d7265d-352d-4ef7-abec-3888f236fa0b",
 	"targetType": "LawVersion",
 	"verificationResult": "Approved",
@@ -55,6 +120,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
 },
 {
+	"_id": "4db57bed-ebf7-468a-8e02-e25709252107",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-18T05:50:53+07:00",
+	"lawId": "d0638d69-6270-4c87-9005-2ca666fc12f6",
+	"versionId": "5f1a39f0-4188-4c2c-ba48-676e34643854",
+	"summaryId": "e5e44875-4b7a-45a0-9d1b-e8d60d99b4fc",
+	"verificationNo": 42,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
 	"_id": "676bb445-cde1-4273-b581-9517024a6414",
 	"targetType": "Law",
 	"verificationResult": "Approved",
@@ -77,6 +155,32 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
 },
 {
+	"_id": "78d43554-6f62-41d5-841b-8e888fa2df5a",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "6e777c13-1cd4-467f-94b7-309088a58995",
+	"versionId": "38ffcd5f-e8bf-41d4-b8be-43e045fff95e",
+	"summaryId": "6bb19249-061f-46b2-b9fd-a2be46641e6b",
+	"verificationNo": 60,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "7df7a240-cd2e-4101-a301-1f37b58f6f36",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-18T05:52:03+07:00",
+	"lawId": "99785a85-7264-477c-8eae-4b6728fe3278",
+	"versionId": "f0864877-ed8c-4f05-9d73-8806ce5fb175",
+	"summaryId": "dc01b9ac-fccc-4ae8-aefd-b420ab4e83ac",
+	"verificationNo": 47,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
 	"_id": "83f17a3b-8913-49f5-a48f-e5cfca97188e",
 	"targetType": "LawSummary",
 	"verificationResult": "Approved",
@@ -87,6 +191,45 @@
 	"versionId": "3df4f66e-3d03-49d2-9221-04ba91d375aa",
 	"summaryId": "42ed588d-2ace-4fc0-a67e-65a8d597b51d",
 	"verificationNo": 25,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "98b86420-8e5d-487f-838b-54488363e574",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-18T05:51:14+07:00",
+	"lawId": "90d6d8be-5596-433f-ba01-37f159359503",
+	"versionId": "5e4056ad-fb3a-43e0-80f1-dcfa3c1e710b",
+	"summaryId": "396edd55-5eba-4299-88c2-4786dd55ad31",
+	"verificationNo": 43,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "9b99494a-c269-4750-ac25-8507bd2b67c8",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "ce94ee25-a150-4033-8d77-f4e861ea9a83",
+	"versionId": "cafdce94-a69e-4ed6-966c-07c9c0f59834",
+	"summaryId": "9a2f35ab-af02-40b0-afd2-749d155b4fb9",
+	"verificationNo": 58,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "9d4c8fae-dbb0-4849-a8a0-38b2ddb2ab40",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "b3a22a45-add5-4f8e-ab6a-ccfcb231358d",
+	"versionId": "6adc8ab2-bd04-460c-a72a-c7be089382ff",
+	"summaryId": "ebed2386-136b-4ce5-a216-695d44a10c6f",
+	"verificationNo": 61,
 	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
 },
 {
@@ -114,6 +257,19 @@
 	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
 },
 {
+	"_id": "b2d577d7-3092-4e0f-97d8-17187a39960c",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-18T05:50:03+07:00",
+	"lawId": "65753224-2e04-4ed8-bc33-cb1b6db7c28c",
+	"versionId": "17e6ab79-e746-4b50-b902-aa4ec49b3e28",
+	"summaryId": "8ba3634c-9bc3-4cdf-8903-85a5e21dfc5c",
+	"verificationNo": 40,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
 	"_id": "b4dda686-fc4c-4518-a2c2-8cd9e056e28a",
 	"targetType": "LawSummary",
 	"verificationResult": "Approved",
@@ -124,6 +280,32 @@
 	"versionId": "935b40fe-ef06-4bb4-a6b7-685b15c2548d",
 	"summaryId": "acdf3573-5ef5-4419-9b75-dd28d8cc5aaa",
 	"verificationNo": 34,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "ba9da771-5d07-4097-91d9-d22158212a69",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-18T06:03:27+07:00",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"versionId": "e69afc8d-1db4-4fd4-9974-20a5fd27a095",
+	"summaryId": "8ce7e0e3-d122-440f-bae6-3ea012a87862",
+	"verificationNo": 55,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "d65292cf-bde8-4468-8803-cb2ed2dc9599",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เทียบสรุปกับตัวบทในคลังแล้วตรงกัน ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T15:30:57+07:00",
+	"lawId": "33d1c959-3de3-4385-9e46-6aba21f68d3e",
+	"versionId": "dfa3170c-f2e0-4bf1-a995-4a5958f6f9ed",
+	"summaryId": "31234ab5-2809-4434-8f77-6e13560a7526",
+	"verificationNo": 56,
 	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
 },
 {
@@ -147,6 +329,19 @@
 	"lawId": "92656ea6-f125-4138-8e31-df3f8a164e02",
 	"versionId": "3df4f66e-3d03-49d2-9221-04ba91d375aa",
 	"verificationNo": 28,
+	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
+},
+{
+	"_id": "f34f08ec-8b45-4684-ae38-6795c550173d",
+	"targetType": "LawSummary",
+	"verificationResult": "Approved",
+	"verificationNote": "เพิ่มเงื่อนไขไม่เกินสามเท่าตามมาตรา 33 (4) และเทียบกับตัวบทในคลังแล้ว ไม่ใช่การตรวจโดยผู้เชี่ยวชาญด้านกฎหมาย",
+	"verifiedBy": "วิภา ตรวจดี",
+	"verifiedAt": "2026-12-24T22:37:14+07:00",
+	"lawId": "117874b1-8285-472c-8b68-da138bc720ce",
+	"versionId": "e69afc8d-1db4-4fd4-9974-20a5fd27a095",
+	"summaryId": "5e80cd1a-03fa-4f8f-bdda-6105400f7e75",
+	"verificationNo": 64,
 	"_class": "th.ac.ipm.auth.lawrepo.db.VerificationHistory"
 }]
 

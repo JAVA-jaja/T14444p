@@ -13,7 +13,7 @@ import DemoDataNotice from '@/subsystems/plant-activity/components/PlantDataNoti
 import PrintLayout from '@/shared/ui/PrintLayout.vue'
 import CheckResultPanel from '@/subsystems/plant-activity/components/CheckResultPanel.vue'
 import CountryPicker from '@/subsystems/plant-activity/components/CountryPicker.vue'
-import { PLANT_CHECK_USE_MOCK } from '@/subsystems/plant-activity/services/plantCheckApi'
+import { plantCheckApi, PLANT_CHECK_USE_MOCK } from '@/subsystems/plant-activity/services/plantCheckApi'
 import { plantRegistryApi } from '@/shared/services/plantRegistryApi'
 import { countryApi } from '@/shared/services/countryApi'
 import { toast, saveFailed } from '@/shared/composables/useFeedback'
@@ -28,7 +28,7 @@ const saving = ref(false)
 
 async function loadPlants () {
   plantsError.value = false; plants.value = null
-  try { plants.value = await plantRegistryApi.listPlants() } catch { plantsError.value = true }
+  try { plants.value = await plantCheckApi.listPlants() } catch { plantsError.value = true }
 }
 onMounted(async () => {
   if (flow.step === 'result' && !flow.result && !flow.busy) resetFlow() // stale state from an earlier visit
@@ -92,6 +92,7 @@ const print = () => window.print()
       <BaseButton icon="refresh" @click="loadPlants">ลองใหม่อีกครั้ง</BaseButton>
     </StateBlock>
     <StateBlock v-else-if="!plants" kind="loading" title="กำลังโหลดรายการชนิดพืช…" />
+    <StateBlock v-else-if="!plants.length" kind="empty" title="ยังไม่มีพืชให้เลือก" message="ระบบทะเบียนพันธุ์พืชยังไม่มีพันธุ์พืชที่ใช้ตรวจสอบได้" />
     <form v-else class="card" novalidate @submit.prevent="next">
       <fieldset :class="['fsec', { 'has-err': err.plantId }]">
         <legend>1. เลือกชนิดพืชที่ต้องการตรวจสอบ<span class="req">*</span></legend>
