@@ -53,3 +53,25 @@ npm run test:e2e:red
 
 หากใช้ Chrome ที่ติดตั้งในเครื่องแทน Chromium ของ Playwright ให้ตั้ง
 `E2E_BROWSER_CHANNEL=chrome` ก่อนรัน
+
+## รันครบทุกระบบย่อยในคำสั่งเดียว
+
+```sh
+npm run test:e2e:all
+```
+
+เปิด Docker Desktop ให้ container `plant-rights-mongodb` ทำงานก่อน ใช้ `playwright.all.config.js`
+
+- `mock`: ระบบ 1-4, 7, 8 ใช้ข้อมูลสาธิต (พอร์ต 4175)
+- `real`: ระบบ 5, 6, 9, 10 ใช้หน้าเว็บ (5174) backend (8091) และฐานข้อมูลทดสอบ `plant_rights_e2e` ที่ล้างใหม่ทุกครั้ง
+
+ครั้งแรก หรือเมื่อโค้ด backend เปลี่ยน ให้สร้าง image ก่อน (ใช้ image อื่นได้โดยตั้ง `E2E_BACKEND_IMAGE`)
+
+```sh
+docker build -t t14-backend:e2e-all -f e2e/plant-law/server/backend.Dockerfile ../backend
+```
+
+เมื่อจบ Terminal แสดงเฉพาะตารางผลของทุกระบบ
+ดูเหตุผลของข้อที่ไม่ผ่านและตารางครบทุกข้อของรอบล่าสุดโดยไม่ต้องรันใหม่: `npm run test:e2e:detail` หรือเฉพาะระบบ `npm run test:e2e:detail -- 8`
+
+รันบางระบบ: `npm run test:e2e:all -- inspection` และดูวิดีโอด้วย `npx playwright show-report`

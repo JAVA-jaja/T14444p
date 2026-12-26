@@ -10,6 +10,8 @@
     "test:unit": "node --test tests/unit/citations.test.mjs tests/unit/official-source.test.mjs",
     "test:e2e": "playwright test",
     "test:e2e:red": "playwright test --config=playwright.red.config.js",
+    "test:e2e:all": "playwright test --config=playwright.all.config.js",
+    "test:e2e:detail": "node e2e/reporters/detail.js",
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {

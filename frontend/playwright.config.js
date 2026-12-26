@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: '**/plant-law/**', // ระบบ 9 และ 10 ใช้ backend จริง รันด้วย npm run test:e2e:all
   grepInvert: /RED /,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
