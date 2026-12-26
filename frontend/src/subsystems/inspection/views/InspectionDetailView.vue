@@ -137,6 +137,14 @@ async function handleStartReview () {
   }
 }
 
+function openFile (doc) {
+  if (!doc.FileUrl || doc.FileUrl.startsWith('#')) {
+    toast('info', 'ไฟล์ตัวอย่าง (โหมดสาธิต)', `ไฟล์ "${doc.FileName}" เป็นข้อมูลสาธิตในเบราว์เซอร์`)
+    return
+  }
+  window.open(inspectionApi.resolveFileUrl(doc.FileUrl), '_blank', 'noopener,noreferrer')
+}
+
 async function handleSaveDocument (doc) {
   if (!app.value) return
   const edit = docEdits[doc.Document_Id]
@@ -344,12 +352,22 @@ async function handleDecision (action) {
             >
               เปิดดูไฟล์
             </a>
+            <BaseButton
+              v-else-if="doc.FileUrl"
+              size="sm"
+              variant="outline"
+              icon="external-link"
+              @click="openFile(doc)"
+            >
+              เปิดดูไฟล์
+            </BaseButton>
           </div>
 
           <div v-if="can('inspection.review') && canInspect && docEdits[doc.Document_Id]" class="toolbar" style="align-items:flex-end">
             <FormField :id="`doc-status-${doc.Document_Id}`" label="ผลการตรวจเอกสาร" style="flex:1 1 180px">
               <select :id="`doc-status-${doc.Document_Id}`" v-model="docEdits[doc.Document_Id].VerifyStatus" class="select">
                 <option value="PENDING">รอตรวจสอบ</option>
+                <option value="VERIFIED">ตรวจสอบแล้ว (VERIFIED)</option>
                 <option value="PASSED">ผ่านการตรวจสอบ</option>
                 <option value="REJECTED">ไม่ผ่าน / ต้องแก้ไข</option>
               </select>
@@ -491,8 +509,8 @@ async function handleDecision (action) {
         <div v-for="log in sortedLogs" :key="log.Log_Id" class="card tight" style="background:var(--bg-soft)">
           <div class="actions" style="justify-content:space-between;flex-wrap:wrap">
             <div class="actions" style="gap:8px">
-              <ApplicationStatusBadge v-if="log.FromStatus" :status="log.FromStatus" />
-              <span v-if="log.FromStatus" class="muted">→</span>
+              <ApplicationStatusBadge v-if="log.FromStatus && log.FromStatus !== '-'" :status="log.FromStatus" />
+              <span v-if="log.FromStatus && log.FromStatus !== '-'" class="muted">→</span>
               <ApplicationStatusBadge :status="log.ToStatus" />
             </div>
             <span class="small muted num">{{ fmtDT(log.Timestamp) }}</span>

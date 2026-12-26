@@ -4,22 +4,82 @@ import { ApiError, USE_MOCK, http } from '@/shared/services/http'
 import { sessionState } from '@/shared/auth/session'
 import { INITIAL_APPLICATIONS } from '../mocks/applications'
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ||
-  `${String(import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '')}/api`
+const API_ORIGIN = String(import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '')
+const API_BASE = import.meta.env.VITE_API_BASE_URL || `${API_ORIGIN}/api`
 
+export function resolveApplicationFileUrl (fileUrl) {
+  if (!fileUrl || fileUrl.startsWith('#') || fileUrl.startsWith('http') || fileUrl.startsWith('blob:')) return fileUrl
+  if (import.meta.env.VITE_API_BASE_URL) return fileUrl
+  return fileUrl.startsWith('/') ? `${API_ORIGIN}${fileUrl}` : fileUrl
+}
+
+const APP_STORAGE_KEY = 'plant-rights-mock-applications-v1'
 const clone = v => JSON.parse(JSON.stringify(v))
-let mockRows = clone(INITIAL_APPLICATIONS)
-let nextId = 1005
-let nextDetailId = 2005
-let nextDocId = 3010
-let nextLogId = 4020
+
+function readMockRows () {
+  try {
+    const raw = localStorage.getItem(APP_STORAGE_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed)) return parsed
+    }
+  } catch { /* ignore storage errors */ }
+  return clone(INITIAL_APPLICATIONS)
+}
+
+function writeMockRows (rows) {
+  try { localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(rows)) } catch { /* ignore storage errors */ }
+}
+
+function nextMaxId (rows, selector, fallback) {
+  const vals = rows.flatMap(selector).map(n => Number(n) || 0)
+  return Math.max(fallback, ...vals) + 1
+}
 
 const delay = (ms = 120) => new Promise(r => setTimeout(r, ms))
 
-function findMock (id) {
-  const row = mockRows.find(a => a.Application_Id === Number(id))
+function findMock (rows, id) {
+  const row = rows.find(a => a.Application_Id === Number(id))
   if (!row) throw new ApiError('ไม่พบคำขอที่ระบุ', 404, null)
   return row
+}
+
+export function resetMockApplications () {
+  try { localStorage.removeItem(APP_STORAGE_KEY) } catch { /* ignore */ }
+}
+
+export function applyMockDocumentVerification (applicationId, documentId, payload) {
+  const rows = readMockRows()
+  const row = findMock(rows, applicationId)
+  const doc = (row.Documents || []).find(d => d.Document_Id === Number(documentId))
+  if (!doc) throw new ApiError('ไม่พบเอกสารที่ระบุ', 404, null)
+  doc.VerifyStatus = payload.VerifyStatus
+  doc.OfficerRemark = payload.OfficerRemark || ''
+  doc.RejectionType_Id = payload.VerifyStatus === 'REJECTED' ? (payload.RejectionType_Id || null) : null
+  row.UpdatedAt = new Date().toISOString()
+  writeMockRows(rows)
+  return clone(doc)
+}
+
+export function applyMockStatusTransition (applicationId, nextStatus, remark, { changedByUserId = 2001, setApprovedAt = false } = {}) {
+  const rows = readMockRows()
+  const row = findMock(rows, applicationId)
+  const now = new Date().toISOString()
+  const prevStatus = row.CurrentStatus
+  row.CurrentStatus = nextStatus
+  row.UpdatedAt = now
+  if (setApprovedAt) row.ApprovedAt = now
+  if (!Array.isArray(row.StatusLogs)) row.StatusLogs = []
+  row.StatusLogs.push({
+    Log_Id: nextMaxId(rows, a => (a.StatusLogs || []).map(l => l.Log_Id), 4019),
+    FromStatus: prevStatus,
+    ToStatus: nextStatus,
+    ChangedByUser_Id: Number(changedByUserId),
+    Remark: remark || '',
+    Timestamp: now
+  })
+  writeMockRows(rows)
+  return clone(row)
 }
 
 export async function listApplications ({ q = '', type = '', status = '' } = {}) {
@@ -33,6 +93,7 @@ export async function listApplications ({ q = '', type = '', status = '' } = {})
   }
 
   await delay()
+  const mockRows = readMockRows()
   const keyword = q.trim().toLowerCase()
   return clone(
     mockRows
@@ -57,15 +118,19 @@ export async function listApplications ({ q = '', type = '', status = '' } = {})
 export async function getApplication (id) {
   if (!USE_MOCK) return http.get(`/applications/${id}`)
   await delay()
-  return clone(findMock(id))
+  return clone(findMock(readMockRows(), id))
 }
 
 export async function createApplication (payload) {
   if (!USE_MOCK) return http.post('/applications', payload)
 
   await delay(180)
+  const mockRows = readMockRows()
   const now = new Date().toISOString()
-  const id = nextId++
+  const id = nextMaxId(mockRows, a => [a.Application_Id], 1004)
+  let nextDocId = nextMaxId(mockRows, a => (a.Documents || []).map(d => d.Document_Id), 3009)
+  let nextLogId = nextMaxId(mockRows, a => (a.StatusLogs || []).map(l => l.Log_Id), 4019)
+  const nextDetailId = nextMaxId(mockRows, a => [a.PlantVarietyDetail?.Detail_Id], 2004)
   const seq = String(id - 1000).padStart(4, '0')
   const submitNow = Boolean(payload.submitNow)
   const initialStatus = submitNow ? 'SUBMITTED' : 'DRAFT'
@@ -90,7 +155,7 @@ export async function createApplication (payload) {
     ApprovedAt: null,
     UpdatedAt: now,
     PlantVarietyDetail: {
-      Detail_Id: nextDetailId++,
+      Detail_Id: nextDetailId,
       ...payload.PlantVarietyDetail
     },
     Documents: (payload.Documents || []).map(d => ({
@@ -124,6 +189,7 @@ export async function createApplication (payload) {
     ]
   }
   mockRows.unshift(created)
+  writeMockRows(mockRows)
   return clone(created)
 }
 
@@ -131,11 +197,14 @@ export async function updateApplication (id, payload) {
   if (!USE_MOCK) return http.put(`/applications/${id}`, payload)
 
   await delay(180)
-  const row = findMock(id)
+  const mockRows = readMockRows()
+  const row = findMock(mockRows, id)
   if (!['DRAFT', 'NEED_REVISION'].includes(row.CurrentStatus)) {
     throw new ApiError('สามารถแก้ไขได้เฉพาะคำขอสถานะแบบร่าง หรือส่งกลับแก้ไขเท่านั้น', 400, null)
   }
 
+  let nextDocId = nextMaxId(mockRows, a => (a.Documents || []).map(d => d.Document_Id), 3009)
+  const nextLogId = nextMaxId(mockRows, a => (a.StatusLogs || []).map(l => l.Log_Id), 4019)
   const now = new Date().toISOString()
   const prevStatus = row.CurrentStatus
   const submitNow = Boolean(payload.submitNow)
@@ -160,7 +229,7 @@ export async function updateApplication (id, payload) {
   if (submitNow && !row.SubmittedAt) row.SubmittedAt = now
 
   row.StatusLogs.push({
-    Log_Id: nextLogId++,
+    Log_Id: nextLogId,
     FromStatus: prevStatus,
     ToStatus: nextStatus,
     ChangedByUser_Id: 101,
@@ -170,6 +239,7 @@ export async function updateApplication (id, payload) {
     Timestamp: now
   })
 
+  writeMockRows(mockRows)
   return clone(row)
 }
 
@@ -177,11 +247,13 @@ export async function cancelApplication (id, reason) {
   if (!USE_MOCK) return http.post(`/applications/${id}/cancel`, { reason })
 
   await delay(160)
-  const row = findMock(id)
+  const mockRows = readMockRows()
+  const row = findMock(mockRows, id)
   if (['APPROVED', 'REJECTED', 'CANCELLED'].includes(row.CurrentStatus)) {
     throw new ApiError('ไม่สามารถยกเลิกคำขอที่ดำเนินการเสร็จสิ้นแล้วได้', 400, null)
   }
 
+  const nextLogId = nextMaxId(mockRows, a => (a.StatusLogs || []).map(l => l.Log_Id), 4019)
   const now = new Date().toISOString()
   const prevStatus = row.CurrentStatus
   row.CurrentStatus = 'CANCELLED'
@@ -189,13 +261,14 @@ export async function cancelApplication (id, reason) {
   row.CancelledAt = now
   row.UpdatedAt = now
   row.StatusLogs.push({
-    Log_Id: nextLogId++,
+    Log_Id: nextLogId,
     FromStatus: prevStatus,
     ToStatus: 'CANCELLED',
     ChangedByUser_Id: 101,
     Remark: `ยกเลิกคำขอ: ${reason}`,
     Timestamp: now
   })
+  writeMockRows(mockRows)
   return clone(row)
 }
 

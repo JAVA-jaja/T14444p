@@ -70,6 +70,8 @@ const form = reactive({
 
 const selectedDocType = ref(REQUIRED_DOCUMENT_TYPES[0].type)
 const fileInputEl = ref(null)
+const replaceFileInputEl = ref(null)
+const replaceDocIndex = ref(null)
 const errors = reactive({})
 
 const isRevisionMode = computed(() => existingApp.value?.CurrentStatus === 'NEED_REVISION')
@@ -136,6 +138,11 @@ function validateStep (stepKey, strictSubmit = false) {
     if (!form.PlantVarietyDetail.MorphologyTrait.trim()) errors.MorphologyTrait = 'กรุณาระบุลักษณะประจำพันธุ์'
     if (!form.PlantVarietyDetail.PlantingLocation.trim()) errors.PlantingLocation = 'กรุณาระบุสถานที่ปลูก/แปลงทดลอง'
   } else if (stepKey === 'documents' && strictSubmit) {
+    const hasRejected = form.Documents.some(d => d.VerifyStatus === 'REJECTED')
+    if (hasRejected) {
+      errors.Documents = 'ยังมีเอกสารที่ไม่ผ่านการตรวจสอบ กรุณาอัปโหลดไฟล์ใหม่ทับไฟล์เดิมหรือลบออกก่อนส่งคำขอ'
+      return false
+    }
     const missing = REQUIRED_DOCUMENT_TYPES
       .filter(req => req.required && !form.Documents.some(d => d.FileType === req.type))
       .map(req => req.type)
@@ -204,6 +211,45 @@ async function onFileSelected (e) {
 
 function removeDocument (idx) {
   form.Documents.splice(idx, 1)
+  delete errors.Documents
+}
+
+function triggerReplaceDocument (idx) {
+  replaceDocIndex.value = idx
+  replaceFileInputEl.value?.click()
+}
+
+async function onReplaceFileSelected (e) {
+  const file = e.target.files?.[0]
+  const idx = replaceDocIndex.value
+  if (!file || idx === null || !form.Documents[idx]) return
+  if (file.size > 10 * 1024 * 1024) {
+    toast('err', 'ไฟล์มีขนาดใหญ่เกินกำหนด', 'ขนาดไฟล์ต้องไม่เกิน 10 MB ต่อไฟล์')
+    e.target.value = ''
+    return
+  }
+
+  uploading.value = true
+  try {
+    const uploaded = await uploadApplicationFile(file)
+    const prev = form.Documents[idx]
+    form.Documents[idx] = {
+      ...prev,
+      FileName: uploaded.fileName || file.name,
+      FileUrl: uploaded.fileUrl || '',
+      VerifyStatus: 'PENDING',
+      OfficerRemark: '',
+      UploadedAt: uploaded.uploadedAt || new Date().toISOString()
+    }
+    delete errors.Documents
+    toast('ok', 'อัปโหลดไฟล์ใหม่ทับเรียบร้อยแล้ว', file.name)
+  } catch (err) {
+    toast('err', 'อัปโหลดไฟล์ไม่สำเร็จ', err?.message || 'กรุณาลองใหม่อีกครั้ง')
+  } finally {
+    uploading.value = false
+    replaceDocIndex.value = null
+    if (replaceFileInputEl.value) replaceFileInputEl.value.value = ''
+  }
 }
 
 const checklistStatus = computed(() =>
@@ -465,13 +511,22 @@ async function submitApplication () {
           </FormField>
           <div class="stack" style="gap:6px">
             <label class="cap strong" for="doc-file">เลือกไฟล์เอกสาร</label>
-            <input
+              <input
               id="doc-file"
               ref="fileInputEl"
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"
               :disabled="uploading"
               @change="onFileSelected"
+            >
+            <input
+              ref="replaceFileInputEl"
+              data-testid="replace-doc-file"
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              hidden
+              :disabled="uploading"
+              @change="onReplaceFileSelected"
             >
           </div>
         </div>
@@ -506,7 +561,19 @@ async function submitApplication () {
                 </td>
                 <td class="cap t2">{{ fmtDT(doc.UploadedAt) }}</td>
                 <td style="text-align:right">
-                  <BaseButton variant="ghost" size="sm" icon="trash" @click="removeDocument(idx)">ลบ</BaseButton>
+                  <div class="row" style="justify-content:flex-end;gap:6px">
+                    <BaseButton
+                      v-if="doc.VerifyStatus === 'REJECTED'"
+                      variant="outline"
+                      size="sm"
+                      icon="upload"
+                      :disabled="uploading"
+                      @click="triggerReplaceDocument(idx)"
+                    >
+                      อัปโหลดทับ
+                    </BaseButton>
+                    <BaseButton variant="ghost" size="sm" icon="trash" @click="removeDocument(idx)">ลบ</BaseButton>
+                  </div>
                 </td>
               </tr>
             </tbody>

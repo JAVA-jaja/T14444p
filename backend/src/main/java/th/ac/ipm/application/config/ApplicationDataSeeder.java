@@ -31,7 +31,7 @@ public class ApplicationDataSeeder {
             app1.setApplicationNo("APP-2569-0001");
             app1.setApplicantId(1001);
             app1.setApplicant(prayoon);
-            app1.setApplicationType("NEW_VARIETY_REGISTRATION");
+            app1.setApplicationType("ขึ้นทะเบียนพันธุ์พืชใหม่");
             app1.setCurrentStatus("NEED_REVISION");
             app1.setCancelReason("");
             app1.setCreatedAt(Instant.parse("2026-11-10T09:15:00Z"));
@@ -44,9 +44,9 @@ public class ApplicationDataSeeder {
                     "แปลงทดลองบ้านดงมูลเหล็ก อ.เมือง จ.เพชรบูรณ์ (16.4189, 101.1592)"
             ));
             app1.setDocuments(List.of(
-                    new ApplicationDocumentItem(1001, 1, "สำเนาบัตรประชาชน_prayoon.pdf", "#mock-file/id_card_prayoon.pdf", "PDF", "PASSED", "เอกสารชัดเจน ตรงตามข้อมูลผู้ยื่น", Instant.parse("2026-11-12T10:25:00Z")),
-                    new ApplicationDocumentItem(1002, 1, "ภาพถ่ายลักษณะพันธุ์ข้าว_ไม่ชัด.jpg", "#mock-file/rice_traits_blur.jpg", "JPG", "REJECTED", "ภาพถ่ายเมล็ดและรวงข้าวไม่ชัดเจน ไม่มีไม้บรรทัดเทียบขนาด กรุณาถ่ายและอัปโหลดใหม่", Instant.parse("2026-11-12T10:27:00Z")),
-                    new ApplicationDocumentItem(1003, 1, "รายงานผลการทดสอบ_DUS_v1.pdf", "#mock-file/dus_test_report_v1.pdf", "PDF", "PASSED", "ข้อมูลครบถ้วน 2 รุ่นปลูก", Instant.parse("2026-11-12T10:28:00Z"))
+                    new ApplicationDocumentItem(1001, 1, "สำเนาบัตรประชาชน_prayoon.pdf", "#mock-file/id_card_prayoon.pdf", "สำเนาบัตรประจำตัวประชาชนผู้ยื่นคำขอ", "VERIFIED", "เอกสารชัดเจน ตรงตามข้อมูลผู้ยื่น", Instant.parse("2026-11-12T10:25:00Z")),
+                    new ApplicationDocumentItem(1002, 1, "ภาพถ่ายลักษณะพันธุ์ข้าว_ไม่ชัด.jpg", "#mock-file/rice_traits_blur.jpg", "เอกสารแสดงลักษณะประจำพันธุ์ (DUS / ภาพถ่ายพันธุ์พืช)", "REJECTED", "ภาพถ่ายเมล็ดและรวงข้าวไม่ชัดเจน ไม่มีไม้บรรทัดเทียบขนาด กรุณาถ่ายและอัปโหลดใหม่", Instant.parse("2026-11-12T10:27:00Z")),
+                    new ApplicationDocumentItem(1003, 1, "รายงานผลการทดสอบ_DUS_v1.pdf", "#mock-file/dus_test_report_v1.pdf", "แบบคำขอรับรอง/ขึ้นทะเบียน (พ.พ. 1)", "VERIFIED", "ข้อมูลครบถ้วน 2 รุ่นปลูก", Instant.parse("2026-11-12T10:28:00Z"))
             ));
             app1.setStatusLogs(List.of(
                     new ApplicationStatusLog(1, 1, "-", "DRAFT", 1001, "สร้างร่างคำขอขึ้นทะเบียนพันธุ์พืชใหม่", Instant.parse("2026-11-10T09:15:00Z")),
@@ -60,7 +60,7 @@ public class ApplicationDataSeeder {
             app2.setApplicationNo("APP-2569-0002");
             app2.setApplicantId(1001);
             app2.setApplicant(prayoon);
-            app2.setApplicationType("VARIETY_CERTIFICATION");
+            app2.setApplicationType("ขอรับรองพันธุ์พืชพื้นเมืองเฉพาะถิ่น");
             app2.setCurrentStatus("DRAFT");
             app2.setCancelReason("");
             app2.setCreatedAt(Instant.parse("2026-12-01T15:10:00Z"));
@@ -72,7 +72,7 @@ public class ApplicationDataSeeder {
                     "สวนเกษตรอินทรีย์ อ.มะขาม จ.จันทบุรี"
             ));
             app2.setDocuments(List.of(
-                    new ApplicationDocumentItem(2001, 2, "สมุดทะเบียนเกษตรกร_prayoon.pdf", "#mock-file/farmer_book_prayoon.pdf", "PDF", "PENDING", "", Instant.parse("2026-12-03T11:00:00Z"))
+                    new ApplicationDocumentItem(2001, 2, "สมุดทะเบียนเกษตรกร_prayoon.pdf", "#mock-file/farmer_book_prayoon.pdf", "หนังสือรับรองแหล่งที่มา/หนังสือยินยอม (ถ้ามี)", "PENDING", "", Instant.parse("2026-12-03T11:00:00Z"))
             ));
             app2.setStatusLogs(List.of(
                     new ApplicationStatusLog(21, 2, "-", "DRAFT", 1001, "บันทึกร่างคำขอรับรองพันธุ์พืช (รอแนบเอกสารเพิ่มเติม)", Instant.parse("2026-12-01T15:10:00Z"))
@@ -83,7 +83,7 @@ public class ApplicationDataSeeder {
             app3.setApplicationNo("APP-2569-0003");
             app3.setApplicantId(1001);
             app3.setApplicant(prayoon);
-            app3.setApplicationType("PROPAGATION_LICENSE");
+            app3.setApplicationType("ขอต่ออายุใบสำคัญการขึ้นทะเบียน");
             app3.setCurrentStatus("UNDER_REVIEW");
             app3.setCancelReason("");
             app3.setCreatedAt(Instant.parse("2026-11-20T08:40:00Z"));
@@ -96,8 +96,8 @@ public class ApplicationDataSeeder {
                     "กลุ่มแปลงผลิตเมล็ดพันธุ์ ต.ท่าพล อ.เมือง จ.เพชรบูรณ์"
             ));
             app3.setDocuments(List.of(
-                    new ApplicationDocumentItem(3001, 3, "บัตรประชาชน_prayoon.pdf", "#mock-file/id_prayoon.pdf", "PDF", "PASSED", "เอกสารครบถ้วน", Instant.parse("2026-11-21T13:10:00Z")),
-                    new ApplicationDocumentItem(3002, 3, "สัญญาอนุญาตใช้สิทธิพันธุ์พืช.pdf", "#mock-file/license_agreement_signed.pdf", "PDF", "PENDING", "", Instant.parse("2026-11-21T13:12:00Z"))
+                    new ApplicationDocumentItem(3001, 3, "บัตรประชาชน_prayoon.pdf", "#mock-file/id_prayoon.pdf", "สำเนาบัตรประจำตัวประชาชนผู้ยื่นคำขอ", "VERIFIED", "เอกสารครบถ้วน", Instant.parse("2026-11-21T13:10:00Z")),
+                    new ApplicationDocumentItem(3002, 3, "สัญญาอนุญาตใช้สิทธิพันธุ์พืช.pdf", "#mock-file/license_agreement_signed.pdf", "แบบคำขอรับรอง/ขึ้นทะเบียน (พ.พ. 1)", "PENDING", "", Instant.parse("2026-11-21T13:12:00Z"))
             ));
             app3.setStatusLogs(List.of(
                     new ApplicationStatusLog(31, 3, "-", "DRAFT", 1001, "สร้างร่างคำขออนุญาตขยายพันธุ์และจำหน่าย", Instant.parse("2026-11-20T08:40:00Z")),
@@ -110,7 +110,7 @@ public class ApplicationDataSeeder {
             app4.setApplicationNo("APP-2569-0004");
             app4.setApplicantId(1001);
             app4.setApplicant(prayoon);
-            app4.setApplicationType("VARIETY_CERTIFICATION");
+            app4.setApplicationType("ขอรับรองพันธุ์พืชป่า");
             app4.setCurrentStatus("APPROVED");
             app4.setCancelReason("");
             app4.setCreatedAt(Instant.parse("2026-10-05T09:00:00Z"));
@@ -124,9 +124,9 @@ public class ApplicationDataSeeder {
                     "แปลงขยายพันธุ์ ต.วังชมภู อ.เมือง จ.เพชรบูรณ์"
             ));
             app4.setDocuments(List.of(
-                    new ApplicationDocumentItem(4001, 4, "ทะเบียนเกษตรกร_และบัตรประชาชน.pdf", "#mock-file/id_and_farmer_reg.pdf", "PDF", "PASSED", "ผ่านการตรวจสอบ", Instant.parse("2026-10-06T10:15:00Z")),
-                    new ApplicationDocumentItem(4002, 4, "แผนผังพิกัดแปลง_GPS.png", "#mock-file/gps_plot_map.png", "PNG", "PASSED", "พิกัดแปลงชัดเจน", Instant.parse("2026-10-06T10:17:00Z")),
-                    new ApplicationDocumentItem(4003, 4, "ใบรับรองแหล่งที่มาท่อนพันธุ์.pdf", "#mock-file/seed_origin_cert.pdf", "PDF", "PASSED", "เอกสารถูกต้องครบถ้วน", Instant.parse("2026-10-06T10:18:00Z"))
+                    new ApplicationDocumentItem(4001, 4, "ทะเบียนเกษตรกร_และบัตรประชาชน.pdf", "#mock-file/id_and_farmer_reg.pdf", "สำเนาบัตรประจำตัวประชาชนผู้ยื่นคำขอ", "VERIFIED", "ผ่านการตรวจสอบ", Instant.parse("2026-10-06T10:15:00Z")),
+                    new ApplicationDocumentItem(4002, 4, "แผนผังพิกัดแปลง_GPS.png", "#mock-file/gps_plot_map.png", "เอกสารแสดงลักษณะประจำพันธุ์ (DUS / ภาพถ่ายพันธุ์พืช)", "VERIFIED", "พิกัดแปลงชัดเจน", Instant.parse("2026-10-06T10:17:00Z")),
+                    new ApplicationDocumentItem(4003, 4, "ใบรับรองแหล่งที่มาท่อนพันธุ์.pdf", "#mock-file/seed_origin_cert.pdf", "แบบคำขอรับรอง/ขึ้นทะเบียน (พ.พ. 1)", "VERIFIED", "เอกสารถูกต้องครบถ้วน", Instant.parse("2026-10-06T10:18:00Z"))
             ));
             app4.setStatusLogs(List.of(
                     new ApplicationStatusLog(41, 4, "-", "DRAFT", 1001, "สร้างร่างคำขอ", Instant.parse("2026-10-05T09:00:00Z")),
